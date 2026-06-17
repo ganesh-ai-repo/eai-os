@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About · Ganesh Kumaran Ramalingam, author of eAi.OS</title>
+<meta name="description" content="The architect behind eAi.OS. A systems architect who learned AI: 22 years of enterprise platforms across healthcare, insurance, and financial services. Principal Architect at Lateetud, Duke Fuqua MBA, TOGAF Distinguished Enterprise Architect, with a companion book in press." />
+<meta name="theme-color" content="#07080A" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;540;560;580;620;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+<link rel="stylesheet" href="assets/eaios.css" />
+
+<style>
+  .page-hero { position: relative; overflow: hidden; padding: 88px 0 64px; background: var(--ink); }
+  .page-hero-bg { position: absolute; inset: 0; background-image: linear-gradient(to right, rgba(255,255,255,0.038) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.038) 1px, transparent 1px); background-size: 80px 80px; mask-image: radial-gradient(ellipse 90% 80% at 30% 30%, black 0%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse 90% 80% at 30% 30%, black 0%, transparent 75%); pointer-events: none; }
+  .page-hero-glow { position: absolute; top: -20%; right: -10%; width: 60vw; max-width: 900px; height: 60vw; max-height: 900px; background: radial-gradient(circle at center, rgba(103,232,249,0.14) 0%, rgba(103,232,249,0.05) 30%, transparent 65%); filter: blur(20px); pointer-events: none; }
+  .page-hero .inner { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; align-items: end; }
+  @media (max-width: 900px) { .page-hero .inner { grid-template-columns: 1fr; gap: 32px; } }
+  .page-hero h1 { font-size: clamp(48px, 6.4vw, 104px); line-height: 0.93; margin-top: 24px; }
+  .page-hero h1 .em { color: var(--sig-kernel); }
+  .page-hero .sub { margin-top: 28px; font-size: 19px; line-height: 1.5; max-width: 56ch; color: var(--on-ink-2); }
+
+  /* portrait card */
+  .portrait {
+    align-self: end;
+    border: 1px solid var(--ink-line-2);
+    background: var(--ink-2);
+    padding: 24px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .portrait .ph {
+    aspect-ratio: 4/5;
+    background: repeating-linear-gradient(135deg, var(--ink-3) 0 8px, var(--ink-2) 8px 16px);
+    border: 1px dashed var(--ink-line-3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--on-ink-4);
+    font: 500 11px/1.4 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase;
+    text-align: center;
+  }
+  .portrait .credit {
+    display: grid; gap: 6px;
+    font: 450 12.5px/1.45 var(--font-mono);
+  }
+  .portrait .credit .row { display: grid; grid-template-columns: 80px 1fr; gap: 12px; }
+  .portrait .credit .k { color: var(--on-ink-4); text-transform: uppercase; letter-spacing: 0.10em; font-size: 10.5px; padding-top: 2px; }
+  .portrait .credit .v { color: var(--on-ink); }
+  .portrait .credit .v.live { color: var(--sig-live); }
+
+  /* Bio section */
+  .bio { padding: 96px 0; background: var(--paper); color: var(--on-paper); border-top: 1px solid var(--paper-line); }
+  .bio .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); display: grid; grid-template-columns: 220px 1fr; gap: 48px; align-items: start; }
+  @media (max-width: 900px) { .bio .wrap { grid-template-columns: 1fr; gap: 16px; } .bio { padding: 64px 0; } }
+  .bio .rail { font: 500 11px/1.5 var(--font-mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--on-paper-3); border-top: 1px solid var(--paper-line); padding-top: 14px; }
+  .bio h2 { font-size: clamp(34px, 4vw, 56px); line-height: 1.05; color: var(--on-paper); }
+  .bio .body { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media (max-width: 800px) { .bio .body { grid-template-columns: 1fr; } }
+  .bio .body p { font-size: 16px; line-height: 1.6; color: var(--on-paper-2); }
+  .bio .body p strong { color: var(--on-paper); font-weight: 540; }
+  .bio .creds { margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--paper-line); border: 1px solid var(--paper-line); }
+  @media (max-width: 800px) { .bio .creds { grid-template-columns: 1fr 1fr; } }
+  .bio .creds .cell { background: var(--paper); padding: 20px; }
+  .bio .creds .l { font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--on-paper-4); margin-bottom: 8px; }
+  .bio .creds .v { font: 540 22px/1.05 var(--font-display); letter-spacing: -0.022em; color: var(--on-paper); }
+
+  /* Book */
+  .book-section { padding: 120px 0; background: var(--ink); border-top: 1px solid var(--ink-line); position: relative; overflow: hidden; }
+  .book-section .glow { position: absolute; top: -20%; left: -10%; width: 60vw; height: 60vw; max-width: 800px; max-height: 800px; background: radial-gradient(circle at center, rgba(103,232,249,0.14) 0%, rgba(103,232,249,0.04) 30%, transparent 65%); filter: blur(30px); pointer-events: none; }
+  .book-section .wrap { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); display: grid; grid-template-columns: 1fr 1.3fr; gap: 64px; align-items: center; }
+  @media (max-width: 900px) { .book-section .wrap { grid-template-columns: 1fr; gap: 32px; } .book-section { padding: 64px 0; } }
+  .book-cover {
+    aspect-ratio: 2/3;
+    background: linear-gradient(160deg, var(--ink-3) 0%, var(--ink-2) 50%, var(--ink-3) 100%);
+    border: 1px solid var(--ink-line-2);
+    padding: 32px 28px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .book-cover::before { content:""; position: absolute; top:0;right:0;width:120px;height:120px; background: radial-gradient(circle at top right, rgba(103,232,249,0.2), transparent 70%); pointer-events: none; }
+  .book-cover .bc-tag { font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--sig-kernel); }
+  .book-cover .bc-title {
+    font: 580 clamp(28px, 3.2vw, 44px)/1.0 var(--font-display);
+    letter-spacing: -0.032em;
+    color: var(--on-ink);
+  }
+  .book-cover .bc-sub { font: 450 14px/1.4 var(--font-mono); color: var(--on-ink-2); }
+  .book-cover .bc-foot { display: flex; justify-content: space-between; font: 500 10px/1 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--on-ink-3); }
+  .book-meta h1 { font-size: clamp(40px, 5vw, 72px); line-height: 0.95; }
+  .book-meta .em { color: var(--sig-kernel); }
+  .book-meta .sub { margin-top: 24px; font-size: 19px; line-height: 1.45; max-width: 56ch; color: var(--on-ink-2); }
+  .book-toc {
+    margin-top: 32px;
+    border-top: 1px solid var(--ink-line); border-bottom: 1px solid var(--ink-line);
+  }
+  .toc-row {
+    display: grid; grid-template-columns: 40px 1fr auto; gap: 20px;
+    padding: 12px 0; border-top: 1px solid var(--ink-line);
+    font: 450 14px/1.4 var(--font-sans); color: var(--on-ink-2); letter-spacing: -0.008em;
+    align-items: baseline;
+  }
+  .toc-row:first-child { border-top: 0; }
+  .toc-row .ix { font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.18em; color: var(--on-ink-4); }
+  .toc-row .ti { color: var(--on-ink); font-weight: 540; }
+  .toc-row .pg { font: 500 11px/1 var(--font-mono); color: var(--on-ink-4); letter-spacing: 0.08em; }
+  .book-meta .ctas { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* Speaking */
+  .speaking { padding: 96px 0; background: var(--paper); color: var(--on-paper); border-top: 1px solid var(--paper-line); }
+  .speaking .head { max-width: var(--max); margin: 0 auto 56px; padding: 0 var(--gutter); display: grid; grid-template-columns: 220px 1fr; gap: 48px; align-items: end; }
+  @media (max-width: 900px) { .speaking .head { grid-template-columns: 1fr; gap: 16px; } .speaking { padding: 64px 0; } }
+  .speaking .rail { font: 500 11px/1.5 var(--font-mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--on-paper-3); border-top: 1px solid var(--paper-line); padding-top: 14px; }
+  .speaking h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.05; }
+  .sp-grid { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--paper-line); border: 1px solid var(--paper-line); }
+  @media (max-width: 800px) { .sp-grid { grid-template-columns: 1fr; } }
+  .sp-card { background: var(--paper); padding: 32px 28px; display: flex; flex-direction: column; gap: 14px; min-height: 240px; }
+  .sp-card .sp-l { font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.22em; color: var(--on-paper-3); }
+  .sp-card h3 { font: 540 22px/1.15 var(--font-display); letter-spacing: -0.022em; color: var(--on-paper); }
+  .sp-card p { font: 400 14px/1.55 var(--font-sans); color: var(--on-paper-2); }
+  .sp-card a { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--paper-line); font: 500 12.5px/1 var(--font-sans); letter-spacing: -0.005em; color: var(--on-paper); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+  .sp-card a .arrow { font-family: var(--font-mono); transition: transform .15s; }
+  .sp-card a:hover .arrow { transform: translateX(3px); }
+
+  /* Contact */
+  .contact { padding: 96px 0; background: var(--ink); color: var(--on-ink); border-top: 1px solid var(--ink-line); }
+  .contact .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); gap: 64px; align-items: start; }
+  @media (max-width: 900px) { .contact .wrap { grid-template-columns: 1fr; gap: 32px; } .contact { padding: 64px 0; } }
+  .contact h2 { font-size: clamp(34px, 4vw, 56px); line-height: 1.05; }
+  .contact .sub { margin-top: 20px; font-size: 17px; line-height: 1.55; color: var(--on-ink-2); max-width: 48ch; }
+  .contact-links { margin-top: 32px; display: grid; gap: 10px; }
+  .contact-link {
+    display: grid; grid-template-columns: 110px 1fr auto; gap: 20px;
+    padding: 14px 0; border-bottom: 1px solid var(--ink-line);
+    align-items: baseline;
+    font: 500 14px/1.3 var(--font-sans); letter-spacing: -0.008em;
+    text-decoration: none; color: var(--on-ink);
+  }
+  .contact-link:hover { color: var(--sig-kernel); }
+  .contact-link .l { font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--on-ink-4); }
+  .contact-link .arrow { font-family: var(--font-mono); color: var(--on-ink-3); }
+  .cform { border: 1px solid var(--ink-line-2); background: var(--ink-2); padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+  .cform label { font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--on-ink-3); display: flex; flex-direction: column; gap: 6px; }
+  .cform input, .cform textarea { background: var(--ink); border: 1px solid var(--ink-line-2); color: var(--on-ink); font: 400 15px/1.4 var(--font-sans); padding: 12px 14px; outline: none; border-radius: 2px; }
+  .cform input:focus, .cform textarea:focus { border-color: var(--sig-kernel); }
+  .cform textarea { min-height: 100px; resize: vertical; }
+  .cform .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 600px) { .cform .row2 { grid-template-columns: 1fr; } }
+  .cform .actions { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 6px; flex-wrap: wrap; }
+  .cform .ntag { font: 500 10px/1.4 var(--font-mono); letter-spacing: 0.10em; color: var(--on-ink-4); }
+</style>
+</head>
+<body data-screen-label="About">
+
+<a class="skip-to-content" href="#main">Skip to content</a>
+
+<div class="hud" role="complementary" aria-label="System status">
+  <div class="hud-inner">
+    <span class="hud-item kernel"><span class="dot"></span><span class="k">EAI.OS</span> <span class="v">v2026.05.14</span></span>
+    <span class="hud-sep">·</span>
+    <span class="hud-item"><span class="k">PAGE</span> <span class="v">/about</span></span>
+    <span class="hud-sep optional">·</span>
+    <span class="hud-item live optional"><span class="dot"></span><span class="k">BOOK</span> <span class="v">IN PRESS</span></span>
+    <span class="hud-spacer"></span>
+    <span class="hud-item amber optional"><span class="dot"></span><span class="k">EU_AI_ACT</span> <span class="v" id="hud-cd">T-XXXd</span></span>
+    <span class="hud-sep">·</span>
+    <span class="hud-item"><span class="k">AUTHOR</span> <span class="v">G.K.R.</span></span>
+  </div>
+</div>
+
+<header class="topbar" role="banner">
+  <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span><span>eAi.OS</span><span class="v">v2026</span></a>
+  <input type="checkbox" id="nav-cb" class="nav-cb" aria-hidden="true" tabindex="-1" />
+  <nav class="nav" aria-label="Primary">
+    <a href="framework.html">Framework</a>
+    <a href="assess.html">Assess</a>
+    <a href="industries.html">Industries</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="resources.html">Resources</a>
+    <a href="about.html#book" class="active">Book</a>
+  </nav>
+  <div class="topbar-cta">
+    <a class="btn btn-ghost btn-sm" href="resources.html">Free chapter</a>
+    <a class="btn btn-primary btn-sm" href="assess.html">Assess <span class="arrow">→</span></a>
+  
+    <label for="nav-cb" class="nav-burger" aria-label="Toggle menu"><span></span><span></span><span></span></label>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" style="display:contents;">
+
+<!-- Hero -->
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-glow"></div>
+  <div class="inner">
+    <div>
+      <span class="eyebrow"><span class="tick"></span>The architect</span>
+      <h1>Ganesh Kumaran<br/><span class="em">Ramalingam.</span></h1>
+      <p class="sub">A systems architect who learned AI, not a data scientist who learned enterprise. Twenty-two years building the operational substrate that production software requires, across healthcare, insurance, and financial services. Principal Architect at Lateetud and the architect of eAi.OS. The book is its deep-dive companion.</p>
+    </div>
+    <div class="portrait">
+      <div class="ph">Author<br/>portrait<br/><span style="opacity:0.5;">→ drop image</span></div>
+      <div class="credit">
+        <div class="row"><span class="k">Name</span><span class="v">G. K. Ramalingam</span></div>
+        <div class="row"><span class="k">Role</span><span class="v">Principal Architect, Lateetud</span></div>
+        <div class="row"><span class="k">Based</span><span class="v">Cary, North Carolina</span></div>
+        <div class="row"><span class="k">Edu</span><span class="v">Duke Fuqua · MBA</span></div>
+        <div class="row"><span class="k">Book</span><span class="v live">In press · 2026</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Bio -->
+<section class="bio" data-screen-label="Bio">
+  <div class="wrap">
+    <div class="rail">Bio · the unfair advantage</div>
+    <div>
+      <h2>Three lenses<br/>almost no one combines.</h2>
+      <div class="body">
+        <p>eAi.OS started as an architecture, not a book. Every analyst report said the same thing (<strong>95% of pilots return zero P&amp;L; even the winners move under 5% of EBIT</strong>), and the prescriptions kept rotating between "buy this platform" and "hire this consultant." Neither addresses the real failure mode: a missing operating system.</p>
+        <p>Ganesh is a <strong>systems architect who learned AI</strong>, not a data scientist who learned enterprise. That order matters. Twenty-two years designing distributed platforms and data infrastructure, including the data foundation for AI adoption at <strong>Chubb</strong>, one of the world's largest P&amp;C insurers, taught him that any framework that doesn't survive a real promotion gate is theater.</p>
+        <p>As Principal Architect at <strong>Lateetud</strong>, he advises Fortune 500 CIOs, CTOs, and Chief Data &amp; AI Officers on platform strategy, multi-agent orchestration, model evaluation, and retrieval and memory architectures. eAi.OS has been adopted as the architectural blueprint across multiple Fortune 500 healthcare, insurance, and financial-services engagements.</p>
+        <p>He holds an MBA from Duke's Fuqua School of Business, is a <strong>Ph.D. candidate in AI</strong> at Capitol Technology University, and is <strong>TOGAF-certified as a Distinguished Enterprise Architect</strong>. The framework on this site is what you implement; the book is the field manual.</p>
+      </div>
+      <div class="creds">
+        <div class="cell"><div class="l">Discipline</div><div class="v">Enterprise AI architecture</div></div>
+        <div class="cell"><div class="l">Education</div><div class="v">Duke Fuqua MBA</div></div>
+        <div class="cell"><div class="l">Experience</div><div class="v">22 years, platforms</div></div>
+        <div class="cell"><div class="l">Domains</div><div class="v">Health · insurance · finance</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Book -->
+<section class="book-section" id="book" data-screen-label="Book">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="book-cover" aria-hidden="false">
+      <span class="bc-tag">Edition 2026</span>
+      <div>
+        <span class="bc-sub">The Enterprise AI Operating System</span>
+        <div class="bc-title" style="margin-top:12px;">eAi.<span style="color:var(--sig-kernel);">OS</span></div>
+        <span class="bc-sub" style="margin-top:14px;display:inline-block;color:var(--on-ink-3);">The complete architectural &amp; organizational blueprint for scalable, governed, value-generating AI.</span>
+      </div>
+      <div class="bc-foot"><span>G.K. Ramalingam</span><span>2026</span></div>
+    </div>
+    <div class="book-meta">
+      <span class="eyebrow"><span class="tick"></span>The Book · 2026</span>
+      <h1 style="margin-top:16px;">The Enterprise<br/><span class="em">AI Operating</span> System.</h1>
+      <p class="sub">Hardcover. eBook. Audiobook. 18 chapters plus appendices and a companion site. Every layer, every regulation, every industry playbook, and the full 90-day roadmap, in one volume. The book is the long-form companion to the framework on this site.</p>
+      <div class="book-toc">
+        <div class="toc-row"><span class="ix">P.I</span><span><span class="ti">Part I: The 2026 AI Crisis</span> · Why 95% of enterprise AI still fails · the maturity gap no one talks about</span><span class="pg">Ch. 1–2</span></div>
+        <div class="toc-row"><span class="ix">P.II</span><span><span class="ti">Part II: The Architecture</span> · why AI needs an OS · the five layers + Control Plane</span><span class="pg">Ch. 3–4</span></div>
+        <div class="toc-row"><span class="ix">P.III</span><span><span class="ti">Part III: Building the Layers</span> · Data Fabric · AI Platform · Products &amp; Agents · Governance · Business Integration</span><span class="pg">Ch. 5–9</span></div>
+        <div class="toc-row"><span class="ix">P.IV</span><span><span class="ti">Part IV: Industry Playbooks</span> · Healthcare · Financial Services · Cross-Industry Operations</span><span class="pg">Ch. 10–12</span></div>
+        <div class="toc-row"><span class="ix">P.V</span><span><span class="ti">Part V: The AI-Native Enterprise</span> · infrastructure · CIO/CTO reinvention · 2030 autonomous orgs</span><span class="pg">Ch. 13–15</span></div>
+        <div class="toc-row"><span class="ix">P.VI</span><span><span class="ti">Part VI: Implementation Mastery</span> · 90-day roadmap · maturity toolkit · the path forward</span><span class="pg">Ch. 16–18</span></div>
+      </div>
+      <div class="ctas">
+        <a class="btn btn-kernel" href="mailto:hello@eai-os.com?subject=eAi.OS%20book%20pre-order">Pre-order <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="resources.html">Get the free chapter <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Speaking -->
+<section class="speaking">
+  <div class="head">
+    <div class="rail">Speaking &amp; workshops</div>
+    <div><h2>Conference keynote.<br/>Executive workshop.<br/>Implementation engagement.</h2></div>
+  </div>
+  <div class="sp-grid">
+    <div class="sp-card">
+      <span class="sp-l">SP-01 · Keynote</span>
+      <h3>Conference + corporate keynote</h3>
+      <p>The eAi.OS signature talk: five layers, one Control Plane, the regulatory clock. 30 to 60 minutes. Tailored to your audience's industry.</p>
+      <a href="#contact">Request <span class="arrow">→</span></a>
+    </div>
+    <div class="sp-card">
+      <span class="sp-l">SP-02 · Workshop</span>
+      <h3>Executive workshop</h3>
+      <p>Half-day or full-day with your leadership team. We plot the radar live, identify the top three gaps, and leave with a 90-day sketch.</p>
+      <a href="#contact">Request <span class="arrow">→</span></a>
+    </div>
+    <div class="sp-card">
+      <span class="sp-l">SP-03 · Implementation</span>
+      <h3>90-day accelerator</h3>
+      <p>The full eAi.OS implementation accelerator: chartered tiger team, phased execution, Day 90 governed AI capability live in production.</p>
+      <a href="#contact">Request <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact" data-screen-label="Contact">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><span class="tick"></span>Contact</span>
+      <h2 style="margin-top:24px;">For media,<br/>partnership, or speaking.</h2>
+      <p class="sub">The fastest path is direct. The form will reach me. So will LinkedIn. Briefer the better.</p>
+      <div class="contact-links">
+        <a class="contact-link" href="https://www.linkedin.com/in/ganeshkumaranramalingam/" target="_blank" rel="noopener">
+          <span class="l">LinkedIn</span><span>linkedin.com/in/ganeshkumaranramalingam</span><span class="arrow">↗</span>
+        </a>
+        <a class="contact-link" href="https://ganeshramalingam.us" target="_blank" rel="noopener">
+          <span class="l">Personal</span><span>ganeshramalingam.us</span><span class="arrow">↗</span>
+        </a>
+        <a class="contact-link" href="mailto:hello@eai-os.com">
+          <span class="l">Email</span><span>hello@eai-os.com</span><span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+    <form class="cform" onsubmit="return sendInquiry(this, event);">
+      <div class="row2">
+        <label>Name<input type="text" name="name" required /></label>
+        <label>Work email<input type="email" name="email" required /></label>
+      </div>
+      <label>Organization<input type="text" name="org" /></label>
+      <label>Message<textarea name="message" placeholder="Briefly: what brings you here?" required></textarea></label>
+      <div class="actions">
+        <span class="ntag">Replies typically within 48h.</span>
+        <button class="btn btn-kernel" type="submit">Send <span class="arrow">→</span></button>
+      </div>
+      <div class="success" style="display:none;font:500 13px/1.5 var(--font-sans);color:var(--sig-live);padding-top:6px;">Your email draft is open — hit send there and it reaches hello@eai-os.com. Or write directly to <a href="mailto:hello@eai-os.com" style="color:inherit;">hello@eai-os.com</a>.</div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="grid-foot">
+    <div>
+      <a class="brand" href="index.html" style="text-decoration:none;color:var(--on-ink);font:600 17px/1 var(--font-display);letter-spacing:-0.03em;display:inline-flex;align-items:center;gap:11px;">
+        <span style="display:inline-flex;width:22px;height:22px;border:1px solid var(--ink-line-3);background:var(--ink-2);position:relative;">
+          <span style="position:absolute;inset:4px;background:var(--sig-kernel);box-shadow:0 0 12px var(--sig-kernel);"></span>
+        </span>
+        eAi.OS
+      </a>
+      <p style="margin-top:18px;max-width:36ch;color:var(--on-ink-3);font:400 13px/1.55 var(--font-mono);letter-spacing:0.02em;">The operating system for enterprise AI. Five layers and one Control Plane. By Ganesh Kumaran Ramalingam.</p>
+    </div>
+    <div><h4>System</h4><ul><li><a href="framework.html">Framework</a></li><li><a href="assess.html">Assess</a></li><li><a href="industries.html">Industries</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="resources.html">Resources</a></li></ul></div>
+    <div><h4>Book</h4><ul><li><a href="#book">Pre-order</a></li><li><a href="resources.html">Free chapter</a></li><li><a href="#contact">Speaking</a></li></ul></div>
+    <div><h4>Connect</h4><ul><li><a href="https://www.linkedin.com/in/ganeshkumaranramalingam/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://ganeshramalingam.us" target="_blank" rel="noopener">ganeshramalingam.us</a></li><li><a href="#contact">Contact</a></li></ul></div>
+  </div>
+  <div class="build-line">
+    <span>Build 2.0.0 · 2026.05.14 · /about.html</span>
+    <span>EU AI Act high-risk enforcement: 2026.08.02</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var target = new Date('2026-08-02T00:00:00Z').getTime();
+  function tick() { var d = Math.max(0, Math.floor((target - Date.now()) / 86400000)); var el = document.getElementById('hud-cd'); if (el) el.textContent = 'T-' + d + 'd'; }
+  tick(); setInterval(tick, 60000);
+})();
+function sendInquiry(form, e) {
+  e.preventDefault();
+  var d = new FormData(form);
+  var name = (d.get('name') || '').trim();
+  var subject = 'eAi.OS inquiry' + (name ? ' \u2014 ' + name : '');
+  var body = 'Name: ' + (d.get('name') || '') + '\n'
+           + 'Email: ' + (d.get('email') || '') + '\n'
+           + 'Organization: ' + (d.get('org') || '') + '\n\n'
+           + (d.get('message') || '');
+  window.location.href = 'mailto:hello@eai-os.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  form.querySelector('.success').style.display = 'block';
+  form.querySelector('button').textContent = 'Email drafted';
+  return false;
+}
+</script>
+</body>
+</html>

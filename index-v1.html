@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>eAi.OS — The Operating System That Turns AI Chaos Into Enterprise Infrastructure</title>
+<meta name="description" content="Five layers and a Control Plane. The architectural framework that lets enterprises move from fragmented AI pilots to governed, scalable, value-generating infrastructure. By Ganesh Kumaran Ramalingam." />
+<link rel="canonical" href="https://eai-os.com/" />
+<meta name="theme-color" content="#000000" />
+<meta name="author" content="Ganesh Kumaran Ramalingam" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="eAi.OS" />
+<meta property="og:url" content="https://eai-os.com/" />
+<meta property="og:title" content="eAi.OS — The Operating System for Enterprise AI" />
+<meta property="og:description" content="Five layers and a Control Plane. The architectural framework for scalable, governed, value-generating AI in 2026 and beyond." />
+<meta property="og:image" content="https://eai-os.com/og-image.png" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="eAi.OS — The Operating System for Enterprise AI" />
+<meta name="twitter:description" content="From pilot purgatory to Level 4 in 90 days. The architectural framework for enterprise AI." />
+<meta name="twitter:image" content="https://eai-os.com/og-image.png" />
+
+<!-- Structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "name": "The Enterprise AI Operating System",
+  "author": {
+    "@type": "Person",
+    "name": "Ganesh Kumaran Ramalingam",
+    "url": "https://ganeshramalingam.us",
+    "sameAs": ["https://www.linkedin.com/in/ganeshkumaranramalingam/"]
+  },
+  "about": ["Enterprise AI", "AI Architecture", "AI Governance", "MLOps"],
+  "publisher": { "@type": "Organization", "name": "eAi.OS" },
+  "datePublished": "2026",
+  "workExample": {
+    "@type": "WebSite",
+    "name": "eAi.OS",
+    "url": "https://eai-os.com/"
+  }
+}
+</script>
+
+<link rel="stylesheet" href="assets/eaios.css" />
+<link rel="stylesheet" href="assets/layer-stack.css" />
+<style>
+  /* Homepage-local layout */
+  /* HERO */
+  .hero {
+    position: relative; overflow: hidden;
+    padding: 120px 48px 96px;
+    border-bottom: 1px solid var(--rule-dark);
+    background: var(--black);
+  }
+  .hero-bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 70% at 75% 30%, black 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 75% 30%, black 30%, transparent 80%);
+    pointer-events: none;
+  }
+  .hero-bloom {
+    position: absolute;
+    top: -10%; right: -10%;
+    width: 60vw; height: 60vw;
+    max-width: 900px; max-height: 900px;
+    background: radial-gradient(
+      circle at center,
+      rgba(103, 232, 249, 0.22) 0%,
+      rgba(103, 232, 249, 0.10) 25%,
+      rgba(103, 232, 249, 0) 65%
+    );
+    filter: blur(20px); pointer-events: none;
+  }
+  .hero-inner {
+    position: relative; max-width: 1280px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 80px; align-items: end;
+  }
+  .hero-eyebrow {
+    font: 500 11px/1 var(--font-mono);
+    letter-spacing: 0.20em; text-transform: uppercase;
+    color: var(--signal-cyan); margin-bottom: 28px;
+  }
+  .hero-eyebrow .tick {
+    display: inline-block; width: 6px; height: 6px;
+    border-radius: 50%; background: var(--signal-cyan);
+    box-shadow: 0 0 8px var(--signal-cyan);
+    margin-right: 10px; transform: translateY(-1px);
+  }
+  .hero h1 { font-size: clamp(56px, 8vw, 112px); font-weight: 600; }
+  .hero h1 .em { color: var(--signal-cyan); }
+  .hero .lead {
+    font-size: 22px; line-height: 1.45; color: var(--fg-on-dark-2);
+    max-width: 56ch; margin-top: 32px;
+  }
+  .hero .ctas { display: flex; gap: 14px; margin-top: 40px; }
+  .hero-meta {
+    display: flex; flex-direction: column; gap: 16px;
+    padding: 24px 0;
+    border-top: 1px solid var(--rule-dark);
+    border-bottom: 1px solid var(--rule-dark);
+    align-self: end;
+    color: var(--fg-on-dark-3);
+    font: 400 11px/1.5 var(--font-mono);
+    letter-spacing: 0.08em;
+  }
+  .hero-meta .row { display: flex; justify-content: space-between; gap: 24px; }
+  .hero-meta .row .v { color: var(--fg-on-dark); }
+
+  /* CRISIS section */
+  .crisis-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--rule-light);
+    background: var(--rule-light);
+    gap: 1px;
+    margin-top: 56px;
+  }
+  .crisis-cell {
+    background: var(--paper);
+    padding: 48px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 280px;
+  }
+  .crisis-cell .stat-num {
+    font: 500 clamp(72px, 9vw, 128px)/0.95 var(--font-sans);
+    letter-spacing: -0.04em;
+    color: var(--fg-on-light);
+  }
+  .crisis-cell .stat-cap {
+    font: 500 11px/1.5 var(--font-mono);
+    letter-spacing: 0.10em; text-transform: uppercase;
+    color: var(--fg-on-light-3);
+    max-width: 32ch;
+    margin-top: 32px;
+  }
+  .crisis-cell .stat-cap em {
+    font-style: normal;
+    color: var(--fg-on-light);
+  }
+  .crisis-tertiary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule-light);
+  }
+  .crisis-tertiary .row {
+    font: 400 13px/1.5 var(--font-mono);
+    letter-spacing: 0.02em;
+    color: var(--fg-on-light-2);
+  }
+  .crisis-tertiary .row .src {
+    display: block; margin-top: 8px;
+    color: var(--fg-on-light-3);
+    font-size: 11px; letter-spacing: 0.08em;
+  }
+  .crisis-close {
+    margin-top: 64px;
+    font: 500 clamp(24px, 3vw, 36px)/1.25 var(--font-sans);
+    letter-spacing: -0.02em;
+    color: var(--fg-on-light);
+    max-width: 38ch;
+    text-wrap: balance;
+  }
+
+  /* ARGUMENT section (black) */
+  .arg-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    margin-top: 24px;
+  }
+  .arg-cols p { font-size: 17px; line-height: 1.55; }
+  .pull-quote {
+    margin-top: 88px;
+    padding: 56px 0 0;
+    border-top: 1px solid var(--rule-dark);
+    font: 400 clamp(28px, 3.4vw, 44px)/1.25 var(--font-sans);
+    letter-spacing: -0.02em;
+    color: var(--fg-on-dark);
+    text-wrap: balance;
+    max-width: 80ch;
+  }
+  .pull-quote::before {
+    content: "“";
+    color: var(--signal-cyan);
+    font-size: 1.2em; line-height: 0;
+    vertical-align: -0.18em;
+    margin-right: 6px;
+  }
+
+  /* FRAMEWORK section (paper) — embeds signature visual */
+  .framework-mount {
+    margin-top: 32px;
+    padding: 56px 0 0;
+    border-top: 1px solid var(--rule-light);
+  }
+  .framework-mount .layer-stack { gap: 40px; }
+  .framework-foot {
+    margin-top: 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 24px; border-top: 1px solid var(--rule-light);
+    gap: 32px; flex-wrap: wrap;
+  }
+  .framework-foot .left {
+    font: 400 13px/1.5 var(--font-mono);
+    color: var(--fg-on-light-3);
+    letter-spacing: 0.02em;
+    max-width: 56ch;
+  }
+
+  /* MATURITY teaser (black) — radar preview + copy */
+  .maturity-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px; align-items: center;
+    margin-top: 32px;
+  }
+  .maturity-copy h2 { font-size: clamp(36px, 4.5vw, 64px); }
+  .maturity-copy p { font-size: 17px; line-height: 1.55; margin-top: 24px; max-width: 50ch; }
+  .maturity-copy .ctas { display: flex; gap: 14px; margin-top: 36px; }
+  .radar-preview {
+    aspect-ratio: 1; max-width: 480px; margin: 0 auto;
+    width: 100%;
+  }
+  .radar-preview svg { width: 100%; height: 100%; display: block; }
+  .radar-axis { stroke: rgba(255,255,255,0.12); stroke-width: 1; fill: none; }
+  .radar-ring { stroke: rgba(255,255,255,0.08); stroke-width: 1; fill: none; }
+  .radar-ref { stroke: rgba(255,255,255,0.18); stroke-width: 1; fill: none; stroke-dasharray: 3 4; }
+  .radar-shape {
+    fill: rgba(103, 232, 249, 0.15);
+    stroke: var(--signal-cyan);
+    stroke-width: 1.5;
+    filter: drop-shadow(0 0 12px rgba(103,232,249,0.5));
+  }
+  .radar-label {
+    font: 500 10px/1 var(--font-mono);
+    letter-spacing: 0.10em; text-transform: uppercase;
+    fill: var(--fg-on-dark-3);
+  }
+  .radar-tick { fill: rgba(103,232,249,0.6); }
+
+  /* INDUSTRY proof (paper) */
+  .industry-grid { margin-top: 32px; }
+  .industry-card {
+    padding: 40px;
+    display: flex; flex-direction: column;
+    background: var(--paper);
+  }
+  .industry-card .ind-eyebrow {
+    font: 500 11px/1 var(--font-mono);
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--fg-on-light-3);
+    margin-bottom: 8px;
+  }
+  .industry-card h3 {
+    font: 500 28px/1.15 var(--font-sans);
+    letter-spacing: -0.02em;
+    color: var(--fg-on-light);
+    margin: 8px 0 4px;
+  }
+  .industry-card .ind-anon {
+    font: 400 12px/1.5 var(--font-mono);
+    color: var(--fg-on-light-3);
+    letter-spacing: 0.02em;
+    margin-bottom: 28px;
+  }
+  .industry-card .ind-move {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 16px 0;
+    border-top: 1px solid var(--rule-light);
+    border-bottom: 1px solid var(--rule-light);
+    margin-bottom: 24px;
+  }
+  .industry-card .ind-move .arrow-mono { font-family: var(--font-mono); color: var(--fg-on-light-3); }
+  .industry-card .ind-move .from {
+    font-family: var(--font-mono); font-size: 14px;
+    color: var(--fg-on-light-3);
+  }
+  .industry-card .ind-move .to {
+    font: 500 24px/1 var(--font-sans);
+    letter-spacing: -0.02em;
+    color: var(--fg-on-light);
+  }
+  .industry-card ul {
+    list-style: none; padding: 0; margin: 0 0 32px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .industry-card li {
+    font-size: 14px; line-height: 1.5;
+    color: var(--fg-on-light-2);
+    padding-left: 16px;
+    position: relative;
+  }
+  .industry-card li::before {
+    content: "·"; position: absolute; left: 0; top: -2px;
+    font-size: 24px;
+    color: var(--fg-on-light-3);
+  }
+  .industry-card .ind-cta {
+    margin-top: auto;
+    display: inline-flex; align-items: center; gap: 8px;
+    font: 500 13px/1 var(--font-sans);
+    color: var(--fg-on-light);
+    text-decoration: none;
+  }
+  .industry-card .ind-cta .arrow { transition: transform .15s ease; font-family: var(--font-mono); }
+  .industry-card .ind-cta:hover .arrow { transform: translateX(3px); }
+
+  /* FINAL CTA (black) */
+  .final-cta {
+    padding: 160px 48px 140px;
+    text-align: left;
+    background: var(--black);
+    border-top: 1px solid var(--rule-dark);
+    position: relative; overflow: hidden;
+  }
+  .final-cta .wrap { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; }
+  .final-cta-bloom {
+    position: absolute;
+    bottom: -40%; left: 50%;
+    transform: translateX(-50%);
+    width: 120%; height: 100%;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(103, 232, 249, 0.18) 0%,
+      rgba(103, 232, 249, 0.06) 35%,
+      transparent 70%
+    );
+    filter: blur(30px); pointer-events: none;
+  }
+  .final-cta .eyebrow-row {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 32px;
+  }
+  .final-cta .eyebrow-row .pulse {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--signal-orange);
+    box-shadow: 0 0 10px var(--signal-orange);
+    animation: regPulse 2.6s ease-in-out infinite;
+  }
+  @keyframes regPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .final-cta .eyebrow-row .label {
+    font: 500 11px/1 var(--font-mono);
+    letter-spacing: 0.20em; text-transform: uppercase;
+    color: var(--signal-orange);
+  }
+  .final-cta h2 {
+    font-size: clamp(56px, 8vw, 112px);
+    font-weight: 600; line-height: 0.98;
+    letter-spacing: -0.035em;
+    max-width: 18ch;
+  }
+  .final-cta .lead {
+    margin-top: 40px; font-size: 22px;
+    color: var(--fg-on-dark-2);
+    max-width: 56ch;
+  }
+  .final-cta .ctas { display: flex; gap: 14px; margin-top: 56px; }
+
+  @media (max-width: 900px) {
+    .hero { padding: 64px 20px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 32px; }
+    .crisis-stats { grid-template-columns: 1fr; }
+    .crisis-cell { padding: 32px; min-height: auto; }
+    .crisis-tertiary { grid-template-columns: 1fr; gap: 24px; }
+    .arg-cols { grid-template-columns: 1fr; gap: 32px; }
+    .maturity-grid { grid-template-columns: 1fr; gap: 40px; }
+    .industry-card { padding: 28px; }
+    .final-cta { padding: 80px 20px; }
+    .pull-quote { margin-top: 56px; padding-top: 32px; }
+  }
+</style>
+</head>
+<body data-screen-label="Homepage">
+
+<a class="skip-to-content" href="#main">Skip to content</a>
+
+<header class="topbar" role="banner">
+  <a class="brand" href="index.html"><span class="brand-dot"></span>eAi.OS</a>
+  <nav class="nav">
+    <a href="framework.html">Framework</a>
+    <a href="assess.html">Assess</a>
+    <a href="industries.html">Industries</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="resources.html">Resources</a>
+    <a href="about.html#book">Book</a>
+  </nav>
+  <div class="topbar-cta">
+    <a class="btn btn-ghost btn-sm" href="resources.html">Free chapter</a>
+    <a class="btn btn-primary btn-sm" href="assess.html">Run the assessment <span class="arrow">→</span></a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" style="display:contents;">
+
+<!-- HERO -->
+<section class="hero" data-screen-label="Hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-bloom"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow"><span class="tick"></span>eAi.OS · Enterprise AI Operating System</div>
+      <h1>The operating system that turns AI chaos into <span class="em">enterprise infrastructure.</span></h1>
+      <p class="lead">Five layers. One Control Plane. The architectural framework that disciplined enterprises use to move from fragmented pilots to governed, scalable, value-generating AI.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="assess.html">Run the assessment <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="framework.html">Read the framework <span class="arrow">→</span></a>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <div class="row"><span>EDITION</span><span class="v">2026</span></div>
+      <div class="row"><span>AUTHORED BY</span><span class="v">G. K. RAMALINGAM</span></div>
+      <div class="row"><span>FRAMEWORK</span><span class="v">v2026.05</span></div>
+      <div class="row"><span>STATUS</span><span class="v">IN PRESS</span></div>
+      <div class="row"><span>EU AI ACT</span><span class="v">2026.08.02</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2026 CRISIS -->
+<section class="section light" data-screen-label="2026 Crisis">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="label-rail">01 — THE 2026 CRISIS</div>
+      <div>
+        <h2>$200B spent. 95% of pilots return zero P&amp;L impact.</h2>
+        <p class="lead" style="margin-top:24px;color:var(--fg-on-light-2);">MIT, McKinsey, Gartner, and Deloitte all tell the same story in different words. The technology works. The operating model doesn’t.</p>
+      </div>
+    </div>
+
+    <div class="crisis-stats">
+      <div class="crisis-cell">
+        <div class="stat-num">95<span style="font-size:0.5em;color:var(--fg-on-light-3);letter-spacing:-0.02em;">%</span></div>
+        <div class="stat-cap">of GenAI pilots deliver <em>zero measurable P&amp;L impact</em><br/>MIT NANDA, 2026</div>
+      </div>
+      <div class="crisis-cell">
+        <div class="stat-num">6<span style="font-size:0.5em;color:var(--fg-on-light-3);letter-spacing:-0.02em;">%</span></div>
+        <div class="stat-cap">of organizations see <em>meaningful bottom-line value</em><br/>McKinsey 2025 Global AI Survey</div>
+      </div>
+      <div class="crisis-cell">
+        <div class="stat-num">50<span style="font-size:0.5em;color:var(--fg-on-light-3);letter-spacing:-0.02em;">%+</span></div>
+        <div class="stat-cap">of GenAI projects <em>abandoned post-POC</em><br/>Gartner, 2026</div>
+      </div>
+    </div>
+
+    <div class="crisis-tertiary">
+      <div class="row">
+        <strong style="color:var(--fg-on-light);">42%</strong> of companies abandoned most AI initiatives by mid-2025 (vs 17% the year before).
+        <span class="src">S&amp;P GLOBAL · 2025</span>
+      </div>
+      <div class="row">
+        Through 2026, <strong style="color:var(--fg-on-light);">60% of AI projects</strong> will be abandoned without AI-ready data.
+        <span class="src">GARTNER · 2026 FORECAST</span>
+      </div>
+      <div class="row">
+        <strong style="color:var(--fg-on-light);">>40% of agentic AI initiatives</strong> canceled by end-2027.
+        <span class="src">GARTNER · MULTI-YEAR FORECAST</span>
+      </div>
+    </div>
+
+    <div class="crisis-close">The problem isn’t the models. It’s the absence of an operating system.</div>
+  </div>
+</section>
+
+<!-- ARGUMENT -->
+<section class="section" data-screen-label="The Argument">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="label-rail">02 — THE ARGUMENT</div>
+      <div>
+        <h2>AI in 2026 is where computing was in 1992.</h2>
+      </div>
+    </div>
+
+    <div class="arg-cols">
+      <p>
+        Every department running its own pilots, its own data sources, its own governance. Sound familiar? In 1992 it was PCs. Linux and Windows NT solved it — not as another application, but as the <em style="color:var(--fg-on-dark);font-style:normal;">operating system</em>. A single kernel managed hardware, processes, files, and security. Suddenly everything interoperated. Experiments became production systems.
+      </p>
+      <p>
+        Powerful models are the new hardware. Copilots and agents are the new applications. The shadow AI in your departments is the new shadow IT. What’s missing — what determined who won the 1990s — is the operating system. <em style="color:var(--fg-on-dark);font-style:normal;">eAi.OS is that layer.</em>
+      </p>
+    </div>
+
+    <div class="pull-quote">Stop asking which use case to pilot next. Start asking what operating system you need so every use case can run reliably, scalably, and compliantly.”</div>
+  </div>
+</section>
+
+<!-- FRAMEWORK -->
+<section class="section light" data-screen-label="Framework">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="label-rail">03 — THE FRAMEWORK</div>
+      <div>
+        <h2>Five layers. One Control Plane.</h2>
+        <p class="lead" style="margin-top:24px;color:var(--fg-on-light-2);">Hover any layer to highlight it. The dependencies are explicit — Layer 1 is the foundation, the Control Plane is the kernel that orchestrates everything.</p>
+      </div>
+    </div>
+
+    <div class="framework-mount" id="framework-mount"></div>
+
+    <div class="framework-foot">
+      <div class="left">Each layer maps directly to a chapter of the book and a column on the maturity radar. The Control Plane sits above them all — the kernel that enforces policy, lifecycle, and observability.</div>
+      <a class="btn btn-primary" href="framework.html">Read the full framework <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- MATURITY teaser -->
+<section class="section" data-screen-label="Maturity Teaser">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="label-rail">04 — DIAGNOSE</div>
+      <div>
+        <h2>Where does your enterprise sit on the maturity radar?</h2>
+      </div>
+    </div>
+
+    <div class="maturity-grid">
+      <div class="maturity-copy">
+        <p>Most organizations score themselves higher than they actually are. Run the eAi.OS Maturity Assessment to plot your radar across all five layers and the Control Plane.</p>
+        <p style="margin-top:16px;">20 questions. 10 minutes. The most honest conversation your AI steering committee will have all year.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="assess.html">Run the assessment <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="framework.html#maturity">See scoring →</a>
+        </div>
+      </div>
+      <div class="radar-preview" aria-hidden="true">
+        <svg viewBox="-340 -260 680 520" role="img" aria-label="Sample maturity radar">
+          <!-- rings -->
+          <circle class="radar-ring" r="50" />
+          <circle class="radar-ring" r="100" />
+          <circle class="radar-ring" r="150" />
+          <circle class="radar-ring" r="200" />
+          <!-- 6 axes -->
+          <g id="radar-axes"></g>
+          <!-- reference shape (Level 4 = 160 of 200) -->
+          <polygon class="radar-ref" points="" id="radar-ref-poly" />
+          <!-- user shape (sample, lowest at governance) -->
+          <polygon class="radar-shape" points="" id="radar-user-poly" />
+          <!-- labels -->
+          <g id="radar-labels"></g>
+          <!-- center dot -->
+          <circle r="4" class="radar-tick" />
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRY PROOF -->
+<section class="section light" data-screen-label="Industry Proof">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="label-rail">05 — INDUSTRY PROOF</div>
+      <div>
+        <h2>Same operating system. Different stakes.</h2>
+        <p class="lead" style="margin-top:24px;color:var(--fg-on-light-2);">Three anonymized case studies pulled from chapters 10–12. The architecture is identical. The industries — and the economics — are very real.</p>
+      </div>
+    </div>
+
+    <div class="grid cols-3 industry-grid">
+      <div class="industry-card">
+        <div class="ind-eyebrow">Healthcare</div>
+        <h3>From documentation burnout to $14.7M EBIT.</h3>
+        <div class="ind-anon">A 12-hospital Midwest health system · 12–15 months</div>
+        <div class="ind-move">
+          <span class="from">Maturity 2.1</span>
+          <span class="arrow-mono">→</span>
+          <span class="to">4.7</span>
+        </div>
+        <ul>
+          <li>Documentation time <strong>−42%</strong></li>
+          <li>Readmissions <strong>−5.3 pp</strong> (18.4% → 13.1%)</li>
+          <li>Revenue cycle days <strong>58 → 34</strong></li>
+          <li><strong>$14.7M</strong> annualized EBIT uplift</li>
+          <li>EU AI Act high-risk audit passed, zero findings</li>
+        </ul>
+        <a class="ind-cta" href="industries.html#healthcare">Healthcare playbook <span class="arrow">→</span></a>
+      </div>
+
+      <div class="industry-card">
+        <div class="ind-eyebrow">Financial Services</div>
+        <h3>From 60+ scattered models to $243M annualized.</h3>
+        <div class="ind-anon">A major U.S. bank with insurance operations · 18 months</div>
+        <div class="ind-move">
+          <span class="from">Maturity 2.4</span>
+          <span class="arrow-mono">→</span>
+          <span class="to">4.6</span>
+        </div>
+        <ul>
+          <li>Fraud losses <strong>−38%</strong> ($127M)</li>
+          <li>Lending decisions <strong>11 days → &lt;3 min</strong></li>
+          <li>Claims STP <strong>31% → 82%</strong></li>
+          <li><strong>$243M</strong> total annualized P&amp;L</li>
+          <li>EU AI Act + Colorado compliance automated</li>
+        </ul>
+        <a class="ind-cta" href="industries.html#finance">Finance playbook <span class="arrow">→</span></a>
+      </div>
+
+      <div class="industry-card">
+        <div class="ind-eyebrow">Manufacturing &amp; Retail</div>
+        <h3>From firefighting to self-optimizing operations.</h3>
+        <div class="ind-anon">A Fortune 500 manufacturer with retail ops · 15 months</div>
+        <div class="ind-move">
+          <span class="from">Maturity 2.3</span>
+          <span class="arrow-mono">→</span>
+          <span class="to">4.8</span>
+        </div>
+        <ul>
+          <li>Unplanned downtime <strong>−47%</strong></li>
+          <li>Forecast accuracy <strong>68% → 91%</strong></li>
+          <li>Inventory turns <strong>4.2× → 7.8×</strong></li>
+          <li>Same-store sales <strong>+12%</strong></li>
+          <li><strong>$287M</strong> annualized operating income</li>
+        </ul>
+        <a class="ind-cta" href="industries.html#operations">Operations playbook <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" data-screen-label="Final CTA">
+  <div class="final-cta-bloom"></div>
+  <div class="wrap">
+    <div class="eyebrow-row">
+      <span class="pulse"></span>
+      <span class="label">2026.08.02 — EU AI Act high-risk enforcement</span>
+    </div>
+    <h2>The regulatory clock is not waiting.</h2>
+    <p class="lead">Run the assessment. Get your radar. Get a personalized 90-day plan to close the gap before high-risk obligations become enforceable.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="assess.html">Run the assessment <span class="arrow">→</span></a>
+      <a class="btn btn-ghost" href="about.html#book">Pre-order the book <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="grid-foot">
+    <div>
+      <a href="index.html" style="color:var(--fg-on-dark);text-decoration:none;font:600 18px/1 var(--font-sans);letter-spacing:-0.02em;display:inline-flex;gap:10px;align-items:center;">
+        <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--signal-cyan);box-shadow:0 0 10px var(--signal-cyan);"></span>
+        eAi.OS
+      </a>
+      <p style="margin-top:16px;max-width:36ch;color:var(--fg-on-dark-3);font:400 13px/1.5 var(--font-mono);letter-spacing:0.02em;">
+        The operating system for enterprise AI. Five layers + Control Plane. By Ganesh Kumaran Ramalingam.
+      </p>
+    </div>
+    <div>
+      <h4>eAi.OS</h4>
+      <ul>
+        <li><a href="framework.html">Framework</a></li>
+        <li><a href="assess.html">Assess</a></li>
+        <li><a href="industries.html">Industries</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Book</h4>
+      <ul>
+        <li><a href="about.html#book">Pre-order</a></li>
+        <li><a href="resources.html">Free chapter</a></li>
+        <li><a href="about.html">About the author</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/ganeshkumaranramalingam/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://ganeshramalingam.us" target="_blank" rel="noopener">ganeshramalingam.us</a></li>
+        <li><a href="resources.html">Newsletter</a></li>
+        <li><a href="about.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="build-line">
+    <span>BUILD 0.7.0 · 2026.05.08 · /index.html</span>
+    <span>EU AI ACT HIGH-RISK ENFORCEMENT — 2026.08.02</span>
+  </div>
+</footer>
+
+<!-- Build the radar SVG once on load -->
+<script>
+  (function buildRadar() {
+    const labels = ['Data Fabric','AI Platform','Products & Agents','Governance','Business Integ.','Control Plane'];
+    // sample user shape: 2.6, 3.1, 2.4, 1.8, 2.0, 1.6 (out of 5 → multiply by 40 for the 200 ring)
+    const userScores = [2.6, 3.1, 2.4, 1.8, 2.0, 1.6];
+    // reference shape — Level 4
+    const refScore = 4.0;
+    const N = labels.length;
+    const axes = document.getElementById('radar-axes');
+    const labelG = document.getElementById('radar-labels');
+    const userPoly = document.getElementById('radar-user-poly');
+    const refPoly = document.getElementById('radar-ref-poly');
+
+    function pt(angle, r) {
+      const x = Math.cos(angle) * r;
+      const y = Math.sin(angle) * r;
+      return [x, y];
+    }
+    const userPts = [];
+    const refPts = [];
+    for (let i = 0; i < N; i++) {
+      const a = (-Math.PI / 2) + (i * (2 * Math.PI / N));
+      // axis line
+      const [ex, ey] = pt(a, 200);
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', 0); line.setAttribute('y1', 0);
+      line.setAttribute('x2', ex.toFixed(2)); line.setAttribute('y2', ey.toFixed(2));
+      line.setAttribute('class', 'radar-axis');
+      axes.appendChild(line);
+      // label
+      const [lx, ly] = pt(a, 232);
+      const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      lbl.setAttribute('x', lx.toFixed(2)); lbl.setAttribute('y', ly.toFixed(2));
+      lbl.setAttribute('text-anchor', lx < -10 ? 'end' : (lx > 10 ? 'start' : 'middle'));
+      lbl.setAttribute('dominant-baseline', ly < -10 ? 'baseline' : (ly > 10 ? 'hanging' : 'middle'));
+      lbl.setAttribute('class', 'radar-label');
+      lbl.textContent = labels[i];
+      labelG.appendChild(lbl);
+      // user shape
+      const [ux, uy] = pt(a, userScores[i] * 40);
+      userPts.push(ux.toFixed(2) + ',' + uy.toFixed(2));
+      // ref shape
+      const [rx, ry] = pt(a, refScore * 40);
+      refPts.push(rx.toFixed(2) + ',' + ry.toFixed(2));
+    }
+    userPoly.setAttribute('points', userPts.join(' '));
+    refPoly.setAttribute('points', refPts.join(' '));
+  })();
+</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="assets/layer-stack.jsx"></script>
+<script type="text/babel">
+  // The 'light' theme variant for the framework section needs orb/grid colors that work on paper.
+  // Wrap LayerStack and override CSS via a class on the mount.
+  const mount = document.getElementById('framework-mount');
+  ReactDOM.createRoot(mount).render(
+    React.createElement(window.LayerStack, {
+      bloomIntensity: 0.85,
+      bloomMotion: 'pulse',
+      stackTreatment: 'rows',
+      showOrb: true,
+      theme: 'light',
+      expandable: false,
+    })
+  );
+</script>
+
+<!-- Light-theme adjustments for the layer stack on paper background -->
+<style>
+  /* Override stack styles inside .light section to read on paper */
+  .section.light .layer-stack-rows { background: var(--paper); border-color: var(--rule-light); }
+  .section.light .layer-row { background: var(--paper); border-top-color: var(--rule-light); }
+  .section.light .layer-row.is-hover { background: var(--paper-2); }
+  .section.light .layer-name { color: var(--fg-on-light); }
+  .section.light .layer-desc { color: var(--fg-on-light-3); }
+  .section.light .layer-num { color: var(--fg-on-light-3); }
+  .section.light .cp-label .cp-title { color: var(--fg-on-light); }
+  .section.light .cp-label .cp-sub { color: var(--fg-on-light-3); }
+  .section.light .cp-orb-mount::after { background: var(--rule-light); }
+  /* The orb's grid has cyan tint that's invisible on paper — soften on light */
+  .section.light .cp-orb .cp-grid {
+    background-image:
+      linear-gradient(to right, rgba(10, 10, 10, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(10, 10, 10, 0.08) 1px, transparent 1px);
+  }
+  /* Cyan bloom stays cyan but is much fainter on paper */
+  .section.light .cp-orb .cp-bloom {
+    background: radial-gradient(
+      circle at center,
+      rgba(0, 180, 200, calc(0.30 * var(--bloom-opacity, 1))) 0%,
+      rgba(0, 180, 200, calc(0.12 * var(--bloom-opacity, 1))) 28%,
+      rgba(0, 180, 200, 0) 65%
+    );
+  }
+  .section.light .cp-orb .cp-core {
+    background: var(--signal-teal);
+    box-shadow: 0 0 20px rgba(0, 212, 200, 0.7), 0 0 50px rgba(0, 212, 200, 0.4);
+  }
+  .section.light .signal-dot.cyan { background: var(--signal-teal); box-shadow: 0 0 8px rgba(0,212,200,0.6); }
+</style>
+
+<!-- — TWEAKS PANEL — -->
+<style>
+  .tw-toggle { display: none; }
+  .tw-toggle.on { display: block; }
+  .tw-panel {
+    position: fixed; bottom: 24px; right: 24px; z-index: 90;
+    width: 320px; max-width: calc(100vw - 32px);
+    background: rgba(10,10,10,0.96); backdrop-filter: blur(12px);
+    border: 1px solid var(--rule-dark-2);
+    color: var(--fg-on-dark);
+    font-family: var(--font-sans);
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6);
+  }
+  .tw-head { display:flex; justify-content:space-between; align-items:center; padding: 14px 18px; border-bottom: 1px solid var(--rule-dark); }
+  .tw-head h4 { font: 500 11px/1 var(--font-mono); letter-spacing: 0.20em; text-transform: uppercase; color: var(--fg-on-dark-3); margin:0; }
+  .tw-head h4 .pip { display:inline-block; width:6px; height:6px; border-radius:50%; background: var(--accent, var(--signal-cyan)); box-shadow: 0 0 6px var(--accent, var(--signal-cyan)); margin-right:8px; transform:translateY(-1px); }
+  .tw-close { background:transparent; border:0; color: var(--fg-on-dark-3); cursor:pointer; font: 500 14px/1 var(--font-mono); padding:4px 6px; }
+  .tw-close:hover { color: var(--fg-on-dark); }
+  .tw-body { padding: 16px 18px; display:flex; flex-direction:column; gap: 18px; }
+  .tw-row { display:flex; flex-direction:column; gap:8px; }
+  .tw-row .lbl { font: 500 10px/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-on-dark-3); }
+  .tw-swatches { display:flex; gap:8px; }
+  .tw-sw { flex:1; height: 32px; border: 1px solid var(--rule-dark); cursor: pointer; position: relative; transition: border-color .15s; }
+  .tw-sw:hover { border-color: var(--fg-on-dark-2); }
+  .tw-sw.active { border-color: var(--fg-on-dark); }
+  .tw-sw.active::after { content:""; position:absolute; inset:-1px; border:1px solid var(--accent, var(--signal-cyan)); pointer-events:none; }
+  .tw-seg { display:flex; border: 1px solid var(--rule-dark); }
+  .tw-seg button { flex:1; background:transparent; border:0; color: var(--fg-on-dark-2); font: 500 11px/1 var(--font-mono); letter-spacing: 0.10em; text-transform: uppercase; padding: 10px 8px; cursor:pointer; transition: background .15s, color .15s; }
+  .tw-seg button + button { border-left: 1px solid var(--rule-dark); }
+  .tw-seg button:hover { color: var(--fg-on-dark); }
+  .tw-seg button.active { background: var(--fg-on-dark); color: var(--black); }
+  .tw-foot { padding: 10px 18px; border-top: 1px solid var(--rule-dark); font: 400 10px/1.4 var(--font-mono); letter-spacing: 0.04em; color: var(--fg-on-dark-3); }
+
+  /* Accent variants — re-map signal-cyan everywhere it appears */
+  body.accent-orange { --signal-cyan: #FF6200; }
+  body.accent-emerald { --signal-cyan: #00C48C; }
+
+  /* Density */
+  body.density-compact .section { padding-top: 64px; padding-bottom: 64px; }
+  body.density-compact .hero { padding-top: 80px; padding-bottom: 64px; }
+
+  /* Reduced motion preview */
+  body.no-motion *, body.no-motion *::before, body.no-motion *::after { animation: none !important; transition: none !important; }
+</style>
+
+<aside class="tw-panel tw-toggle" id="tw-panel" role="dialog" aria-label="Design tweaks">
+  <div class="tw-head">
+    <h4><span class="pip"></span>Tweaks</h4>
+    <button class="tw-close" type="button" id="tw-close" aria-label="Close tweaks">✕</button>
+  </div>
+  <div class="tw-body">
+    <div class="tw-row">
+      <span class="lbl">Signal accent</span>
+      <div class="tw-swatches" id="tw-accent">
+        <button class="tw-sw" data-val="cyan" style="background:#67E8F9" aria-label="Cyan"></button>
+        <button class="tw-sw" data-val="orange" style="background:#FF6200" aria-label="Orange"></button>
+        <button class="tw-sw" data-val="emerald" style="background:#00C48C" aria-label="Emerald"></button>
+      </div>
+    </div>
+    <div class="tw-row">
+      <span class="lbl">Density</span>
+      <div class="tw-seg" id="tw-density">
+        <button data-val="comfortable">Comfortable</button>
+        <button data-val="compact">Compact</button>
+      </div>
+    </div>
+    <div class="tw-row">
+      <span class="lbl">Motion</span>
+      <div class="tw-seg" id="tw-motion">
+        <button data-val="on">On</button>
+        <button data-val="off">Off</button>
+      </div>
+    </div>
+  </div>
+  <div class="tw-foot">PERSISTED · SURVIVES RELOAD</div>
+</aside>
+
+<script>
+(function tweaks() {
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "accent": "cyan",
+    "density": "comfortable",
+    "motion": "on"
+  }/*EDITMODE-END*/;
+  const state = Object.assign({}, TWEAK_DEFAULTS);
+  const panel = document.getElementById('tw-panel');
+  const closeBtn = document.getElementById('tw-close');
+  function apply() {
+    document.body.classList.toggle('accent-orange', state.accent === 'orange');
+    document.body.classList.toggle('accent-emerald', state.accent === 'emerald');
+    document.body.classList.toggle('density-compact', state.density === 'compact');
+    document.body.classList.toggle('no-motion', state.motion === 'off');
+    document.querySelectorAll('#tw-accent .tw-sw').forEach(b => b.classList.toggle('active', b.dataset.val === state.accent));
+    document.querySelectorAll('#tw-density button').forEach(b => b.classList.toggle('active', b.dataset.val === state.density));
+    document.querySelectorAll('#tw-motion button').forEach(b => b.classList.toggle('active', b.dataset.val === state.motion));
+  }
+  function set(key, val) {
+    state[key] = val; apply();
+    try { window.parent.postMessage({type:'__edit_mode_set_keys', edits: {[key]: val}}, '*'); } catch(e){}
+  }
+  document.querySelectorAll('#tw-accent .tw-sw').forEach(b => b.addEventListener('click', () => set('accent', b.dataset.val)));
+  document.querySelectorAll('#tw-density button').forEach(b => b.addEventListener('click', () => set('density', b.dataset.val)));
+  document.querySelectorAll('#tw-motion button').forEach(b => b.addEventListener('click', () => set('motion', b.dataset.val)));
+  closeBtn.addEventListener('click', () => {
+    panel.classList.remove('on');
+    try { window.parent.postMessage({type:'__edit_mode_dismissed'}, '*'); } catch(e){}
+  });
+  window.addEventListener('message', e => {
+    if (!e.data || typeof e.data !== 'object') return;
+    if (e.data.type === '__activate_edit_mode') panel.classList.add('on');
+    if (e.data.type === '__deactivate_edit_mode') panel.classList.remove('on');
+  });
+  apply();
+  try { window.parent.postMessage({type:'__edit_mode_available'}, '*'); } catch(e){}
+})();
+</script>
+
+</body>
+</html>

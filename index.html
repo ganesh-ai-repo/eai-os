@@ -1,0 +1,1603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>eAi.OS · The Operating System for Enterprise AI</title>
+<meta name="description" content="Five layers, one Control Plane. The architectural framework that turns fragmented AI pilots into governed, scalable enterprise infrastructure. By Ganesh Kumaran Ramalingam." />
+<link rel="canonical" href="https://eai-os.com/" />
+<meta name="theme-color" content="#07080A" />
+<meta name="author" content="Ganesh Kumaran Ramalingam" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="eAi.OS" />
+<meta property="og:url" content="https://eai-os.com/" />
+<meta property="og:title" content="eAi.OS · The Operating System for Enterprise AI" />
+<meta property="og:description" content="Five layers. One Control Plane. The framework that moves enterprises from pilot purgatory to a governed, end-to-end AI value stream in 90 days." />
+<meta property="og:image" content="https://eai-os.com/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;540;560;580;620;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+
+<link rel="stylesheet" href="assets/eaios.css" />
+
+<style>
+  /* ————————————————————————————————————————————————————————
+   * HERO
+   * ———————————————————————————————————————————————————————— */
+  .hero {
+    position: relative; overflow: hidden;
+    padding: 120px 0 96px;
+    background: var(--ink);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.038) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.038) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, black 0%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, black 0%, transparent 75%);
+    pointer-events: none;
+  }
+  .hero-glow {
+    position: absolute; pointer-events: none;
+    top: -20%; right: -10%;
+    width: 70vw; max-width: 1100px;
+    height: 70vw; max-height: 1100px;
+    background: radial-gradient(circle at center,
+      rgba(103,232,249,0.18) 0%,
+      rgba(103,232,249,0.06) 30%,
+      transparent 65%);
+    filter: blur(20px);
+  }
+  .hero-grid {
+    position: relative; z-index: 1;
+    max-width: var(--max); margin: 0 auto;
+    padding: 0 var(--gutter);
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 80px;
+    align-items: stretch;
+  }
+  .hero-left { display: flex; flex-direction: column; gap: 40px; }
+  .hero-eyebrow-row {
+    display: flex; align-items: center; gap: 16px;
+    flex-wrap: wrap;
+  }
+  .hero h1 {
+    font-size: clamp(54px, 7.2vw, 116px);
+    line-height: 0.92;
+  }
+  .hero h1 .strike { color: var(--on-ink-3); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .hero h1 .em { color: var(--sig-kernel); }
+  .hero .sub {
+    font-size: clamp(17px, 1.25vw, 20px);
+    line-height: 1.5;
+    color: var(--on-ink-2);
+    max-width: 56ch;
+  }
+  .hero .ctas {
+    display: flex; gap: 12px; flex-wrap: wrap;
+  }
+  .hero-foot {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--ink-line);
+    padding-top: 24px;
+    gap: 0;
+  }
+  .hero-foot .cell-foot {
+    border-right: 1px solid var(--ink-line);
+    padding-right: 20px;
+  }
+  .hero-foot .cell-foot:last-child { border-right: 0; }
+  .hero-foot .lbl {
+    font: 500 9.5px/1 var(--font-mono);
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: var(--on-ink-4);
+    margin-bottom: 8px;
+  }
+  .hero-foot .val {
+    font: 500 22px/1.05 var(--font-display);
+    letter-spacing: -0.02em;
+    color: var(--on-ink);
+  }
+  .hero-foot .val.k { color: var(--sig-kernel); }
+  .hero-foot .val.a { color: var(--sig-amber); }
+  .hero-foot .sub2 {
+    font: 400 10.5px/1.4 var(--font-mono);
+    color: var(--on-ink-3);
+    letter-spacing: 0.06em;
+    margin-top: 6px;
+  }
+
+  /* Kernel viz container */
+  .kernel-viz {
+    position: relative;
+    border: 1px solid var(--ink-line-2);
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.025) 0%, rgba(255,255,255,0) 50%),
+      var(--ink-2);
+    min-height: 580px;
+    display: flex; flex-direction: column;
+  }
+  .kernel-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--ink-line);
+    font: 500 10.5px/1 var(--font-mono);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--on-ink-3);
+  }
+  .kernel-head .l { color: var(--sig-kernel); }
+  .kernel-head .r { display: flex; gap: 16px; }
+  .kernel-head .r span { display: inline-flex; align-items: center; gap: 6px; }
+  .kernel-head .r .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--sig-live); box-shadow: 0 0 6px var(--sig-live); animation: pulseLive 2s infinite; }
+
+  .kernel-body { flex: 1; display: flex; flex-direction: column; }
+  .klayer {
+    position: relative;
+    display: grid;
+    grid-template-columns: 48px 1fr 100px 80px;
+    gap: 16px;
+    padding: 18px 16px;
+    border-bottom: 1px solid var(--ink-line);
+    align-items: center;
+    transition: background .2s;
+  }
+  .klayer:last-child { border-bottom: 0; }
+  .klayer:hover { background: var(--ink-3); }
+  .klayer .lk {
+    font: 500 10.5px/1 var(--font-mono);
+    letter-spacing: 0.16em;
+    color: var(--on-ink-4);
+  }
+  .klayer .ll {
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .klayer .ll .name {
+    font: 540 16px/1.1 var(--font-display);
+    letter-spacing: -0.012em;
+    color: var(--on-ink);
+  }
+  .klayer .ll .desc {
+    font: 400 11px/1.4 var(--font-mono);
+    color: var(--on-ink-3);
+    letter-spacing: 0.02em;
+  }
+  .klayer .lstat {
+    font: 500 11px/1 var(--font-mono);
+    letter-spacing: 0.06em;
+    color: var(--on-ink-2);
+    text-align: right;
+  }
+  .klayer .lstat .v {
+    display: block;
+    font: 540 18px/1 var(--font-display);
+    letter-spacing: -0.012em;
+    color: var(--on-ink);
+    margin-bottom: 4px;
+  }
+  .klayer .ldot {
+    display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+  }
+  .klayer .ldot .d {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+  .klayer.l1 .ldot .d { background: var(--layer-1); box-shadow: 0 0 8px var(--layer-1); }
+  .klayer.l2 .ldot .d { background: var(--layer-2); box-shadow: 0 0 8px var(--layer-2); }
+  .klayer.l3 .ldot .d { background: var(--layer-3); box-shadow: 0 0 8px var(--layer-3); }
+  .klayer.l4 .ldot .d { background: var(--layer-4); box-shadow: 0 0 8px var(--layer-4); }
+  .klayer.l5 .ldot .d { background: var(--layer-5); box-shadow: 0 0 8px var(--layer-5); }
+  .klayer .ldot .sk {
+    font: 500 9.5px/1 var(--font-mono);
+    color: var(--on-ink-4);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* Kernel spine on the left */
+  .kspine {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg,
+      rgba(103,232,249,0) 0%,
+      rgba(103,232,249,0.5) 15%,
+      rgba(103,232,249,0.9) 50%,
+      rgba(103,232,249,0.5) 85%,
+      rgba(103,232,249,0) 100%);
+    box-shadow: 0 0 20px var(--sig-kernel), 0 0 50px rgba(103,232,249,0.4);
+    pointer-events: none;
+  }
+  .kspine::before {
+    content: ""; position: absolute;
+    left: 0; right: 0;
+    top: 50%; height: 60px;
+    background: var(--sig-kernel);
+    box-shadow: 0 0 28px var(--sig-kernel), 0 0 60px rgba(103,232,249,0.6);
+    transform: translateY(-50%);
+    animation: kspineFlow 4s ease-in-out infinite;
+  }
+  @keyframes kspineFlow {
+    0% { transform: translate(0, -380%); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translate(0, 380%); opacity: 0; }
+  }
+
+  .kernel-foot {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--ink-line);
+  }
+  .kernel-foot > div {
+    padding: 14px 16px;
+    border-right: 1px solid var(--ink-line);
+  }
+  .kernel-foot > div:last-child { border-right: 0; }
+  .kernel-foot .lbl {
+    font: 500 9.5px/1 var(--font-mono);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--on-ink-4);
+    margin-bottom: 6px;
+  }
+  .kernel-foot .val {
+    font: 540 18px/1 var(--font-display);
+    letter-spacing: -0.018em;
+    color: var(--on-ink);
+  }
+  .kernel-foot .val.k { color: var(--sig-kernel); }
+
+  @media (max-width: 1100px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 56px; }
+    .kernel-viz { min-height: 540px; }
+  }
+  @media (max-width: 700px) {
+    .hero { padding: 64px 0 56px; }
+    .hero-foot { grid-template-columns: 1fr 1fr; gap: 16px 0; }
+    .hero-foot .cell-foot { border-right: 0; padding-right: 0; }
+    .klayer { grid-template-columns: 1fr; gap: 8px; }
+    .klayer .lk { font-size: 10px; }
+    .klayer .lstat, .klayer .ldot { text-align: left; justify-content: flex-start; }
+  }
+
+  /* ————————————————————————————————————————————————————————
+   * SYSTEM LOG (Crisis)
+   * ———————————————————————————————————————————————————————— */
+  .crisis-stage {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 64px;
+    align-items: start;
+  }
+  @media (max-width: 1000px) {
+    .crisis-stage { grid-template-columns: 1fr; gap: 32px; }
+  }
+  .crisis-stage h2 {
+    color: var(--on-paper);
+  }
+  .crisis-stage .stage-l { position: sticky; top: 100px; }
+  .crisis-stage .stage-l p { margin-top: 24px; font-size: 17px; max-width: 38ch; }
+  .crisis-stage .stage-l .closer {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--paper-line);
+    font: 540 clamp(20px, 1.8vw, 26px)/1.3 var(--font-display);
+    letter-spacing: -0.022em;
+    color: var(--on-paper);
+    max-width: 30ch;
+    text-wrap: balance;
+  }
+  .console {
+    border-top: 1px solid var(--paper-line);
+    border-bottom: 1px solid var(--paper-line);
+    background: rgba(0,0,0,0.015);
+  }
+  .console-head {
+    display: grid;
+    grid-template-columns: 64px 100px 120px 1fr auto;
+    gap: 24px;
+    padding: 12px 24px;
+    font: 500 9.5px/1 var(--font-mono);
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: var(--on-paper-4);
+    border-bottom: 1px solid var(--paper-line);
+    background: rgba(0,0,0,0.025);
+  }
+  @media (max-width: 900px) {
+    .console-head { display: none; }
+  }
+
+  /* ————————————————————————————————————————————————————————
+   * THE PATTERN (1992 / 2026 diptych)
+   * ———————————————————————————————————————————————————————— */
+  .pattern-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--ink-line);
+    background: var(--ink-line);
+    gap: 1px;
+  }
+  @media (max-width: 900px) {
+    .pattern-grid { grid-template-columns: 1fr; }
+  }
+  .pcol {
+    background: var(--ink);
+    padding: 56px 40px;
+    display: flex; flex-direction: column;
+    min-height: 480px;
+    position: relative;
+  }
+  .pcol.now { background: var(--ink-2); }
+  .pcol .ptag {
+    font: 500 10.5px/1 var(--font-mono);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--on-ink-3);
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .pcol.now .ptag { color: var(--sig-kernel); }
+  .pcol .ptag::before {
+    content:""; width: 8px; height: 8px; border-radius: 50%;
+    background: currentColor; opacity: 0.6;
+  }
+  .pcol h3.kept {
+    font: 540 clamp(28px, 3.2vw, 44px)/1.05 var(--font-display);
+    letter-spacing: -0.028em;
+    color: var(--on-ink);
+    margin-top: 24px;
+    text-wrap: balance;
+  }
+  .pcol p {
+    margin-top: 20px;
+    font-size: 16px;
+    max-width: 44ch;
+  }
+  .pcol .pdiag {
+    margin-top: auto;
+    padding-top: 40px;
+  }
+  .pdiag-rows {
+    display: flex; flex-direction: column; gap: 12px;
+    border-top: 1px solid var(--ink-line);
+    padding-top: 20px;
+  }
+  .pdiag-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 16px;
+    font: 450 13px/1.4 var(--font-mono);
+    letter-spacing: 0;
+    color: var(--on-ink-2);
+  }
+  .pdiag-row .k { color: var(--on-ink-4); text-transform: uppercase; letter-spacing: 0.10em; font-size: 11px; }
+  .pdiag-row .v { color: var(--on-ink); }
+  .pcol.now .pdiag-row .v { color: var(--sig-kernel); }
+
+  /* ————————————————————————————————————————————————————————
+   * ARCHITECTURE SECTION (cross-section)
+   * ———————————————————————————————————————————————————————— */
+  .arch-stage {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+  @media (max-width: 1000px) {
+    .arch-stage { grid-template-columns: 1fr; }
+  }
+  .arch-stage h2 { color: var(--on-paper); }
+  .arch-stage .arch-copy { padding-right: 32px; }
+  .arch-stage .arch-copy p { font-size: 17px; line-height: 1.55; max-width: 50ch; }
+  .arch-stage .arch-copy p + p { margin-top: 18px; }
+  .arch-stage .arch-cta { margin-top: 36px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .xsection {
+    position: relative;
+    border: 1px solid var(--paper-line-2);
+    background: var(--paper);
+  }
+  .xsection-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--paper-line);
+    font: 500 10.5px/1 var(--font-mono);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--on-paper-3);
+  }
+  .xsection-head .k { color: var(--on-paper); }
+  .xsection-body { position: relative; }
+  .xrow {
+    display: grid;
+    grid-template-columns: 56px 1fr 220px;
+    gap: 20px;
+    padding: 22px 24px 22px 56px;
+    border-top: 1px solid var(--paper-line);
+    position: relative;
+    transition: background .15s;
+  }
+  .xrow:hover { background: var(--paper-2); }
+  .xrow:first-child { border-top: 0; }
+  .xrow .xn {
+    font: 500 11px/1 var(--font-mono);
+    color: var(--on-paper-4);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding-top: 6px;
+  }
+  .xrow .xtitle {
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .xrow .xtitle .nm {
+    font: 540 21px/1.1 var(--font-display);
+    letter-spacing: -0.022em;
+    color: var(--on-paper);
+  }
+  .xrow .xtitle .dc {
+    font: 450 14px/1.45 var(--font-sans);
+    letter-spacing: -0.008em;
+    color: var(--on-paper-2);
+    max-width: 52ch;
+  }
+  .xrow .xchips {
+    display: flex; flex-direction: column; gap: 6px;
+    align-items: flex-end;
+  }
+  .xrow .xchip {
+    font: 500 10px/1 var(--font-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--on-paper-3);
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .xrow .xchip .d {
+    width: 6px; height: 6px; border-radius: 50%;
+  }
+  .xrow.x1 .xchip .d { background: var(--layer-1); }
+  .xrow.x2 .xchip .d { background: var(--layer-2); }
+  .xrow.x3 .xchip .d { background: var(--layer-3); }
+  .xrow.x4 .xchip .d { background: var(--layer-4); }
+  .xrow.x5 .xchip .d { background: var(--layer-5); }
+
+  /* Vertical kernel spine */
+  .xspine {
+    position: absolute;
+    left: 28px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg,
+      transparent 0%,
+      rgba(0,180,200,0.4) 8%,
+      rgba(0,180,200,0.9) 50%,
+      rgba(0,180,200,0.4) 92%,
+      transparent 100%);
+    pointer-events: none;
+  }
+  .xrow::before {
+    content: "";
+    position: absolute;
+    left: 22px; top: 50%;
+    width: 14px; height: 14px;
+    border: 1px solid rgba(0,180,200,0.5);
+    background: var(--paper);
+    transform: translateY(-50%) rotate(45deg);
+  }
+  .xrow::after {
+    content: "";
+    position: absolute;
+    left: 27px; top: 50%;
+    width: 4px; height: 4px;
+    background: var(--signal-teal);
+    box-shadow: 0 0 10px var(--signal-teal);
+    transform: translateY(-50%);
+    border-radius: 50%;
+  }
+  .xsection-cp {
+    padding: 18px 24px 18px 56px;
+    border-top: 1px solid var(--paper-line);
+    background: var(--paper-2);
+    display: grid;
+    grid-template-columns: 56px 1fr 220px;
+    gap: 20px;
+    position: relative;
+  }
+  .xsection-cp::before {
+    content: "";
+    position: absolute;
+    left: 18px; top: 50%;
+    width: 22px; height: 22px;
+    border: 1.5px solid var(--signal-teal);
+    background: var(--paper);
+    transform: translateY(-50%) rotate(45deg);
+    box-shadow: 0 0 14px rgba(0,180,200,0.4);
+  }
+  .xsection-cp::after {
+    content: "";
+    position: absolute;
+    left: 28px; top: 50%;
+    width: 8px; height: 8px;
+    background: var(--signal-teal);
+    box-shadow: 0 0 16px var(--signal-teal), 0 0 32px rgba(0,180,200,0.6);
+    transform: translateY(-50%);
+    border-radius: 50%;
+  }
+  .xsection-cp .xn { color: var(--signal-teal); }
+  .xsection-cp .nm { color: var(--on-paper); }
+  .xsection-cp .dc { color: var(--on-paper-2); }
+  .xsection-cp .xchip .d { background: var(--signal-teal); box-shadow: 0 0 6px var(--signal-teal); }
+
+  @media (max-width: 900px) {
+    .xrow, .xsection-cp { grid-template-columns: 40px 1fr; padding-left: 48px; padding-right: 16px; }
+    .xrow .xchips { display: none; }
+  }
+
+  /* ————————————————————————————————————————————————————————
+   * MATURITY SPECTRUM
+   * ———————————————————————————————————————————————————————— */
+  .spectrum-stage {
+    margin-top: 24px;
+  }
+  .spectrum-bar {
+    position: relative;
+    height: 12px;
+    background: linear-gradient(90deg,
+      rgba(255,255,255,0.06) 0%,
+      rgba(255,166,77,0.4) 50%,
+      rgba(0,224,143,0.7) 100%);
+    border: 1px solid var(--ink-line);
+    margin-bottom: 16px;
+  }
+  .spectrum-bar .mk {
+    position: absolute; top: -4px; bottom: -4px; width: 1px;
+    background: var(--ink-line-2);
+  }
+  .spectrum-labels {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    margin-bottom: 64px;
+  }
+  .spectrum-labels .lvl {
+    border-right: 1px solid var(--ink-line);
+    padding: 16px 20px 0 0;
+  }
+  .spectrum-labels .lvl:last-child { border-right: 0; }
+  .spectrum-labels .lvl .num {
+    font: 500 10.5px/1 var(--font-mono);
+    letter-spacing: 0.22em;
+    color: var(--on-ink-4);
+    margin-bottom: 8px;
+  }
+  .spectrum-labels .lvl .nm {
+    font: 540 22px/1.1 var(--font-display);
+    letter-spacing: -0.022em;
+    color: var(--on-ink);
+    margin-bottom: 6px;
+  }
+  .spectrum-labels .lvl .rg {
+    font: 500 10px/1 var(--font-mono);
+    letter-spacing: 0.12em;
+    color: var(--on-ink-3);
+    margin-bottom: 12px;
+  }
+  .spectrum-labels .lvl .ds {
+    font: 400 12.5px/1.5 var(--font-sans);
+    letter-spacing: -0.008em;
+    color: var(--on-ink-2);
+    max-width: 28ch;
+  }
+  .spectrum-labels .lvl.you {
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), transparent);
+  }
+  .spectrum-labels .lvl.you .nm { color: var(--sig-kernel); }
+  .spectrum-labels .lvl.target .nm { color: var(--sig-live); }
+
+  .spectrum-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--ink-line);
+    border-bottom: 1px solid var(--ink-line);
+  }
+  .spectrum-stats > div {
+    padding: 28px 24px 28px 0;
+    border-right: 1px solid var(--ink-line);
+  }
+  .spectrum-stats > div:last-child { border-right: 0; padding-right: 0; }
+  .spectrum-stats .v {
+    font: 540 clamp(40px, 4.4vw, 64px)/0.95 var(--font-display);
+    letter-spacing: -0.04em;
+    color: var(--on-ink);
+  }
+  .spectrum-stats .v .u { font-size: 0.5em; color: var(--on-ink-3); margin-left: 4px; }
+  .spectrum-stats .l {
+    margin-top: 18px;
+    font: 400 13px/1.5 var(--font-sans);
+    color: var(--on-ink-2);
+    max-width: 36ch;
+  }
+  @media (max-width: 900px) {
+    .spectrum-labels { grid-template-columns: 1fr; }
+    .spectrum-labels .lvl { border-right: 0; border-bottom: 1px solid var(--ink-line); padding: 16px 0; }
+    .spectrum-stats { grid-template-columns: 1fr; }
+    .spectrum-stats > div { border-right: 0; border-bottom: 1px solid var(--ink-line); }
+  }
+
+  /* ————————————————————————————————————————————————————————
+   * INDUSTRY (triptych)
+   * ———————————————————————————————————————————————————————— */
+  .ind-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--paper-line);
+    background: var(--paper-line);
+    gap: 1px;
+  }
+  @media (max-width: 1000px) { .ind-grid { grid-template-columns: 1fr; } }
+  .ind-card {
+    background: var(--paper);
+    padding: 36px 32px;
+    display: flex; flex-direction: column;
+    min-height: 480px;
+  }
+  .ind-card .ind-eyebrow {
+    display: flex; justify-content: space-between; align-items: center;
+    font: 500 10.5px/1 var(--font-mono);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--on-paper-3);
+    margin-bottom: 8px;
+  }
+  .ind-card .ind-eyebrow .n { color: var(--on-paper-4); }
+  .ind-card h3.ind-h {
+    font: 540 26px/1.12 var(--font-display);
+    letter-spacing: -0.026em;
+    color: var(--on-paper);
+    margin-top: 12px;
+    text-wrap: balance;
+  }
+  .ind-card .ind-anon {
+    margin-top: 12px;
+    font: 400 12px/1.5 var(--font-mono);
+    color: var(--on-paper-3);
+  }
+  .ind-card .ind-jump {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 0;
+    border-top: 1px solid var(--paper-line);
+    border-bottom: 1px solid var(--paper-line);
+  }
+  .ind-card .ind-jump .from, .ind-card .ind-jump .to { display: flex; flex-direction: column; }
+  .ind-card .ind-jump .lbl {
+    font: 500 9.5px/1 var(--font-mono);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--on-paper-4);
+    margin-bottom: 8px;
+  }
+  .ind-card .ind-jump .v {
+    font: 540 36px/0.95 var(--font-display);
+    letter-spacing: -0.036em;
+    color: var(--on-paper);
+  }
+  .ind-card .ind-jump .v.to-v { color: var(--sig-live); }
+  .section.light .ind-card .ind-jump .v.to-v { color: #009E66; }
+  .ind-card .ind-jump .ar { color: var(--on-paper-3); font-family: var(--font-mono); }
+  .ind-card .ind-list {
+    margin-top: 24px;
+    list-style: none; padding: 0;
+    display: flex; flex-direction: column;
+    gap: 0;
+  }
+  .ind-card .ind-list li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--paper-line);
+    font: 400 13.5px/1.45 var(--font-sans);
+    letter-spacing: -0.008em;
+    color: var(--on-paper-2);
+  }
+  .ind-card .ind-list li:last-child { border-bottom: 0; }
+  .ind-card .ind-list .vk {
+    font: 540 14px/1 var(--font-display);
+    letter-spacing: -0.018em;
+    color: var(--on-paper);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .ind-card .ind-cta {
+    margin-top: auto;
+    padding-top: 28px;
+    display: inline-flex; align-items: center; gap: 8px;
+    font: 500 13px/1 var(--font-sans);
+    color: var(--on-paper);
+    text-decoration: none;
+    border-top: 1px solid var(--paper-line);
+  }
+  .ind-card .ind-cta .arrow { font-family: var(--font-mono); transition: transform .15s; }
+  .ind-card .ind-cta:hover .arrow { transform: translateX(3px); }
+  .ind-card .ind-cta { padding-top: 28px; }
+  .ind-card a.ind-cta { padding-top: 28px; }
+
+  /* ————————————————————————————————————————————————————————
+   * REGULATORY COUNTDOWN
+   * ———————————————————————————————————————————————————————— */
+  .reg-stage {
+    position: relative; overflow: hidden;
+    background: linear-gradient(180deg, var(--ink-2) 0%, var(--ink) 100%);
+    border-top: 1px solid var(--ink-line);
+    border-bottom: 1px solid var(--ink-line);
+    padding: 88px 0;
+  }
+  .reg-grid {
+    position: relative; z-index: 1;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 48px;
+    align-items: center;
+  }
+  @media (max-width: 900px) { .reg-grid { grid-template-columns: 1fr; } }
+  .reg-l .reg-eyebrow {
+    display: inline-flex; align-items: center; gap: 12px;
+    color: var(--sig-amber);
+    font: 500 11px/1 var(--font-mono);
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+  }
+  .reg-l .reg-eyebrow .d { width: 8px; height: 8px; border-radius: 50%; background: var(--sig-amber); box-shadow: 0 0 10px var(--sig-amber); animation: pulseLive 1.8s infinite; }
+  .reg-l h2 {
+    margin-top: 24px;
+    font-size: clamp(36px, 4.4vw, 64px);
+  }
+  .reg-l p {
+    margin-top: 18px;
+    max-width: 52ch;
+    font-size: 17px;
+  }
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    gap: 18px;
+    border: 1px solid var(--ink-line-2);
+    background: var(--ink);
+    padding: 24px 28px;
+  }
+  .countdown .ct {
+    display: flex; flex-direction: column; align-items: center;
+    min-width: 76px;
+  }
+  .countdown .ct .v {
+    font: 540 56px/0.9 var(--font-display);
+    letter-spacing: -0.05em;
+    color: var(--sig-amber);
+    font-variant-numeric: tabular-nums;
+  }
+  .countdown .ct .l {
+    margin-top: 8px;
+    font: 500 9.5px/1 var(--font-mono);
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: var(--on-ink-3);
+  }
+  @media (max-width: 600px) {
+    .countdown { padding: 18px; gap: 12px; }
+    .countdown .ct .v { font-size: 36px; }
+    .countdown .ct { min-width: 56px; }
+  }
+
+  /* ————————————————————————————————————————————————————————
+   * FINAL CTA
+   * ———————————————————————————————————————————————————————— */
+  .final-cta {
+    position: relative; overflow: hidden;
+    padding: 160px 0 140px;
+    background: var(--ink);
+    border-top: 1px solid var(--ink-line);
+  }
+  .final-cta .glow {
+    position: absolute;
+    bottom: -50%; left: 50%;
+    transform: translateX(-50%);
+    width: 120%; aspect-ratio: 1;
+    background: radial-gradient(ellipse at center,
+      rgba(103,232,249,0.16) 0%,
+      rgba(103,232,249,0.05) 30%,
+      transparent 65%);
+    filter: blur(30px); pointer-events: none;
+  }
+  .final-cta .wrap { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .final-cta h2 {
+    font-size: clamp(56px, 8vw, 124px);
+    line-height: 0.93;
+    letter-spacing: -0.040em;
+    max-width: 16ch;
+    font-weight: 580;
+  }
+  .final-cta .lead {
+    margin-top: 36px; font-size: 22px;
+    color: var(--on-ink-2); max-width: 60ch;
+  }
+  .final-cta .ctas { display: flex; gap: 14px; margin-top: 48px; flex-wrap: wrap; }
+
+  /* ————————————————————————————————————————————————————————
+   * AUTHOR BANNER
+   * ———————————————————————————————————————————————————————— */
+  .author-banner {
+    background: var(--paper-2);
+    border-top: 1px solid var(--paper-line);
+    border-bottom: 1px solid var(--paper-line);
+  }
+  .author-grid {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 72px var(--gutter);
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 64px;
+    align-items: center;
+  }
+  @media (max-width: 900px) { .author-grid { grid-template-columns: 1fr; gap: 32px; padding: 48px 20px; } }
+  .author-card {
+    border: 1px solid var(--paper-line-2);
+    background: var(--paper);
+    padding: 32px;
+  }
+  .author-card .lbl {
+    font: 500 10.5px/1 var(--font-mono);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--on-paper-3);
+    margin-bottom: 24px;
+  }
+  .author-card .nm {
+    font: 540 28px/1.1 var(--font-display);
+    letter-spacing: -0.026em;
+    color: var(--on-paper);
+  }
+  .author-card .ti {
+    font: 400 14px/1.5 var(--font-mono);
+    color: var(--on-paper-2);
+    margin-top: 8px;
+    letter-spacing: 0;
+  }
+  .author-card .credit {
+    margin-top: 24px; padding-top: 20px;
+    border-top: 1px solid var(--paper-line);
+    display: grid; gap: 8px;
+    font: 450 12.5px/1.45 var(--font-mono);
+    color: var(--on-paper-2);
+  }
+  .author-card .credit .row { display: grid; grid-template-columns: 80px 1fr; gap: 12px; }
+  .author-card .credit .row .k { color: var(--on-paper-4); text-transform: uppercase; letter-spacing: 0.10em; font-size: 10.5px; padding-top: 2px; }
+  .author-quote h2 {
+    font-size: clamp(28px, 3vw, 44px);
+    line-height: 1.18;
+    letter-spacing: -0.022em;
+    font-weight: 500;
+    color: var(--on-paper);
+    max-width: 32ch;
+  }
+  .author-quote h2 .q { color: var(--sig-kernel); font-family: var(--font-display); }
+  .section.light .author-quote h2 .q { color: #00B8C8; }
+  .author-quote p {
+    margin-top: 24px; max-width: 50ch; font-size: 17px;
+    color: var(--on-paper-2);
+  }
+</style>
+</head>
+<body data-screen-label="Homepage">
+
+<a class="skip-to-content" href="#main">Skip to content</a>
+
+<!-- HUD -->
+<div class="hud" role="complementary" aria-label="System status">
+  <div class="hud-inner">
+    <span class="hud-item kernel"><span class="dot"></span><span class="k">EAI.OS</span> <span class="v" id="hud-build">v2026.05.14</span></span>
+    <span class="hud-sep">·</span>
+    <span class="hud-item live"><span class="dot"></span><span class="k">CONTROL_PLANE</span> <span class="v">OK</span></span>
+    <span class="hud-sep">·</span>
+    <span class="hud-item optional"><span class="k">LAYERS</span> <span class="v">L1–L5 / 5 SYNCED</span></span>
+    <span class="hud-sep optional">·</span>
+    <span class="hud-item amber optional"><span class="dot"></span><span class="k">EU_AI_ACT_HIGH_RISK</span> <span class="v" id="hud-cd">T-XXXd</span></span>
+    <span class="hud-spacer"></span>
+    <span class="hud-item optional"><span class="k">CO_AI_ACT</span> <span class="v">ENFORCING</span></span>
+    <span class="hud-sep optional">·</span>
+    <span class="hud-item optional"><span class="k">EDITION</span> <span class="v">2026</span></span>
+    <span class="hud-sep">·</span>
+    <span class="hud-item"><span class="k">AUTHOR</span> <span class="v">G.K.R.</span></span>
+  </div>
+</div>
+
+<!-- Topbar -->
+<header class="topbar" role="banner">
+  <a class="brand" href="index.html">
+    <span class="mark" aria-hidden="true"></span>
+    <span>eAi.OS</span>
+    <span class="v">v2026</span>
+  </a>
+  <input type="checkbox" id="nav-cb" class="nav-cb" aria-hidden="true" tabindex="-1" />
+  <nav class="nav" aria-label="Primary">
+    <a href="framework.html">Framework</a>
+    <a href="assess.html">Assess</a>
+    <a href="industries.html">Industries</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="resources.html">Resources</a>
+    <a href="about.html#book">Book</a>
+  </nav>
+  <div class="topbar-cta">
+    <a class="btn btn-ghost btn-sm" href="resources.html">Free chapter</a>
+    <a class="btn btn-primary btn-sm" href="assess.html">Assess <span class="arrow">→</span></a>
+  
+    <label for="nav-cb" class="nav-burger" aria-label="Toggle menu"><span></span><span></span><span></span></label>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" style="display:contents;">
+
+<!-- ─────────────────────────  HERO  ───────────────────────── -->
+<section class="hero" data-screen-label="Hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-grid">
+
+    <div class="hero-left">
+      <div class="hero-eyebrow-row">
+        <span class="eyebrow"><span class="tick live"></span>Enterprise AI Operating System</span>
+        <span class="chip"><span class="dot kernel"></span>Spec v2026.05</span>
+        <span class="chip"><span class="dot amber"></span>EU&nbsp;AI&nbsp;Act T-<span id="chip-cd">--</span>d</span>
+      </div>
+
+      <h1>
+        Stop running AI <span class="strike">projects.</span><br/>
+        Start running an <span class="em">operating&nbsp;system.</span>
+      </h1>
+
+      <p class="sub">Five layers. One Control Plane. The architectural framework disciplined enterprises use to move from pilot purgatory to a governed, scalable, value-generating AI capability, with the first end-to-end value stream live in a quarter, not a decade.</p>
+
+      <div class="ctas">
+        <a class="btn btn-kernel" href="assess.html">Run the assessment <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="framework.html">Read the framework <span class="arrow">→</span></a>
+      </div>
+
+      <div class="hero-foot">
+        <div class="cell-foot">
+          <div class="lbl">Framework</div>
+          <div class="val k">5+1</div>
+          <div class="sub2">layers + Control Plane</div>
+        </div>
+        <div class="cell-foot">
+          <div class="lbl">First value stream</div>
+          <div class="val">90<span style="color:var(--on-ink-3);font-size:0.5em;margin-left:4px;">d</span></div>
+          <div class="sub2">from pilot purgatory</div>
+        </div>
+        <div class="cell-foot">
+          <div class="lbl">Pilots, zero P&amp;L</div>
+          <div class="val a">95<span style="color:var(--on-ink-3);font-size:0.5em;margin-left:4px;">%</span></div>
+          <div class="sub2">MIT NANDA · 2025</div>
+        </div>
+        <div class="cell-foot">
+          <div class="lbl">EBIT it moves</div>
+          <div class="val">&lt;5<span style="color:var(--on-ink-3);font-size:0.5em;margin-left:4px;">%</span></div>
+          <div class="sub2">McKinsey · 2025</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KERNEL VIZ -->
+    <aside class="kernel-viz" aria-label="Live system architecture">
+      <div class="kernel-head">
+        <span class="l">/sys/eaios.kernel</span>
+        <span class="r">
+          <span><span class="dot"></span>LIVE</span>
+          <span>UPTIME 99.97%</span>
+        </span>
+      </div>
+      <div class="kernel-body">
+        <div class="kspine" aria-hidden="true"></div>
+        <div class="klayer l5">
+          <div class="lk">L05</div>
+          <div class="ll"><span class="name">Business Integration</span><span class="desc">decision-intelligence · ROI loop</span></div>
+          <div class="lstat"><span class="v">5-cat</span>value scorecard</div>
+          <div class="ldot"><span class="sk">Green</span><span class="d"></span></div>
+        </div>
+        <div class="klayer l4">
+          <div class="lk">L04</div>
+          <div class="ll"><span class="name">Governance</span><span class="desc">EU&nbsp;AI&nbsp;Act · NIST RMF · audit</span></div>
+          <div class="lstat"><span class="v">0</span>findings</div>
+          <div class="ldot"><span class="sk">Amber</span><span class="d"></span></div>
+        </div>
+        <div class="klayer l3">
+          <div class="lk">L03</div>
+          <div class="ll"><span class="name">Products &amp; Agents</span><span class="desc">copilots · autonomous workflows</span></div>
+          <div class="lstat"><span class="v">81%</span>adoption</div>
+          <div class="ldot"><span class="sk">Violet</span><span class="d"></span></div>
+        </div>
+        <div class="klayer l2">
+          <div class="lk">L02</div>
+          <div class="ll"><span class="name">AI Platform</span><span class="desc">MLOps · feature store · serving</span></div>
+          <div class="lstat"><span class="v">300+</span>models</div>
+          <div class="ldot"><span class="sk">Cyan</span><span class="d"></span></div>
+        </div>
+        <div class="klayer l1">
+          <div class="lk">L01</div>
+          <div class="ll"><span class="name">Data Fabric</span><span class="desc">real-time · FHIR · lineage</span></div>
+          <div class="lstat"><span class="v">&lt;100<span style="color:var(--on-ink-3);font-size:0.6em;">ms</span></span>p95</div>
+          <div class="ldot"><span class="sk">Teal</span><span class="d"></span></div>
+        </div>
+      </div>
+      <div class="kernel-foot">
+        <div><div class="lbl">Control Plane</div><div class="val k">SYNCED</div></div>
+        <div><div class="lbl">Policy</div><div class="val">ENFORCED</div></div>
+        <div><div class="lbl">Maturity</div><div class="val">L4.7 / 5.0</div></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ─────────────────────────  CRISIS / SYSTEM LOG  ───────────────────────── -->
+<section class="section light" data-screen-label="The 2026 Crisis">
+  <div class="wrap">
+    <div class="crisis-stage">
+
+      <div class="stage-l">
+        <div class="eyebrow" style="color:var(--on-paper-3);">01 · The 2026 Crisis</div>
+        <h2 style="margin-top:20px;">$200B spent.<br/>The operating model is broken.</h2>
+        <p>Every major analyst tells the same story in different words. The technology works. The pilots run. The slideware is impressive. <strong style="color:var(--on-paper);font-weight:540;">The P&amp;L doesn't move.</strong></p>
+        <p>The problem is not the models. It is the absence of an operating system underneath them.</p>
+        <div class="closer">"The 5% who win treat AI like infrastructure. Everyone else treats it like a science fair." <span style="color:var(--on-paper-3);">· Ch.&nbsp;1</span></div>
+      </div>
+
+      <div>
+        <div class="console" role="table" aria-label="2026 enterprise AI failure indicators">
+          <div class="console-head">
+            <span>IX</span><span>SEV</span><span>SOURCE</span><span>SIGNAL</span><span>YEAR</span>
+          </div>
+          <div class="console-row">
+            <span class="ix">001</span>
+            <span class="sev crit">CRIT</span>
+            <span class="ts">MIT&nbsp;NANDA</span>
+            <span class="msg"><span class="n">95%</span> of GenAI pilots return <em style="font-style:normal;font-weight:540;color:var(--on-paper);">zero</em> measurable P&amp;L impact.</span>
+            <span class="src">2026</span>
+          </div>
+          <div class="console-row">
+            <span class="ix">002</span>
+            <span class="sev crit">CRIT</span>
+            <span class="ts">McKinsey</span>
+            <span class="msg">88% now use AI, yet only <span class="n">39%</span> can point to <em style="font-style:normal;font-weight:540;color:var(--on-paper);">any</em> measurable EBIT impact — and even then, under 5% of EBIT.</span>
+            <span class="src">2025</span>
+          </div>
+          <div class="console-row">
+            <span class="ix">003</span>
+            <span class="sev high">HIGH</span>
+            <span class="ts">MIT&nbsp;NANDA</span>
+            <span class="msg">Internal builds reach production <span class="n">~33%</span> of the time; vendor partnerships, <span class="n">~67%</span>. The factor of two is structural.</span>
+            <span class="src">2025</span>
+          </div>
+          <div class="console-row">
+            <span class="ix">004</span>
+            <span class="sev high">HIGH</span>
+            <span class="ts">S&amp;P&nbsp;Global</span>
+            <span class="msg"><span class="n">42%</span> of companies abandoned most AI initiatives by mid-2025, up from 17% a year earlier.</span>
+            <span class="src">2025</span>
+          </div>
+          <div class="console-row">
+            <span class="ix">005</span>
+            <span class="sev high">HIGH</span>
+            <span class="ts">Gartner</span>
+            <span class="msg">Through 2026, <span class="n">60%</span> of AI projects will be abandoned for lack of AI-ready data.</span>
+            <span class="src">2026</span>
+          </div>
+          <div class="console-row">
+            <span class="ix">006</span>
+            <span class="sev med">MED</span>
+            <span class="ts">Gartner</span>
+            <span class="msg"><span class="n">&gt;40%</span> of agentic AI initiatives canceled by end-2027.</span>
+            <span class="src">2027</span>
+          </div>
+          <div class="console-row">
+            <span class="ix">007</span>
+            <span class="sev med">MED</span>
+            <span class="ts">Deloitte</span>
+            <span class="msg">Production-scaling is accelerating, but only for the disciplined few. The rest remain in pilot purgatory.</span>
+            <span class="src">2026</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────  THE PATTERN  ───────────────────────── -->
+<section class="section" data-screen-label="The Pattern" style="background: var(--ink);">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="label-rail">02 · The Argument</div>
+      <div>
+        <h2>The shape of the problem is not new.</h2>
+        <p class="lead" style="margin-top:24px;">In 1992 every department ran its own PCs, its own data, its own scripts. The winners didn't ship more apps; they shipped an operating system. The pattern in 2026 is identical.</p>
+      </div>
+    </div>
+
+    <div class="pattern-grid">
+      <article class="pcol then">
+        <span class="ptag">1992 · Computing</span>
+        <h3 class="kept">Every desk a fiefdom. Until a kernel arrived.</h3>
+        <p>Departmental PCs, bespoke scripts, conflicting drivers. Chaos solved not by more apps but by a single kernel (Linux, Windows NT) that managed hardware, processes, files, and security as one system.</p>
+        <div class="pdiag">
+          <div class="pdiag-rows">
+            <div class="pdiag-row"><span class="k">Hardware</span><span class="v">Mainframes, mini, PC</span></div>
+            <div class="pdiag-row"><span class="k">Apps</span><span class="v">Spreadsheets, custom scripts</span></div>
+            <div class="pdiag-row"><span class="k">Chaos</span><span class="v">Shadow IT, no interop</span></div>
+            <div class="pdiag-row"><span class="k">Solution</span><span class="v">The operating system</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="pcol now">
+        <span class="ptag">2026 · Artificial Intelligence</span>
+        <h3 class="kept">Models are the new hardware. eAi.OS is the kernel.</h3>
+        <p>Powerful models, copilots, and agents are the new applications. The shadow AI in your departments is the new shadow IT. What's missing, what decided the 1990s, is the operating system. eAi.OS is that layer.</p>
+        <div class="pdiag">
+          <div class="pdiag-rows">
+            <div class="pdiag-row"><span class="k">Hardware</span><span class="v">Foundation models, GPUs</span></div>
+            <div class="pdiag-row"><span class="k">Apps</span><span class="v">Copilots, agents, decisions</span></div>
+            <div class="pdiag-row"><span class="k">Chaos</span><span class="v">Shadow AI, no governance</span></div>
+            <div class="pdiag-row"><span class="k">Solution</span><span class="v">eAi.OS: kernel + 5 layers</span></div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <blockquote style="margin-top:80px;padding-top:48px;border-top:1px solid var(--ink-line);font:540 clamp(28px, 3.4vw, 44px)/1.22 var(--font-display);letter-spacing:-0.024em;color:var(--on-ink);max-width:80ch;text-wrap:balance;">
+      Stop asking which use case to pilot next. Start asking what operating system you need so every use case can run reliably, scalably, and compliantly.
+      <span style="display:block;margin-top:24px;font:500 11px/1 var(--font-mono);letter-spacing:0.20em;text-transform:uppercase;color:var(--on-ink-3);">Ch.&nbsp;3 · Why AI Needs an Operating System</span>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ─────────────────────────  ARCHITECTURE  ───────────────────────── -->
+<section class="section light" data-screen-label="Architecture">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="label-rail">03 · The Architecture</div>
+      <div>
+        <h2>Five layers. One Control Plane.<br/>One operating system.</h2>
+      </div>
+    </div>
+
+    <div class="arch-stage">
+
+      <div class="arch-copy">
+        <p>Read the stack top-down or bottom-up. The dependencies are explicit.</p>
+        <p>Layer 1 is the foundation: trusted, real-time data. Layer 5 is the value: integrated workflows that move the P&amp;L. Above all five sits the <strong style="color:var(--on-paper);font-weight:540;">Control Plane</strong>: the kernel that enforces policy, orchestrates lifecycle, and gives the C-suite one pane of glass.</p>
+        <p>Each layer is an axis on the maturity radar, and a chapter of the companion book. The Control Plane is what most "high-maturity" organizations don't actually have.</p>
+        <div class="arch-cta">
+          <a class="btn btn-primary" href="framework.html">Read the framework <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="assess.html">Assess your stack <span class="arrow">→</span></a>
+        </div>
+      </div>
+
+      <div class="xsection">
+        <div class="xsection-head">
+          <span><span class="k">eAi.OS</span> · cross-section</span>
+          <span>5 layers + kernel</span>
+        </div>
+        <div class="xsection-body">
+          <div class="xspine" aria-hidden="true"></div>
+          <div class="xsection-cp">
+            <span class="xn">CP</span>
+            <div class="xtitle">
+              <span class="nm">Control Plane</span>
+              <span class="dc">Strategy · security · policy-as-code · model lifecycle · observability · agent orchestration. The kernel.</span>
+            </div>
+            <div class="xchips">
+              <span class="xchip"><span class="d"></span>Kernel</span>
+              <span class="xchip" style="color:var(--on-paper-4);">Spans L1–L5</span>
+            </div>
+          </div>
+          <div class="xrow x5">
+            <span class="xn">L05</span>
+            <div class="xtitle">
+              <span class="nm">AI Business Integration</span>
+              <span class="dc">Decision intelligence, workflow orchestration, ROI dashboards. Where value hits the P&amp;L.</span>
+            </div>
+            <div class="xchips">
+              <span class="xchip"><span class="d"></span>Green signal</span>
+              <span class="xchip" style="color:var(--on-paper-4);">Ch. 9</span>
+            </div>
+          </div>
+          <div class="xrow x4">
+            <span class="xn">L04</span>
+            <div class="xtitle">
+              <span class="nm">AI Governance</span>
+              <span class="dc">Explainability, bias mitigation, audit trails, EU AI Act + US state-level + NIST AI RMF mapping. The non-negotiable shield.</span>
+            </div>
+            <div class="xchips">
+              <span class="xchip"><span class="d"></span>Amber signal</span>
+              <span class="xchip" style="color:var(--on-paper-4);">Ch. 8</span>
+            </div>
+          </div>
+          <div class="xrow x3">
+            <span class="xn">L03</span>
+            <div class="xtitle">
+              <span class="nm">AI Products &amp; Agents</span>
+              <span class="dc">Copilots, autonomous agents, decision engines. Models become products users trust.</span>
+            </div>
+            <div class="xchips">
+              <span class="xchip"><span class="d"></span>Violet signal</span>
+              <span class="xchip" style="color:var(--on-paper-4);">Ch. 7</span>
+            </div>
+          </div>
+          <div class="xrow x2">
+            <span class="xn">L02</span>
+            <div class="xtitle">
+              <span class="nm">AI Platform</span>
+              <span class="dc">MLOps, feature stores, vector DBs, drift detection. The production engine.</span>
+            </div>
+            <div class="xchips">
+              <span class="xchip"><span class="d"></span>Cyan signal</span>
+              <span class="xchip" style="color:var(--on-paper-4);">Ch. 6</span>
+            </div>
+          </div>
+          <div class="xrow x1">
+            <span class="xn">L01</span>
+            <div class="xtitle">
+              <span class="nm">Data Fabric</span>
+              <span class="dc">Real-time, interoperable, governed. FHIR R5 in healthcare. The foundation that makes everything above defensible.</span>
+            </div>
+            <div class="xchips">
+              <span class="xchip"><span class="d"></span>Teal signal</span>
+              <span class="xchip" style="color:var(--on-paper-4);">Ch. 5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────  MATURITY SPECTRUM  ───────────────────────── -->
+<section class="section" data-screen-label="Maturity Spectrum">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="label-rail">04 · Diagnose</div>
+      <div>
+        <h2>The radar lies, until you draw the shape.</h2>
+        <p class="lead" style="margin-top:24px;color:var(--on-ink-2);">Most organizations score themselves at Level 3. Most actually live at 2.1. The eAi.OS Maturity Model has five levels and five axes (one per layer), with the Control Plane scored at the center as a multiplier and integrity check.</p>
+      </div>
+    </div>
+
+    <div class="spectrum-stage">
+      <div class="spectrum-bar" aria-hidden="true">
+        <div class="mk" style="left:20%;"></div>
+        <div class="mk" style="left:40%;"></div>
+        <div class="mk" style="left:60%;"></div>
+        <div class="mk" style="left:80%;"></div>
+      </div>
+
+      <div class="spectrum-labels">
+        <div class="lvl">
+          <div class="num">L1 / 1.0–1.8</div>
+          <div class="nm">Ad Hoc</div>
+          <div class="rg">The 95% zone</div>
+          <div class="ds">Scattered pilots. Shadow AI. No platform. Projects die in pilot purgatory.</div>
+        </div>
+        <div class="lvl you">
+          <div class="num">L2 / 2.0–2.9</div>
+          <div class="nm">Platformized</div>
+          <div class="rg">Where most "mature" sit</div>
+          <div class="ds">Centralized MLOps and feature stores exist. Models still treated as science projects. Governance is bolted on.</div>
+        </div>
+        <div class="lvl">
+          <div class="num">L3 / 3.0–3.7</div>
+          <div class="nm">Productized &amp; Agentic</div>
+          <div class="rg">The dangerous middle</div>
+          <div class="ds">Copilots, agents, products with feedback loops. Multi-agent orchestration begins. Governance still inconsistent.</div>
+        </div>
+        <div class="lvl target">
+          <div class="num">L4 / 3.8–4.5</div>
+          <div class="nm">Governed &amp; Compliant</div>
+          <div class="rg">Regulatory safe zone</div>
+          <div class="ds">All five layers integrated. Control Plane enforces policy automatically. EU AI Act, Colorado, California, and NIST AI RMF ready.</div>
+        </div>
+        <div class="lvl">
+          <div class="num">L5 / 4.6–5.0</div>
+          <div class="nm">Autonomous &amp; Self-Optimizing</div>
+          <div class="rg">The 5% advantage</div>
+          <div class="ds">AI is enterprise infrastructure. Agents self-heal, self-retrain, self-orchestrate. Permanent moat.</div>
+        </div>
+      </div>
+
+      <div class="spectrum-stats">
+        <div>
+          <div class="v">20<span class="u">q</span></div>
+          <div class="l">questions across the five layer axes plus the Control Plane: your full radar in under ten minutes.</div>
+        </div>
+        <div>
+          <div class="v">5<span class="u">axes</span></div>
+          <div class="l">one per layer, with the Control Plane scored at the center: the dimension most “high-maturity” enterprises score lowest on.</div>
+        </div>
+        <div>
+          <div class="v">90<span class="u">d</span></div>
+          <div class="l">personalized roadmap generated from your specific gaps, with phases and weekly milestones.</div>
+        </div>
+      </div>
+
+      <div style="margin-top:48px;display:flex;gap:14px;flex-wrap:wrap;">
+        <a class="btn btn-kernel" href="assess.html">Run the assessment <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="framework.html#maturity">See scoring methodology <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────  INDUSTRY  ───────────────────────── -->
+<section class="section light" data-screen-label="Industry Proof">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="label-rail">05 · Industry Proof</div>
+      <div>
+        <h2>Same operating system. Different stakes.</h2>
+        <p class="lead" style="margin-top:24px;color:var(--on-paper-2);">Three industry playbooks, from chapters 10 to 12. The cases are composites, drawn from real engagements across each sector. The architecture is identical; only the adaptations change.</p>
+      </div>
+    </div>
+
+    <div class="ind-grid">
+
+      <article class="ind-card">
+        <div class="ind-eyebrow"><span>Healthcare</span><span class="n">Ch. 10</span></div>
+        <h3 class="ind-h">The highest-stakes industry, and the most developed playbook.</h3>
+        <div class="ind-anon">Care delivery · payers · life sciences · a composite of senior AI leaders</div>
+
+        <ul class="ind-list" style="margin-top:28px;border-top:1px solid var(--paper-line);padding-top:8px;">
+          <li><span>Organizing model</span><span class="vk">Care Continuum · 7 stages</span></li>
+          <li><span>Data interoperability</span><span class="vk">FHIR R5</span></li>
+          <li><span>Regulatory frameworks</span><span class="vk">FDA · §1557 · CMS · EU</span></li>
+          <li><span>Most accessible value</span><span class="vk">Ops · rev cycle · docs</span></li>
+        </ul>
+        <a class="ind-cta" href="industries.html#healthcare">Healthcare playbook <span class="arrow">→</span></a>
+      </article>
+
+      <article class="ind-card">
+        <div class="ind-eyebrow"><span>Financial Services</span><span class="n">Ch. 11</span></div>
+        <h3 class="ind-h">The deepest governance discipline. The widest leader–laggard gap.</h3>
+        <div class="ind-anon">Banking · capital markets · insurance · a composite of Tier-1 institutions</div>
+
+        <ul class="ind-list" style="margin-top:28px;border-top:1px solid var(--paper-line);padding-top:8px;">
+          <li><span>Organizing model</span><span class="vk">Value Chain · 7 segments</span></li>
+          <li><span>Governance inheritance</span><span class="vk">SR 11-7, extended</span></li>
+          <li><span>Oversight bodies</span><span class="vk">CFPB · SEC · FINRA · NAIC</span></li>
+          <li><span>Cleanest first use case</span><span class="vk">Fraud &amp; crimes</span></li>
+        </ul>
+        <a class="ind-cta" href="industries.html#finance">Finance playbook <span class="arrow">→</span></a>
+      </article>
+
+      <article class="ind-card">
+        <div class="ind-eyebrow"><span>Cross-Industry Operations</span><span class="n">Ch. 12</span></div>
+        <h3 class="ind-h">The work converges. One playbook, configured per vertical.</h3>
+        <div class="ind-anon">Supply chain · service · back office · the patterns that span every sector</div>
+
+        <ul class="ind-list" style="margin-top:28px;border-top:1px solid var(--paper-line);padding-top:8px;">
+          <li><span>Operational domains</span><span class="vk">6</span></li>
+          <li><span>Sourcing default</span><span class="vk">Cross-industry platforms</span></li>
+          <li><span>Cleanest first moves</span><span class="vk">Finance ops · supplier risk</span></li>
+          <li><span>What transfers cleanly</span><span class="vk">Architecture · ROI method</span></li>
+        </ul>
+        <a class="ind-cta" href="industries.html#operations">Operations playbook <span class="arrow">→</span></a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────  AUTHOR BANNER  ───────────────────────── -->
+<section class="author-banner section light" data-screen-label="Author" style="padding:0;border:0;">
+  <div class="author-grid">
+    <div class="author-card">
+      <div class="lbl">The Architect</div>
+      <div class="nm">Ganesh Kumaran Ramalingam</div>
+      <div class="ti">Principal Architect, Lateetud · Duke Fuqua MBA · TOGAF Distinguished EA · 22 years of enterprise platforms</div>
+      <div class="credit">
+        <div class="row"><span class="k">Edition</span><span>2026 · v2026.05</span></div>
+        <div class="row"><span class="k">Status</span><span style="color:var(--sig-amber);">In press · pre-order open</span></div>
+        <div class="row"><span class="k">Chapters</span><span>18 + appendices + companion site</span></div>
+        <div class="row"><span class="k">Audience</span><span>CIOs · CTOs · Chief AI Officers</span></div>
+      </div>
+    </div>
+    <div class="author-quote">
+      <h2><span class="q">"</span>This isn't theory. It's the OS<br/> we already deployed,<br/> on patients, on capital, on claims.<span class="q">"</span></h2>
+      <p>Almost no architect combines deep technical architecture, regulatory fluency in the 2026 rules (EU AI Act high-risk, Colorado AI Act, California AB 2013, NIST AI RMF), and proven transformation across healthcare, insurance, and financial services. The framework on this site is what you implement; the book is its long-form companion.</p>
+      <div style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap;">
+        <a class="btn btn-kernel" href="framework.html">Explore the framework <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="about.html#book">Pre-order the companion book <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────  REGULATORY COUNTDOWN  ───────────────────────── -->
+<section class="reg-stage" data-screen-label="Regulatory Countdown">
+  <div class="reg-grid">
+    <div class="reg-l">
+      <span class="reg-eyebrow"><span class="d"></span>2026.08.02 · EU AI Act high-risk enforcement</span>
+      <h2>The regulatory clock is not waiting.</h2>
+      <p>High-risk obligations under the EU AI Act become enforceable on 2&nbsp;August&nbsp;2026. In the United States, Colorado's algorithmic discrimination rules go live in February 2026, California's AB 2013 training-data transparency takes effect January 2026, Utah's AI Policy Act is already in force, and NIST AI RMF 1.0 is the federal de-facto standard. eAi.OS bakes all of them into Layer 4 from Day 1, not as an afterthought but as infrastructure.</p>
+    </div>
+    <div class="countdown" id="countdown" aria-label="Countdown to EU AI Act enforcement">
+      <div class="ct"><span class="v" id="cd-d">--</span><span class="l">Days</span></div>
+      <div class="ct"><span class="v" id="cd-h">--</span><span class="l">Hours</span></div>
+      <div class="ct"><span class="v" id="cd-m">--</span><span class="l">Min</span></div>
+      <div class="ct"><span class="v" id="cd-s">--</span><span class="l">Sec</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────  FINAL CTA  ───────────────────────── -->
+<section class="final-cta" data-screen-label="Final CTA">
+  <div class="glow"></div>
+  <div class="wrap">
+    <span class="eyebrow"><span class="tick"></span>Begin</span>
+    <h2 style="margin-top:24px;">Run the assessment.<br/>Draw the shape.<br/>Start the&nbsp;clock.</h2>
+    <p class="lead">20 questions. 10 minutes. Your radar across the five layer axes plus the Control Plane. A personalized 90-day plan generated from your specific gaps. Free, no email required to see your results.</p>
+    <div class="ctas">
+      <a class="btn btn-kernel" href="assess.html">Run the assessment <span class="arrow">→</span></a>
+      <a class="btn btn-ghost" href="framework.html">Read the framework <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ─────────────────────────  FOOTER  ───────────────────────── -->
+<footer class="footer">
+  <div class="grid-foot">
+    <div>
+      <a class="brand" href="index.html" style="text-decoration:none;color:var(--on-ink);font:600 17px/1 var(--font-display);letter-spacing:-0.03em;display:inline-flex;align-items:center;gap:11px;">
+        <span style="display:inline-flex;width:22px;height:22px;border:1px solid var(--ink-line-3);background:var(--ink-2);position:relative;">
+          <span style="position:absolute;inset:4px;background:var(--sig-kernel);box-shadow:0 0 12px var(--sig-kernel);"></span>
+        </span>
+        eAi.OS
+      </a>
+      <p style="margin-top:18px;max-width:36ch;color:var(--on-ink-3);font:400 13px/1.55 var(--font-mono);letter-spacing:0.02em;">
+        The operating system for enterprise AI. Five layers and one Control Plane. By Ganesh Kumaran Ramalingam.
+      </p>
+    </div>
+    <div>
+      <h4>System</h4>
+      <ul>
+        <li><a href="framework.html">Framework</a></li>
+        <li><a href="assess.html">Assess</a></li>
+        <li><a href="industries.html">Industries</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Book</h4>
+      <ul>
+        <li><a href="about.html#book">Pre-order</a></li>
+        <li><a href="resources.html">Free chapter</a></li>
+        <li><a href="about.html">About the author</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/ganeshkumaranramalingam/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://ganeshramalingam.us" target="_blank" rel="noopener">ganeshramalingam.us</a></li>
+        <li><a href="resources.html">Newsletter</a></li>
+        <li><a href="about.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="build-line">
+    <span>Build 2.0.0 · 2026.05.14 · /index.html</span>
+    <span>EU AI Act high-risk enforcement: 2026.08.02</span>
+  </div>
+</footer>
+
+<script>
+// ─── Countdown / HUD live clock ────────────────────────────
+(function () {
+  var target = new Date('2026-08-02T00:00:00Z').getTime();
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function tick() {
+    var now = Date.now();
+    var diff = Math.max(0, target - now);
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor((diff % 86400000) / 3600000);
+    var m = Math.floor((diff % 3600000) / 60000);
+    var s = Math.floor((diff % 60000) / 1000);
+    var setEl = function(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
+    setEl('cd-d', pad(d)); setEl('cd-h', pad(h)); setEl('cd-m', pad(m)); setEl('cd-s', pad(s));
+    setEl('hud-cd', 'T-' + d + 'd');
+    setEl('chip-cd', d);
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+
+<!-- ─── TWEAKS PANEL ─── -->
+<style>
+  .tw-panel { display: none; position: fixed; bottom: 24px; right: 24px; z-index: 90; width: 320px; max-width: calc(100vw - 32px); background: rgba(7,8,10,0.96); backdrop-filter: blur(12px); border: 1px solid var(--ink-line-2); color: var(--on-ink); font-family: var(--font-sans); box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6); }
+  .tw-panel.on { display: block; }
+  .tw-head { display:flex; justify-content:space-between; align-items:center; padding: 14px 18px; border-bottom: 1px solid var(--ink-line); }
+  .tw-head h4 { font: 500 11px/1 var(--font-mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--on-ink-3); margin:0; }
+  .tw-head h4 .pip { display:inline-block; width:6px; height:6px; border-radius:50%; background: var(--sig-kernel); box-shadow: 0 0 6px var(--sig-kernel); margin-right:8px; transform:translateY(-1px); }
+  .tw-close { background:transparent; border:0; color: var(--on-ink-3); cursor:pointer; font: 500 14px/1 var(--font-mono); padding:4px 6px; }
+  .tw-close:hover { color: var(--on-ink); }
+  .tw-body { padding: 16px 18px; display:flex; flex-direction:column; gap: 18px; }
+  .tw-row { display:flex; flex-direction:column; gap:8px; }
+  .tw-row .lbl { font: 500 10px/1 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--on-ink-3); }
+  .tw-seg { display:flex; border: 1px solid var(--ink-line); }
+  .tw-seg button { flex:1; background:transparent; border:0; color: var(--on-ink-2); font: 500 11px/1 var(--font-mono); letter-spacing: 0.10em; text-transform: uppercase; padding: 10px 8px; cursor:pointer; }
+  .tw-seg button + button { border-left: 1px solid var(--ink-line); }
+  .tw-seg button.active { background: var(--on-ink); color: var(--ink); }
+  body.density-compact .section { padding-top: 72px; padding-bottom: 72px; }
+  body.no-motion *, body.no-motion *::before, body.no-motion *::after { animation: none !important; transition: none !important; }
+</style>
+<aside class="tw-panel" id="tw-panel" role="dialog" aria-label="Design tweaks">
+  <div class="tw-head"><h4><span class="pip"></span>Tweaks</h4><button class="tw-close" id="tw-close">✕</button></div>
+  <div class="tw-body">
+    <div class="tw-row"><span class="lbl">Density</span>
+      <div class="tw-seg" id="tw-density"><button data-val="comfortable">Comfortable</button><button data-val="compact">Compact</button></div></div>
+    <div class="tw-row"><span class="lbl">Motion</span>
+      <div class="tw-seg" id="tw-motion"><button data-val="on">On</button><button data-val="off">Off</button></div></div>
+  </div>
+</aside>
+<script>
+(function tweaks() {
+  var TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "density": "compact",
+    "motion": "on"
+  }/*EDITMODE-END*/;
+  var state = Object.assign({}, TWEAK_DEFAULTS);
+  var panel = document.getElementById('tw-panel');
+  function apply() {
+    document.body.classList.toggle('density-compact', state.density === 'compact');
+    document.body.classList.toggle('no-motion', state.motion === 'off');
+    document.querySelectorAll('#tw-density button').forEach(function(b){ b.classList.toggle('active', b.dataset.val === state.density); });
+    document.querySelectorAll('#tw-motion button').forEach(function(b){ b.classList.toggle('active', b.dataset.val === state.motion); });
+  }
+  function set(k, v) {
+    state[k] = v; apply();
+    try { window.parent.postMessage({type:'__edit_mode_set_keys', edits: Object.fromEntries([[k,v]])}, '*'); } catch(e){}
+  }
+  window.addEventListener('message', function(e){
+    if (!e.data || typeof e.data !== 'object') return;
+    if (e.data.type === '__activate_edit_mode') panel.classList.add('on');
+    if (e.data.type === '__deactivate_edit_mode') panel.classList.remove('on');
+  });
+  document.getElementById('tw-close').addEventListener('click', function(){
+    panel.classList.remove('on');
+    try { window.parent.postMessage({type:'__edit_mode_dismissed'}, '*'); } catch(e){}
+  });
+  document.querySelectorAll('#tw-density button').forEach(function(b){ b.addEventListener('click', function(){ set('density', b.dataset.val); }); });
+  document.querySelectorAll('#tw-motion button').forEach(function(b){ b.addEventListener('click', function(){ set('motion', b.dataset.val); }); });
+  apply();
+  try { window.parent.postMessage({type:'__edit_mode_available'}, '*'); } catch(e){}
+})();
+</script>
+
+</body>
+</html>

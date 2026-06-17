@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>eAi.OS — Hero & signature visual (Phase 2)</title>
+<meta name="description" content="Phase 2 review: hero + signature 5-layer + Control Plane visual. Three Tweakable variants for direction-setting." />
+<link rel="stylesheet" href="assets/eaios.css" />
+<link rel="stylesheet" href="assets/layer-stack.css" />
+<style>
+  /* Page-local — hero composition + variants showcase */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 120px 48px 96px;
+    border-bottom: 1px solid var(--rule-dark);
+    background: var(--black);
+  }
+  .hero-bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 70% at 75% 30%, black 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 75% 30%, black 30%, transparent 80%);
+    pointer-events: none;
+  }
+  .hero-bloom {
+    position: absolute;
+    top: -10%;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    max-width: 900px; max-height: 900px;
+    background: radial-gradient(
+      circle at center,
+      rgba(103, 232, 249, 0.22) 0%,
+      rgba(103, 232, 249, 0.10) 25%,
+      rgba(103, 232, 249, 0) 65%
+    );
+    filter: blur(20px);
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    max-width: 1280px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 80px;
+    align-items: end;
+  }
+  .hero-eyebrow {
+    font: 500 11px/1 var(--font-mono);
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: var(--signal-cyan);
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow .tick {
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--signal-cyan);
+    box-shadow: 0 0 8px var(--signal-cyan);
+    margin-right: 10px;
+    transform: translateY(-1px);
+  }
+  .hero h1 { font-size: clamp(56px, 8vw, 112px); font-weight: 600; }
+  .hero h1 .em { color: var(--signal-cyan); }
+  .hero .lead {
+    font-size: 22px; line-height: 1.45; color: var(--fg-on-dark-2);
+    max-width: 56ch;
+    margin-top: 32px;
+  }
+  .hero .ctas { display: flex; gap: 14px; margin-top: 40px; }
+  .hero-meta {
+    display: flex; flex-direction: column; gap: 16px;
+    padding: 24px 0;
+    border-top: 1px solid var(--rule-dark);
+    border-bottom: 1px solid var(--rule-dark);
+    align-self: end;
+    color: var(--fg-on-dark-3);
+    font: 400 11px/1.5 var(--font-mono);
+    letter-spacing: 0.08em;
+  }
+  .hero-meta .row { display: flex; justify-content: space-between; gap: 24px; }
+  .hero-meta .row .k { color: var(--fg-on-dark-3); }
+  .hero-meta .row .v { color: var(--fg-on-dark); }
+
+  /* Variants demo section */
+  .variants {
+    padding: 96px 48px;
+    background: var(--black);
+    border-bottom: 1px solid var(--rule-dark);
+  }
+  .variants .wrap { max-width: 1280px; margin: 0 auto; }
+  .variants .head {
+    display: flex; justify-content: space-between; align-items: end;
+    margin-bottom: 40px; gap: 32px;
+  }
+  .variants h2 { max-width: 60%; }
+  .variants .head .meta { max-width: 36ch; text-align: right; }
+
+  .variant-card {
+    border: 1px solid var(--rule-dark);
+    padding: 36px;
+    background: var(--black);
+  }
+  .variant-card + .variant-card { border-top: 0; }
+  .variant-card .v-eyebrow {
+    display: flex; justify-content: space-between; align-items: center;
+    font: 500 11px/1 var(--font-mono);
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--fg-on-dark-3);
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--rule-dark);
+    margin-bottom: 32px;
+  }
+  .variant-card .v-eyebrow .v-name { color: var(--fg-on-dark); }
+  .variant-card .v-body {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .variant-card .v-notes { display: flex; flex-direction: column; gap: 16px; }
+  .variant-card .v-notes .v-tag {
+    font: 500 11px/1 var(--font-mono);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--fg-on-dark-3);
+  }
+  .variant-card .v-notes p { color: var(--fg-on-dark-2); font-size: 14px; line-height: 1.55; }
+  .variant-card .v-notes ul {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .variant-card .v-notes li {
+    font: 400 13px/1.4 var(--font-mono);
+    color: var(--fg-on-dark-2);
+    padding-left: 16px;
+    position: relative;
+  }
+  .variant-card .v-notes li::before {
+    content: "—"; position: absolute; left: 0;
+    color: var(--fg-on-dark-3);
+  }
+
+  /* Phase note */
+  .phase-note {
+    padding: 32px 48px;
+    border-bottom: 1px solid var(--rule-dark);
+    background: var(--ink-900);
+  }
+  .phase-note .wrap {
+    max-width: 1280px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center; gap: 32px;
+    font: 400 12px/1.5 var(--font-mono);
+    letter-spacing: 0.08em;
+    color: var(--fg-on-dark-2);
+  }
+  .phase-note strong { color: var(--fg-on-dark); font-weight: 500; letter-spacing: 0.08em; }
+
+  @media (max-width: 900px) {
+    .hero { padding: 64px 20px 64px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 32px; }
+    .variants { padding: 64px 20px; }
+    .variants .head { flex-direction: column; align-items: start; }
+    .variants .head .meta { text-align: left; max-width: none; }
+    .variants h2 { max-width: none; }
+    .variant-card { padding: 24px; }
+    .variant-card .v-body { grid-template-columns: 1fr; gap: 24px; }
+    .phase-note { padding: 16px 20px; }
+    .phase-note .wrap { flex-direction: column; align-items: start; gap: 8px; }
+  }
+</style>
+</head>
+<body data-screen-label="Phase 2 Hero">
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-dot"></span>eAi.OS</a>
+  <nav class="nav">
+    <a href="#" class="active">Framework</a>
+    <a href="#">Assess</a>
+    <a href="#">Industries</a>
+    <a href="#">Roadmap</a>
+    <a href="#">Resources</a>
+    <a href="#">Book</a>
+  </nav>
+  <div class="topbar-cta">
+    <a class="btn btn-ghost btn-sm" href="#">Free chapter</a>
+    <a class="btn btn-primary btn-sm" href="#">Run the assessment <span class="arrow">→</span></a>
+  </div>
+</header>
+
+<div class="phase-note">
+  <div class="wrap">
+    <div><strong>PHASE 02 / DIRECTION REVIEW</strong> &nbsp;·&nbsp; Hero + signature visual + 3 variants</div>
+    <div>Pick an orb intensity, motion mode, and stack treatment. The choice locks for every page.</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" data-screen-label="Hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-bloom"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow"><span class="tick"></span>eAi.OS · Enterprise AI Operating System</div>
+      <h1>The operating system that turns AI chaos into <span class="em">enterprise infrastructure.</span></h1>
+      <p class="lead">Five layers. One Control Plane. The architectural framework that disciplined enterprises use to move from fragmented pilots to governed, scalable, value-generating AI.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#">Run the assessment <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="#">Read the framework <span class="arrow">→</span></a>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <div class="row"><span class="k">EDITION</span><span class="v">2026</span></div>
+      <div class="row"><span class="k">AUTHORED BY</span><span class="v">G. K. RAMALINGAM</span></div>
+      <div class="row"><span class="k">FRAMEWORK</span><span class="v">v2026.05</span></div>
+      <div class="row"><span class="k">STATUS</span><span class="v">IN PRESS</span></div>
+      <div class="row"><span class="k">EU AI ACT</span><span class="v">2026.08.02</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- VARIANTS — three options for the signature visual -->
+<section class="variants" data-screen-label="Variants">
+  <div class="wrap">
+    <div class="head">
+      <h2>Three directions for the signature visual.</h2>
+      <div class="meta">Same five layers. Different orb intensity, motion, and stack treatment. Pick one — it appears on home, framework, and assess.</div>
+    </div>
+
+    <!-- Variant A — strong bloom, animated, classic rows -->
+    <div class="variant-card" id="variant-a">
+      <div class="v-eyebrow">
+        <span><span class="v-name">VARIANT A</span> &nbsp;·&nbsp; STRONG BLOOM · ANIMATED · ROW STACK</span>
+        <span>RECOMMENDED</span>
+      </div>
+      <div class="v-body">
+        <div class="v-notes">
+          <span class="v-tag">CHARACTER</span>
+          <p>The flagship treatment. Cyan bloom is dominant, gently pulsing. Five rows are calm and read like a dossier. Highest premium, highest visibility.</p>
+          <span class="v-tag">USES</span>
+          <ul>
+            <li>Homepage hero anchor</li>
+            <li>Framework page</li>
+            <li>Resources poster</li>
+          </ul>
+        </div>
+        <div class="layer-stack-mount" id="mount-a"></div>
+      </div>
+    </div>
+
+    <!-- Variant B — restrained bloom, static, classic rows -->
+    <div class="variant-card" id="variant-b">
+      <div class="v-eyebrow">
+        <span><span class="v-name">VARIANT B</span> &nbsp;·&nbsp; RESTRAINED BLOOM · STATIC · ROW STACK</span>
+        <span>EDITORIAL</span>
+      </div>
+      <div class="v-body">
+        <div class="v-notes">
+          <span class="v-tag">CHARACTER</span>
+          <p>The Palantir-leaning option. Same orb, no animation, lower opacity. Reads as schematic, not theatrical. Best when adjacent to dense content.</p>
+          <span class="v-tag">USES</span>
+          <ul>
+            <li>Print-style report exports</li>
+            <li>Pages dense with prose or data</li>
+            <li>Reduced-motion default</li>
+          </ul>
+        </div>
+        <div class="layer-stack-mount" id="mount-b"></div>
+      </div>
+    </div>
+
+    <!-- Variant C — compact tile treatment -->
+    <div class="variant-card" id="variant-c">
+      <div class="v-eyebrow">
+        <span><span class="v-name">VARIANT C</span> &nbsp;·&nbsp; COMPACT BLOOM · ANIMATED · TILE STACK</span>
+        <span>SUMMARY</span>
+      </div>
+      <div class="v-body">
+        <div class="v-notes">
+          <span class="v-tag">CHARACTER</span>
+          <p>Five layers as a horizontal tile row. Smaller orb. Works as an inline summary block — homepage TL;DR or footer of long pages.</p>
+          <span class="v-tag">USES</span>
+          <ul>
+            <li>Homepage framework summary</li>
+            <li>Assess page intro recap</li>
+            <li>Industry pages header</li>
+          </ul>
+        </div>
+        <div class="layer-stack-mount" id="mount-c"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="grid-foot">
+    <div>
+      <a class="brand" style="color:var(--fg-on-dark);text-decoration:none;font:600 18px/1 var(--font-sans);letter-spacing:-0.02em;display:inline-flex;gap:10px;align-items:center;">
+        <span class="brand-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--signal-cyan);box-shadow:0 0 10px var(--signal-cyan);"></span>
+        eAi.OS
+      </a>
+      <p style="margin-top:16px;max-width:36ch;color:var(--fg-on-dark-3);font:400 13px/1.5 var(--font-mono);letter-spacing:0.02em;">
+        The operating system for enterprise AI. Five layers + Control Plane. By Ganesh Kumaran Ramalingam.
+      </p>
+    </div>
+    <div>
+      <h4>eAi.OS</h4>
+      <ul>
+        <li><a href="#">Framework</a></li>
+        <li><a href="#">Assess</a></li>
+        <li><a href="#">Industries</a></li>
+        <li><a href="#">Roadmap</a></li>
+        <li><a href="#">Resources</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Book</h4>
+      <ul>
+        <li><a href="#">Pre-order</a></li>
+        <li><a href="#">Free chapter</a></li>
+        <li><a href="#">About the author</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/ganeshkumaranramalingam/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://ganeshramalingam.us" target="_blank" rel="noopener">ganeshramalingam.us</a></li>
+        <li><a href="#">Newsletter</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="build-line">
+    <span>BUILD 0.2.0 · 2026.05.07 · /phase-2-hero.html</span>
+    <span>EU AI ACT HIGH-RISK ENFORCEMENT — 2026.08.02</span>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="assets/layer-stack.jsx"></script>
+<script type="text/babel">
+  // Mount the three variants
+  const mountA = document.getElementById('mount-a');
+  const mountB = document.getElementById('mount-b');
+  const mountC = document.getElementById('mount-c');
+
+  ReactDOM.createRoot(mountA).render(
+    React.createElement(window.LayerStack, {
+      bloomIntensity: 1.0,
+      bloomMotion: 'pulse',
+      stackTreatment: 'rows',
+      showOrb: true,
+      theme: 'dark',
+    })
+  );
+
+  ReactDOM.createRoot(mountB).render(
+    React.createElement(window.LayerStack, {
+      bloomIntensity: 0.45,
+      bloomMotion: 'static',
+      stackTreatment: 'rows',
+      showOrb: true,
+      theme: 'dark',
+    })
+  );
+
+  ReactDOM.createRoot(mountC).render(
+    React.createElement(window.LayerStack, {
+      bloomIntensity: 0.85,
+      bloomMotion: 'pulse',
+      stackTreatment: 'tiles',
+      showOrb: true,
+      theme: 'dark',
+      compact: true,
+    })
+  );
+</script>
+</body>
+</html>

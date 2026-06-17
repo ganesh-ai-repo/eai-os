@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>eAi.OS Industry Playbooks — Healthcare, Financial Services, Operations</title>
+<meta name="description" content="Same operating system. Different stakes. Anonymized case studies and layer-by-layer playbooks for healthcare, financial services & insurance, and enterprise operations." />
+<link rel="stylesheet" href="assets/eaios.css" />
+<style>
+  .ind-hero { position: relative; overflow: hidden; padding: 120px 48px 88px; border-bottom: 1px solid var(--rule-dark); }
+  .ind-hero .bg { position: absolute; inset: 0; background-image: linear-gradient(to right,rgba(255,255,255,0.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,0.04) 1px,transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse 80% 60% at 30% 50%, black 20%, transparent 80%); -webkit-mask-image: radial-gradient(ellipse 80% 60% at 30% 50%, black 20%, transparent 80%); pointer-events: none; }
+  .ind-hero .bloom { position: absolute; top: -10%; right: -8%; width: 60vw; max-width: 700px; height: 700px; background: radial-gradient(circle at center,rgba(103,232,249,0.18) 0%,rgba(103,232,249,0.06) 30%,transparent 65%); filter: blur(30px); pointer-events: none; }
+  .ind-hero .inner { position: relative; max-width: 1280px; margin: 0 auto; }
+  .ind-hero h1 { font-size: clamp(48px,6vw,96px); font-weight: 600; max-width: 18ch; }
+  .ind-hero h1 .em { color: var(--signal-cyan); }
+  .ind-hero .lead { margin-top: 28px; font-size: 20px; color: var(--fg-on-dark-2); max-width: 60ch; line-height: 1.45; }
+
+  .tabs { position: sticky; top: 64px; background: rgba(0,0,0,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--rule-dark); z-index: 30; }
+  .tabs .wrap { max-width: 1280px; margin: 0 auto; display: flex; padding: 0 48px; }
+  .tabs a { flex: 1 1 0; padding: 16px 12px; text-align: center; font: 500 11px/1 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-on-dark-3); text-decoration: none; border-bottom: 2px solid transparent; transition: color .15s,border-color .15s; }
+  .tabs a:hover { color: var(--fg-on-dark); }
+  .tabs a.active { color: var(--fg-on-dark); border-bottom-color: var(--fg-on-dark); }
+  .tabs a.active .ldot { background: var(--signal-cyan); box-shadow: 0 0 6px var(--signal-cyan); }
+  .ldot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--fg-on-dark-3); margin-right: 8px; transform: translateY(-1px); }
+
+  .ind-section { padding: 120px 48px; border-bottom: 1px solid var(--rule-dark); }
+  .ind-section.light { background: var(--paper); color: var(--fg-on-light); border-bottom-color: var(--rule-light); }
+  .ind-section .head { display: grid; grid-template-columns: 200px 1fr; gap: 32px; margin-bottom: 64px; }
+  .ind-section .head .label { font: 500 11px/1.4 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-on-dark-3); border-top: 1px solid var(--rule-dark); padding-top: 14px; }
+  .ind-section.light .head .label { color: var(--fg-on-light-3); border-top-color: var(--rule-light); }
+  .ind-section h2 { font-size: clamp(40px,5vw,72px); font-weight: 600; line-height: 1.0; }
+  .ind-section .head .sub { margin-top: 24px; font-size: 18px; line-height: 1.45; color: var(--fg-on-dark-2); max-width: 60ch; }
+  .ind-section.light .head .sub { color: var(--fg-on-light-2); }
+
+  .case-card { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule-dark); border: 1px solid var(--rule-dark); margin-bottom: 88px; }
+  .ind-section.light .case-card { background: var(--rule-light); border-color: var(--rule-light); }
+  .case-side { background: var(--black); padding: 36px 32px; }
+  .ind-section.light .case-side { background: var(--paper); }
+  .case-side .lbl { font: 500 11px/1 var(--font-mono); letter-spacing: 0.16em; color: var(--fg-on-dark-3); margin-bottom: 16px; }
+  .ind-section.light .case-side .lbl { color: var(--fg-on-light-3); }
+  .case-side h3 { font: 500 22px/1.2 var(--font-sans); letter-spacing: -0.02em; margin-bottom: 16px; }
+  .case-stats { display: flex; flex-direction: column; gap: 12px; }
+  .case-stats .row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--rule-dark); }
+  .case-stats .row:first-child { border-top: 0; }
+  .ind-section.light .case-stats .row { border-top-color: var(--rule-light); }
+  .case-stats .k { font: 400 13px/1.4 var(--font-mono); letter-spacing: 0.02em; color: var(--fg-on-dark-2); }
+  .ind-section.light .case-stats .k { color: var(--fg-on-light-2); }
+  .case-stats .v { font: 500 16px/1 var(--font-sans); letter-spacing: -0.01em; text-align: right; }
+  .case-stats .v.up { color: var(--signal-cyan); }
+  .case-stats .v.good { color: var(--signal-emerald); }
+  .case-stats .v.bad { color: var(--signal-orange); }
+  .case-side.before { background: var(--ink-900); }
+  .ind-section.light .case-side.before { background: var(--paper-2); }
+
+  .layer-map { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--rule-dark); border: 1px solid var(--rule-dark); margin-bottom: 88px; }
+  .ind-section.light .layer-map { background: var(--rule-light); border-color: var(--rule-light); }
+  .layer-map-cell { background: var(--black); padding: 24px 20px; min-height: 180px; }
+  .ind-section.light .layer-map-cell { background: var(--paper); }
+  .layer-map-cell .id { font: 500 11px/1 var(--font-mono); letter-spacing: 0.16em; color: var(--fg-on-dark-3); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .ind-section.light .layer-map-cell .id { color: var(--fg-on-light-3); }
+  .layer-map-cell .id .dot { width: 6px; height: 6px; border-radius: 50%; }
+  .layer-map-cell .id .dot.teal { background: var(--signal-teal); }
+  .layer-map-cell .id .dot.neutral { background: var(--fg-on-dark-3); }
+  .layer-map-cell .id .dot.orange { background: var(--signal-orange); }
+  .layer-map-cell .id .dot.emerald { background: var(--signal-emerald); }
+  .layer-map-cell h4 { font: 500 14px/1.2 var(--font-sans); letter-spacing: -0.01em; margin-bottom: 10px; }
+  .layer-map-cell p { font-size: 13px; line-height: 1.5; color: var(--fg-on-dark-2); }
+  .ind-section.light .layer-map-cell p { color: var(--fg-on-light-2); }
+
+  .uc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule-dark); border: 1px solid var(--rule-dark); }
+  .ind-section.light .uc-grid { background: var(--rule-light); border-color: var(--rule-light); }
+  .uc-card { background: var(--black); padding: 36px 32px; display: flex; flex-direction: column; gap: 16px; min-height: 280px; }
+  .ind-section.light .uc-card { background: var(--paper); }
+  .uc-card .num { font: 500 11px/1 var(--font-mono); letter-spacing: 0.16em; color: var(--signal-cyan); }
+  .uc-card h3 { font: 500 24px/1.15 var(--font-sans); letter-spacing: -0.02em; }
+  .uc-card p { font-size: 14px; line-height: 1.55; color: var(--fg-on-dark-2); }
+  .ind-section.light .uc-card p { color: var(--fg-on-light-2); }
+  .uc-card .impact { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--rule-dark); font: 500 13px/1.4 var(--font-mono); letter-spacing: 0.02em; color: var(--signal-cyan); }
+  .ind-section.light .uc-card .impact { border-top-color: var(--rule-light); color: var(--signal-teal); }
+
+  .closing { padding: 120px 48px; text-align: center; background: var(--black); border-bottom: 1px solid var(--rule-dark); }
+  .closing h2 { font-size: clamp(48px,6vw,88px); max-width: 18ch; margin: 0 auto; }
+  .closing p { margin: 28px auto 40px; max-width: 50ch; font-size: 20px; color: var(--fg-on-dark-2); line-height: 1.45; }
+  .closing .ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    .ind-hero { padding: 56px 20px; }
+    .tabs .wrap { padding: 0 12px; }
+    .tabs a { padding: 12px 8px; font-size: 10px; letter-spacing: 0.10em; }
+    .tabs a .ldot { display: none; }
+    .ind-section { padding: 56px 20px; }
+    .ind-section .head { grid-template-columns: 1fr; gap: 12px; margin-bottom: 32px; }
+    .case-card { grid-template-columns: 1fr; }
+    .layer-map { grid-template-columns: 1fr; }
+    .uc-grid { grid-template-columns: 1fr; }
+    .closing { padding: 64px 20px; }
+  }
+</style>
+</head>
+<body data-screen-label="Industries">
+
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-dot"></span>eAi.OS</a>
+  <nav class="nav">
+    <a href="framework.html">Framework</a>
+    <a href="assess.html">Assess</a>
+    <a href="industries.html" class="active">Industries</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="resources.html">Resources</a>
+    <a href="about.html#book">Book</a>
+  </nav>
+  <div class="topbar-cta">
+    <a class="btn btn-ghost btn-sm" href="resources.html">Free chapter</a>
+    <a class="btn btn-primary btn-sm" href="assess.html">Run the assessment <span class="arrow">→</span></a>
+  </div>
+</header>
+
+<section class="ind-hero" data-screen-label="Industries Hero">
+  <div class="bg"></div>
+  <div class="bloom"></div>
+  <div class="inner">
+    <div style="font:500 11px/1 var(--font-mono);letter-spacing:0.20em;text-transform:uppercase;color:var(--signal-cyan);margin-bottom:24px;">
+      <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--signal-cyan);box-shadow:0 0 8px var(--signal-cyan);margin-right:10px;transform:translateY(-1px);"></span>
+      Industry playbooks
+    </div>
+    <h1>Same operating system. <span class="em">Different stakes.</span></h1>
+    <p class="lead">Whether the stakes are patient outcomes, regulatory fines, or service levels, eAi.OS is the same five layers and the same Control Plane. The playbooks differ in what gets weighted.</p>
+  </div>
+</section>
+
+<nav class="tabs" aria-label="Industries">
+  <div class="wrap">
+    <a href="#healthcare" class="active"><span class="ldot"></span>Healthcare</a>
+    <a href="#finance"><span class="ldot"></span>Financial services &amp; insurance</a>
+    <a href="#operations"><span class="ldot"></span>Manufacturing &amp; operations</a>
+  </div>
+</nav>
+
+<!-- HEALTHCARE -->
+<section class="ind-section light" id="healthcare" data-screen-label="Healthcare">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">01 — HEALTHCARE</div>
+      <div>
+        <h2>Where eAi.OS delivers breakthrough outcomes.</h2>
+        <p class="sub">A 12-hospital Midwest health system. CIO led a 12–15 month turnaround from pilot purgatory to audit-passing Level 4.7.</p>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-side before">
+        <div class="lbl">BASELINE — MATURITY 2.1</div>
+        <h3>Pilot purgatory.</h3>
+        <div class="case-stats">
+          <div class="row"><span class="k">AI initiatives</span><span class="v bad">47 fragmented pilots</span></div>
+          <div class="row"><span class="k">Physician documentation time</span><span class="v bad">40% of day</span></div>
+          <div class="row"><span class="k">Readmission rate</span><span class="v bad">18.4%</span></div>
+          <div class="row"><span class="k">Claim denial rate</span><span class="v bad">14.2%</span></div>
+          <div class="row"><span class="k">Revenue cycle days</span><span class="v bad">58</span></div>
+        </div>
+      </div>
+      <div class="case-side">
+        <div class="lbl" style="color:var(--signal-emerald)">12 MONTHS LATER — MATURITY 4.7</div>
+        <h3>$14.7M annualized EBIT uplift.</h3>
+        <div class="case-stats">
+          <div class="row"><span class="k">Documentation time</span><span class="v good">−42%</span></div>
+          <div class="row"><span class="k">Readmissions</span><span class="v good">13.1% (−5.3pp)</span></div>
+          <div class="row"><span class="k">Revenue cycle days</span><span class="v good">34 (−24)</span></div>
+          <div class="row"><span class="k">Denial rate</span><span class="v good">8.1% (−6.1pp)</span></div>
+          <div class="row"><span class="k">EU AI Act audit</span><span class="v good">Passed · zero findings</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="font:500 11px/1 var(--font-mono);letter-spacing:0.16em;text-transform:uppercase;color:var(--fg-on-light-3);margin-bottom:20px;">LAYER-BY-LAYER PLAYBOOK</div>
+    <div class="layer-map">
+      <div class="layer-map-cell"><div class="id"><span class="dot teal"></span>L01 · DATA FABRIC</div><h4>FHIR R5 across the stack</h4><p>Epic, Cerner, three payer systems unified. Sub-second clinical data access. Full lineage in &lt;30s.</p></div>
+      <div class="layer-map-cell"><div class="id"><span class="dot teal"></span>L02 · AI PLATFORM</div><h4>300+ FDA-cleared models</h4><p>Centralized MLOps. Drift detection critical when patient populations shift monthly. Inference cost −40%.</p></div>
+      <div class="layer-map-cell"><div class="id"><span class="dot neutral"></span>L03 · PRODUCTS</div><h4>Ambient + agents</h4><p>Documentation copilots, prior-auth agents, population-health orchestration. 81% physician adoption.</p></div>
+      <div class="layer-map-cell"><div class="id"><span class="dot orange"></span>L04 · GOVERNANCE</div><h4>Embedded from Day 1</h4><p>Explainability panels in every clinical UI. Continuous bias monitoring across demographics. EU AI Act ready.</p></div>
+      <div class="layer-map-cell"><div class="id"><span class="dot emerald"></span>L05 · INTEGRATION</div><h4>Where the P&amp;L moved</h4><p>Embedded into revenue cycle, care coordination, command centers. Workflows redesigned, not bolted on.</p></div>
+    </div>
+
+    <div style="font:500 11px/1 var(--font-mono);letter-spacing:0.16em;text-transform:uppercase;color:var(--fg-on-light-3);margin-bottom:20px;">HIGH-IMPACT USE CASES</div>
+    <div class="uc-grid">
+      <div class="uc-card">
+        <div class="num">UC-01</div>
+        <h3>Ambient clinical intelligence</h3>
+        <p>Voice-first multi-agent — listen → summarize → suggest orders. Physicians stop typing and start practicing medicine again.</p>
+        <div class="impact">→ 40–50% documentation time cut</div>
+      </div>
+      <div class="uc-card">
+        <div class="num">UC-02</div>
+        <h3>Population health &amp; readmission prevention</h3>
+        <p>FHIR + claims + SDoH unified in a hybrid lakehouse. Closed-loop on CMS penalties and at-risk cohorts.</p>
+        <div class="impact">→ Readmissions reduced sustainably</div>
+      </div>
+      <div class="uc-card">
+        <div class="num">UC-03</div>
+        <h3>End-to-end revenue cycle</h3>
+        <p>Multi-agent workflow: auth → coding → submission → appeal. Denial recovery becomes proactive, not reactive.</p>
+        <div class="impact">→ Denials −35% to −45% · A/R days dramatically improved</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCE -->
+<section class="ind-section" id="finance" data-screen-label="Finance">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">02 — FINANCIAL SERVICES &amp; INSURANCE</div>
+      <div>
+        <h2>The same operating system that protects patients protects capital.</h2>
+        <p class="sub">A major U.S. bank with significant insurance operations. 18-month transformation. $243M total annualized P&amp;L impact.</p>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-side before">
+        <div class="lbl">BASELINE — MATURITY 2.4</div>
+        <h3>60+ initiatives, fraud rising.</h3>
+        <div class="case-stats">
+          <div class="row"><span class="k">AI initiatives</span><span class="v bad">60+ fragmented</span></div>
+          <div class="row"><span class="k">Fraud losses</span><span class="v bad">Rising YoY</span></div>
+          <div class="row"><span class="k">Auto loan underwriting</span><span class="v bad">9–14 days</span></div>
+          <div class="row"><span class="k">Claims STP rate</span><span class="v bad">31%</span></div>
+          <div class="row"><span class="k">Maturity</span><span class="v bad">L2 · 2.4</span></div>
+        </div>
+      </div>
+      <div class="case-side">
+        <div class="lbl" style="color:var(--signal-emerald)">18 MONTHS LATER — MATURITY 4.6</div>
+        <h3>$243M annualized P&amp;L.</h3>
+        <div class="case-stats">
+          <div class="row"><span class="k">Fraud detection accuracy</span><span class="v good">97.8%</span></div>
+          <div class="row"><span class="k">Fraud losses</span><span class="v good">−$127M (−38%)</span></div>
+          <div class="row"><span class="k">Auto loan decisions</span><span class="v good">11 days → &lt;3 min</span></div>
+          <div class="row"><span class="k">Claims STP</span><span class="v good">31% → 82%</span></div>
+          <div class="row"><span class="k">Efficiency gains</span><span class="v good">$84M</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="font:500 11px/1 var(--font-mono);letter-spacing:0.16em;text-transform:uppercase;color:var(--fg-on-dark-3);margin-bottom:20px;">LAYER-BY-LAYER PLAYBOOK</div>
+    <div class="layer-map">
+      <div class="layer-map-cell"><div class="id"><span class="dot teal"></span>L01 · DATA FABRIC</div><h4>Real-time everything</h4><p>Transaction streams + customer 360 + alternative data. Fraud signals in milliseconds.</p></div>
+      <div class="layer-map-cell"><div class="id"><span class="dot teal"></span>L02 · AI PLATFORM</div><h4>Continuous retraining</h4><p>Emerging fraud patterns retrained nightly. Cost gates auto-pause low-value models.</p></div>
+      <div class="layer-map-cell"><div class="id"><span class="dot neutral"></span>L03 · PRODUCTS</div><h4>Real-time agents</h4><p>Fraud agents · underwriting copilots · claims multi-agent workflows. Progressive autonomy throughout.</p></div>
+      <div class="layer-map-cell"><div class="id"><span class="dot orange"></span>L04 · GOVERNANCE</div><h4>The heaviest weight</h4><p>Fairness + EU AI Act high-risk + Colorado algorithmic discrimination. Real-time bias monitoring.</p></div>
+      <div class="layer-map-cell"><div class="id"><span class="dot emerald"></span>L05 · INTEGRATION</div><h4>Basis points and loss ratios</h4><p>Lending desks, trading, claims, onboarding — every workflow measured in financial terms.</p></div>
+    </div>
+
+    <div style="font:500 11px/1 var(--font-mono);letter-spacing:0.16em;text-transform:uppercase;color:var(--fg-on-dark-3);margin-bottom:20px;">HIGH-IMPACT USE CASES</div>
+    <div class="uc-grid">
+      <div class="uc-card">
+        <div class="num">UC-01</div>
+        <h3>Real-time fraud detection &amp; response</h3>
+        <p>Multi-agent: detect → investigate → block or escalate. Customers stop being mistakenly flagged. Criminals stop getting through.</p>
+        <div class="impact">→ Fraud losses −25% to −45%</div>
+      </div>
+      <div class="uc-card">
+        <div class="num">UC-02</div>
+        <h3>Intelligent underwriting &amp; pricing</h3>
+        <p>Days collapse to minutes. Risk pricing tightens. Customer experience becomes a competitive moat.</p>
+        <div class="impact">→ Turnaround 11 days → &lt;3 minutes</div>
+      </div>
+      <div class="uc-card">
+        <div class="num">UC-03</div>
+        <h3>End-to-end claims processing</h3>
+        <p>Straight-through processing for the volume cases. Adjusters focus where they create real value.</p>
+        <div class="impact">→ STP &gt;80% · cycle time −50% to −70%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPERATIONS -->
+<section class="ind-section light" id="operations" data-screen-label="Operations">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">03 — MANUFACTURING &amp; OPERATIONS</div>
+      <div>
+        <h2>The ultimate scale test.</h2>
+        <p class="sub">A Fortune 500 industrial manufacturer with integrated retail. 15-month transformation. $287M annualized impact.</p>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-side before">
+        <div class="lbl">BASELINE — MATURITY 2.3</div>
+        <h3>$180M annual disruption cost.</h3>
+        <div class="case-stats">
+          <div class="row"><span class="k">AI initiatives</span><span class="v bad">35+ disconnected pilots</span></div>
+          <div class="row"><span class="k">Inventory turns</span><span class="v bad">4.2×</span></div>
+          <div class="row"><span class="k">Unplanned downtime</span><span class="v bad">12%</span></div>
+          <div class="row"><span class="k">Forecast accuracy</span><span class="v bad">68%</span></div>
+          <div class="row"><span class="k">Disruption cost</span><span class="v bad">$180M / yr</span></div>
+        </div>
+      </div>
+      <div class="case-side">
+        <div class="lbl" style="color:var(--signal-emerald)">15 MONTHS LATER — MATURITY 4.8</div>
+        <h3>$287M annualized impact.</h3>
+        <div class="case-stats">
+          <div class="row"><span class="k">Unplanned downtime</span><span class="v good">−47%</span></div>
+          <div class="row"><span class="k">Forecast accuracy</span><span class="v good">68% → 91%</span></div>
+          <div class="row"><span class="k">Inventory turns</span><span class="v good">7.8×</span></div>
+          <div class="row"><span class="k">Disruption cost</span><span class="v good">−$112M (−62%)</span></div>
+          <div class="row"><span class="k">Same-store sales</span><span class="v good">+12% · conversion +19%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="font:500 11px/1 var(--font-mono);letter-spacing:0.16em;text-transform:uppercase;color:var(--fg-on-light-3);margin-bottom:20px;">LAYER-BY-LAYER PLAYBOOK</div>
+    <div class="layer-map">
+      <div class="layer-map-cell"><div class="id"><span class="dot teal"></span>L01 · DATA FABRIC</div><h4>OT + IT unified</h4><p>IoT/OT + ERP + WMS + CRM + external signals (weather, geopolitics, shipping). Edge ingestion at the line.</p></div>
+      <div class="layer-map-cell"><div class="id"><span class="dot teal"></span>L02 · AI PLATFORM</div><h4>Edge inference</h4><p>Forecasting, anomaly detection, optimization, computer vision. Models running on the factory floor in milliseconds.</p></div>
+      <div class="layer-map-cell"><div class="id"><span class="dot neutral"></span>L03 · PRODUCTS</div><h4>Predictive everywhere</h4><p>Predictive maintenance · demand forecasting · routing · retail personalization · shelf optimization.</p></div>
+      <div class="layer-map-cell"><div class="id"><span class="dot orange"></span>L04 · GOVERNANCE</div><h4>Safety-critical</h4><p>Explainability for pricing/inventory · bias monitoring in segmentation and dynamic pricing · safety audit trails.</p></div>
+      <div class="layer-map-cell"><div class="id"><span class="dot emerald"></span>L05 · INTEGRATION</div><h4>S&amp;OP to the shelf</h4><p>Embedded into S&amp;OP, production scheduling, warehouse execution, and customer journeys end-to-end.</p></div>
+    </div>
+
+    <div style="font:500 11px/1 var(--font-mono);letter-spacing:0.16em;text-transform:uppercase;color:var(--fg-on-light-3);margin-bottom:20px;">HIGH-IMPACT USE CASES</div>
+    <div class="uc-grid">
+      <div class="uc-card">
+        <div class="num">UC-01</div>
+        <h3>Predictive maintenance &amp; asset optimization</h3>
+        <p>Sensors on every asset. Failure predicted before it happens. Maintenance windows planned, not reactive.</p>
+        <div class="impact">→ Downtime −30% to −50%</div>
+      </div>
+      <div class="uc-card">
+        <div class="num">UC-02</div>
+        <h3>Intelligent supply chain &amp; demand planning</h3>
+        <p>Multi-echelon forecast + multi-agent orchestration across plants, warehouses, and stores.</p>
+        <div class="impact">→ Turns +25% to +40% · stockouts −60%</div>
+      </div>
+      <div class="uc-card">
+        <div class="num">UC-03</div>
+        <h3>Retail &amp; customer intelligence</h3>
+        <p>Dynamic pricing + personalization. Same product, same store, more value captured per visit.</p>
+        <div class="impact">→ Same-store sales +8% to +15%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing" data-screen-label="Closing">
+  <h2>The pattern holds.</h2>
+  <p>One operating system. Three industries. The architecture is the same. The economics are real.</p>
+  <div class="ctas">
+    <a class="btn btn-primary" href="assess.html">Run the assessment for your industry <span class="arrow">→</span></a>
+    <a class="btn btn-ghost" href="roadmap.html">See the 90-day roadmap <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="grid-foot">
+    <div>
+      <a href="index.html" style="color:var(--fg-on-dark);text-decoration:none;font:600 18px/1 var(--font-sans);letter-spacing:-0.02em;display:inline-flex;gap:10px;align-items:center;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--signal-cyan);box-shadow:0 0 10px var(--signal-cyan);"></span>eAi.OS</a>
+      <p style="margin-top:16px;max-width:36ch;color:var(--fg-on-dark-3);font:400 13px/1.5 var(--font-mono);letter-spacing:0.02em;">The operating system for enterprise AI. Five layers + Control Plane.</p>
+    </div>
+    <div><h4>eAi.OS</h4><ul><li><a href="framework.html">Framework</a></li><li><a href="assess.html">Assess</a></li><li><a href="industries.html">Industries</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="resources.html">Resources</a></li></ul></div>
+    <div><h4>Book</h4><ul><li><a href="about.html#book">Pre-order</a></li><li><a href="resources.html">Free chapter</a></li><li><a href="about.html">About the author</a></li></ul></div>
+    <div><h4>Connect</h4><ul><li><a href="https://www.linkedin.com/in/ganeshkumaranramalingam/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://ganeshramalingam.us" target="_blank" rel="noopener">ganeshramalingam.us</a></li><li><a href="resources.html">Newsletter</a></li><li><a href="about.html#contact">Contact</a></li></ul></div>
+  </div>
+  <div class="build-line"><span>BUILD 0.6.0 · 2026.05.08 · /industries.html</span><span>EU AI ACT HIGH-RISK ENFORCEMENT — 2026.08.02</span></div>
+</footer>
+
+<script>
+  // Sticky tab active state
+  const sections = ['healthcare','finance','operations'].map(id => document.getElementById(id));
+  const links = [...document.querySelectorAll('.tabs a')];
+  function update() {
+    let active = sections[0];
+    const top = window.scrollY + 200;
+    for (const s of sections) if (s.offsetTop <= top) active = s;
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + active.id));
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+</script>
+
+</body>
+</html>

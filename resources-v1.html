@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Resources — Whitepaper, Book, Toolkit, Glossary</title>
+<meta name="description" content="The companion resource library. Implementation blueprint, architecture posters, ROI calculators, governance policies, and the complete glossary." />
+<link rel="stylesheet" href="assets/eaios.css" />
+<style>
+  .rs-hero { position: relative; overflow: hidden; padding: 120px 48px 88px; border-bottom: 1px solid var(--rule-dark); }
+  .rs-hero .bg { position: absolute; inset: 0; background-image: linear-gradient(to right,rgba(255,255,255,0.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,0.04) 1px,transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse 80% 60% at 30% 50%,black 20%,transparent 80%); -webkit-mask-image: radial-gradient(ellipse 80% 60% at 30% 50%,black 20%,transparent 80%); }
+  .rs-hero .bloom { position: absolute; top: -10%; right: -8%; width: 60vw; max-width: 700px; height: 700px; background: radial-gradient(circle at center,rgba(103,232,249,0.18) 0%,rgba(103,232,249,0.06) 30%,transparent 65%); filter: blur(30px); }
+  .rs-hero .inner { position: relative; max-width: 1280px; margin: 0 auto; }
+  .rs-hero h1 { font-size: clamp(48px,7vw,104px); font-weight: 600; max-width: 14ch; }
+  .rs-hero h1 .em { color: var(--signal-cyan); }
+  .rs-hero .lead { margin-top: 28px; font-size: 22px; color: var(--fg-on-dark-2); max-width: 60ch; line-height: 1.4; }
+
+  .rs-section { padding: 96px 48px; border-bottom: 1px solid var(--rule-dark); }
+  .rs-section.light { background: var(--paper); color: var(--fg-on-light); border-bottom-color: var(--rule-light); }
+  .rs-section .head { display: grid; grid-template-columns: 200px 1fr; gap: 32px; margin-bottom: 48px; }
+  .rs-section .head .label { font: 500 11px/1.4 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-on-dark-3); border-top: 1px solid var(--rule-dark); padding-top: 14px; }
+  .rs-section.light .head .label { color: var(--fg-on-light-3); border-top-color: var(--rule-light); }
+  .rs-section h2 { font-size: clamp(32px,4vw,52px); font-weight: 600; line-height: 1.05; }
+  .rs-section .sub { margin-top: 18px; font-size: 17px; line-height: 1.45; color: var(--fg-on-dark-2); max-width: 60ch; }
+  .rs-section.light .sub { color: var(--fg-on-light-2); }
+
+  /* Featured cards */
+  .feature-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--rule-dark); border: 1px solid var(--rule-dark); }
+  .rs-section.light .feature-grid { background: var(--rule-light); border-color: var(--rule-light); }
+  .feat { background: var(--black); padding: 40px 36px; display: flex; flex-direction: column; gap: 16px; min-height: 380px; position: relative; }
+  .rs-section.light .feat { background: var(--paper); }
+  .feat .kind { font: 500 11px/1 var(--font-mono); letter-spacing: 0.16em; color: var(--signal-cyan); display: flex; align-items: center; gap: 10px; }
+  .feat .kind .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--signal-cyan); box-shadow: 0 0 6px var(--signal-cyan); }
+  .feat h3 { font: 500 28px/1.1 var(--font-sans); letter-spacing: -0.02em; }
+  .feat .meta-line { font: 400 12px/1.4 var(--font-mono); color: var(--fg-on-dark-3); letter-spacing: 0.04em; }
+  .rs-section.light .feat .meta-line { color: var(--fg-on-light-3); }
+  .feat p { font-size: 14px; line-height: 1.55; color: var(--fg-on-dark-2); }
+  .rs-section.light .feat p { color: var(--fg-on-light-2); }
+  .feat .ctas { margin-top: auto; padding-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .feat .visual { height: 120px; border: 1px solid var(--rule-dark); margin-top: 4px; display: flex; align-items: center; justify-content: center; font: 500 10px/1 var(--font-mono); letter-spacing: 0.16em; color: var(--fg-on-dark-3); position: relative; overflow: hidden; }
+  .rs-section.light .feat .visual { border-color: var(--rule-light); color: var(--fg-on-light-3); }
+
+  /* Tile grids (visuals, templates, references, calculators) */
+  .tile-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--rule-dark); border: 1px solid var(--rule-dark); }
+  .tile-grid.col-3 { grid-template-columns: repeat(3,1fr); }
+  .tile-grid.col-2 { grid-template-columns: repeat(2,1fr); }
+  .rs-section.light .tile-grid { background: var(--rule-light); border-color: var(--rule-light); }
+  .tile { background: var(--black); padding: 28px 24px; display: flex; flex-direction: column; gap: 12px; min-height: 200px; text-decoration: none; color: inherit; transition: background .15s; cursor: pointer; }
+  .rs-section.light .tile { background: var(--paper); }
+  .tile:hover { background: var(--ink-900); }
+  .rs-section.light .tile:hover { background: var(--paper-2); }
+  .tile .num { font: 500 11px/1 var(--font-mono); letter-spacing: 0.16em; color: var(--fg-on-dark-3); }
+  .rs-section.light .tile .num { color: var(--fg-on-light-3); }
+  .tile h4 { font: 500 16px/1.25 var(--font-sans); letter-spacing: -0.01em; }
+  .tile p { font-size: 13px; line-height: 1.5; color: var(--fg-on-dark-2); }
+  .rs-section.light .tile p { color: var(--fg-on-light-2); }
+  .tile .action { margin-top: auto; padding-top: 12px; font: 500 11px/1 var(--font-mono); letter-spacing: 0.10em; text-transform: uppercase; color: var(--fg-on-dark); border-top: 1px solid var(--rule-dark); padding: 10px 0 0; display: flex; justify-content: space-between; align-items: center; }
+  .rs-section.light .tile .action { color: var(--fg-on-light); border-top-color: var(--rule-light); }
+  .tile .action .arrow { transition: transform .15s; }
+  .tile:hover .action .arrow { transform: translateX(3px); }
+
+  /* Glossary */
+  .gloss-controls { display: flex; gap: 16px; align-items: center; margin-bottom: 32px; flex-wrap: wrap; }
+  .gloss-search { flex: 1 1 280px; max-width: 480px; }
+  .gloss-search input { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--rule-dark-2); padding: 16px 0; font: 500 18px/1 var(--font-sans); letter-spacing: -0.01em; color: var(--fg-on-dark); outline: none; transition: border-color .15s; }
+  .rs-section.light .gloss-search input { color: var(--fg-on-light); border-bottom-color: var(--rule-light-2); }
+  .gloss-search input:focus { border-bottom-color: var(--signal-cyan); }
+  .gloss-search input::placeholder { color: var(--fg-on-dark-3); }
+  .gloss-letters { display: flex; gap: 6px; flex-wrap: wrap; font: 500 11px/1 var(--font-mono); letter-spacing: 0.10em; }
+  .gloss-letters button { background: transparent; border: 1px solid var(--rule-dark); color: var(--fg-on-dark-3); padding: 8px 10px; cursor: pointer; font: inherit; min-width: 28px; transition: color .15s,border-color .15s; }
+  .rs-section.light .gloss-letters button { border-color: var(--rule-light); color: var(--fg-on-light-3); }
+  .gloss-letters button:hover { color: var(--fg-on-dark); border-color: var(--fg-on-dark-2); }
+  .rs-section.light .gloss-letters button:hover { color: var(--fg-on-light); border-color: var(--fg-on-light-2); }
+  .gloss-list { display: grid; grid-template-columns: repeat(2,1fr); gap: 1px; background: var(--rule-dark); border: 1px solid var(--rule-dark); }
+  .rs-section.light .gloss-list { background: var(--rule-light); border-color: var(--rule-light); }
+  .gloss-item { background: var(--black); padding: 24px 28px; }
+  .rs-section.light .gloss-item { background: var(--paper); }
+  .gloss-item .term { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+  .gloss-item .term h4 { font: 500 17px/1.2 var(--font-sans); letter-spacing: -0.01em; }
+  .gloss-item .term .letter { font: 500 11px/1 var(--font-mono); letter-spacing: 0.12em; color: var(--signal-cyan); }
+  .gloss-item p { font-size: 13.5px; line-height: 1.55; color: var(--fg-on-dark-2); }
+  .rs-section.light .gloss-item p { color: var(--fg-on-light-2); }
+  .gloss-empty { padding: 48px; text-align: center; font: 400 14px/1.5 var(--font-mono); color: var(--fg-on-dark-3); border: 1px dashed var(--rule-dark); }
+  .gloss-more { margin-top: 24px; font: 500 12px/1 var(--font-mono); letter-spacing: 0.08em; color: var(--fg-on-dark-3); }
+  .rs-section.light .gloss-more { color: var(--fg-on-light-3); }
+
+  @media (max-width: 900px) {
+    .rs-hero { padding: 56px 20px; }
+    .rs-section { padding: 56px 20px; }
+    .rs-section .head { grid-template-columns: 1fr; gap: 12px; margin-bottom: 32px; }
+    .feature-grid, .tile-grid, .tile-grid.col-3, .tile-grid.col-2, .gloss-list { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body data-screen-label="Resources">
+
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-dot"></span>eAi.OS</a>
+  <nav class="nav">
+    <a href="framework.html">Framework</a>
+    <a href="assess.html">Assess</a>
+    <a href="industries.html">Industries</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="resources.html" class="active">Resources</a>
+    <a href="about.html#book">Book</a>
+  </nav>
+  <div class="topbar-cta">
+    <a class="btn btn-ghost btn-sm" href="resources.html">Free chapter</a>
+    <a class="btn btn-primary btn-sm" href="assess.html">Run the assessment <span class="arrow">→</span></a>
+  </div>
+</header>
+
+<section class="rs-hero" data-screen-label="Resources Hero">
+  <div class="bg"></div><div class="bloom"></div>
+  <div class="inner">
+    <div style="font:500 11px/1 var(--font-mono);letter-spacing:0.20em;text-transform:uppercase;color:var(--signal-cyan);margin-bottom:24px;">
+      <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--signal-cyan);box-shadow:0 0 8px var(--signal-cyan);margin-right:10px;transform:translateY(-1px);"></span>
+      Resources
+    </div>
+    <h1>The <span class="em">companion</span> library.</h1>
+    <p class="lead">Everything that makes eAi.OS executable in your organization. Templates, playbooks, technical references, and the complete glossary.</p>
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section class="rs-section" data-screen-label="Featured">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">01 — FEATURED</div>
+      <div><h2>Three things to grab first.</h2></div>
+    </div>
+    <div class="feature-grid">
+      <div class="feat">
+        <div class="kind"><span class="dot"></span>WHITEPAPER · PDF</div>
+        <h3>The Architectural Framework for Enterprise AI in 2026</h3>
+        <div class="meta-line">24 PAGES · Q2 2026</div>
+        <div class="visual">
+          <svg viewBox="0 0 240 110" style="width:100%;height:100%;">
+            <defs><pattern id="dots" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.6" fill="rgba(255,255,255,0.10)"/></pattern></defs>
+            <rect width="240" height="110" fill="url(#dots)"/>
+            <rect x="60" y="20" width="120" height="70" fill="none" stroke="rgba(103,232,249,0.4)" stroke-width="1"/>
+            <rect x="60" y="20" width="120" height="10" fill="rgba(103,232,249,0.06)"/>
+            <line x1="70" y1="42" x2="170" y2="42" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+            <line x1="70" y1="50" x2="160" y2="50" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+            <line x1="70" y1="58" x2="170" y2="58" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+            <line x1="70" y1="66" x2="140" y2="66" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+            <line x1="70" y1="74" x2="165" y2="74" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+          </svg>
+        </div>
+        <p>The condensed, executive-ready version of the eAi.OS architecture. Five layers, the Control Plane, the maturity model, and the regulatory map.</p>
+        <div class="ctas">
+          <a class="btn btn-primary btn-sm" href="#">Download PDF <span class="arrow">→</span></a>
+          <span style="font:400 11px/1 var(--font-mono);color:var(--fg-on-dark-3);align-self:center;">work email required</span>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="kind"><span class="dot"></span>BOOK · PRE-ORDER</div>
+        <h3>The Enterprise AI Operating System</h3>
+        <div class="meta-line">HARDCOVER · EBOOK · AUDIO · 2026</div>
+        <div class="visual">
+          <svg viewBox="0 0 240 110" style="width:100%;height:100%;">
+            <rect x="80" y="10" width="80" height="90" fill="rgba(255,255,255,0.04)" stroke="rgba(103,232,249,0.5)" stroke-width="1"/>
+            <line x1="92" y1="30" x2="148" y2="30" stroke="rgba(103,232,249,0.6)" stroke-width="2"/>
+            <text x="120" y="58" text-anchor="middle" fill="rgba(255,255,255,0.85)" style="font:600 11px var(--font-sans);letter-spacing:-0.02em;">eAi.OS</text>
+            <text x="120" y="72" text-anchor="middle" fill="rgba(255,255,255,0.5)" style="font:400 6px var(--font-mono);letter-spacing:0.2em;">RAMALINGAM</text>
+            <line x1="92" y1="86" x2="148" y2="86" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+          </svg>
+        </div>
+        <p>Hardcover, ebook, and audio. The complete blueprint: 16 chapters, three industry deep-dives, the full 90-day roadmap, and the playbooks the website only summarizes.</p>
+        <div class="ctas">
+          <a class="btn btn-primary btn-sm" href="about.html#book">Pre-order <span class="arrow">→</span></a>
+          <a class="btn btn-ghost btn-sm" href="#">Free chapter <span class="arrow">→</span></a>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="kind"><span class="dot"></span>TOOLKIT · SUITE</div>
+        <h3>Maturity toolkit — the diagnostic kit</h3>
+        <div class="meta-line">ASSESSMENT · PLANNER · CALCULATORS</div>
+        <div class="visual">
+          <svg viewBox="0 0 240 110" style="width:100%;height:100%;">
+            <g transform="translate(120 55)">
+              <polygon points="0,-32 28,-16 28,16 0,32 -28,16 -28,-16" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+              <polygon points="0,-22 19,-11 19,11 0,22 -19,11 -19,-11" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+              <polygon points="0,-26 22,-6 18,16 -4,22 -22,8 -16,-14" fill="rgba(103,232,249,0.18)" stroke="var(--signal-cyan)" stroke-width="1.4"/>
+              <circle r="2" fill="var(--signal-cyan)"/>
+            </g>
+          </svg>
+        </div>
+        <p>Self-assessment, 90-day gap-closure planner, and industry-specific ROI calculators. Print it, share it, run the scorecard with the leadership team.</p>
+        <div class="ctas">
+          <a class="btn btn-primary btn-sm" href="assess.html">Get the toolkit <span class="arrow">→</span></a>
+          <span style="font:400 11px/1 var(--font-mono);color:var(--fg-on-dark-3);align-self:center;">work email required</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISUAL ASSETS -->
+<section class="rs-section light" data-screen-label="Visual Assets">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">02 — VISUAL ASSETS</div>
+      <div>
+        <h2>Posters, infographics, interactive tools.</h2>
+        <p class="sub">For the office wall, the executive deck, the offsite. Print quality, screen quality, and one tool the website itself runs on.</p>
+      </div>
+    </div>
+    <div class="tile-grid">
+      <a class="tile" href="#"><div class="num">VA-01</div><h4>Architecture poster — single slide</h4><p>The five layers + Control Plane on one page. Print at A1 or use as the closing slide of any deck.</p><div class="action"><span>VIEW / DOWNLOAD</span><span class="arrow">→</span></div></a>
+      <a class="tile" href="#"><div class="num">VA-02</div><h4>Architecture poster — annotated</h4><p>Detailed reference version. Every layer, every component, every callout. Engineering-grade.</p><div class="action"><span>VIEW / DOWNLOAD</span><span class="arrow">→</span></div></a>
+      <a class="tile" href="assess.html"><div class="num">VA-03</div><h4>Maturity radar — interactive tool</h4><p>The same six-axis radar the assessment generates. Bookmark and share your team's results.</p><div class="action"><span>OPEN TOOL</span><span class="arrow">→</span></div></a>
+      <a class="tile" href="industries.html"><div class="num">VA-04</div><h4>Before / after infographics</h4><p>Three transformation stories — healthcare, finance, operations — in one shareable visual.</p><div class="action"><span>VIEW</span><span class="arrow">→</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPLATES -->
+<section class="rs-section" data-screen-label="Templates">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">03 — TEMPLATES &amp; PLAYBOOKS</div>
+      <div>
+        <h2>Drop-in artifacts for the work itself.</h2>
+        <p class="sub">Tracker spreadsheets, charters, policy libraries — the operational scaffolding. Use them on Day 1; rename them on Day 2.</p>
+      </div>
+    </div>
+    <div class="tile-grid">
+      <a class="tile" href="#"><div class="num">TM-01</div><h4>90-Day Roadmap Tracker</h4><p>Excel + Asana template. Phase, week, layer, owner, milestone — pre-wired to the playbook.</p><div class="action"><span>DOWNLOAD</span><span class="arrow">→</span></div></a>
+      <a class="tile" href="#"><div class="num">TM-02</div><h4>AI Product Canvas &amp; Triad Charter</h4><p>One-page canvas + role definitions for PM, AI Engineer, and Domain UX. Run it in week 7.</p><div class="action"><span>DOWNLOAD</span><span class="arrow">→</span></div></a>
+      <a class="tile" href="#"><div class="num">TM-03</div><h4>Governance Policy Library</h4><p>20+ ready-to-use rules — bias thresholds, approval gates, explainability, EU AI Act controls.</p><div class="action"><span>DOWNLOAD</span><span class="arrow">→</span></div></a>
+      <a class="tile" href="#"><div class="num">TM-04</div><h4>Change Management Sprint Playbook</h4><p>The cultural scaffolding that turns a pilot into adoption. Sprint cadence, comms, training.</p><div class="action"><span>DOWNLOAD</span><span class="arrow">→</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNICAL REFERENCES -->
+<section class="rs-section light" data-screen-label="Technical References">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">04 — TECHNICAL REFERENCES</div>
+      <div>
+        <h2>For the engineers building the layers.</h2>
+        <p class="sub">Not marketing material. The reference architectures, vendor matrices, and 50-page blueprint engineers actually open in the IDE.</p>
+      </div>
+    </div>
+    <div class="tile-grid col-3">
+      <a class="tile" href="#"><div class="num">TR-01</div><h4>50-page Implementation Blueprint</h4><p>The deep technical companion to the book. Reference architectures, decision trees, anti-patterns.</p><div class="action"><span>DOWNLOAD PDF</span><span class="arrow">→</span></div></a>
+      <a class="tile" href="#"><div class="num">TR-02</div><h4>GitOps + MLOps Pipeline Reference</h4><p>End-to-end pipeline architecture — git → registry → CI gates → progressive rollout → drift watch.</p><div class="action"><span>DOWNLOAD</span><span class="arrow">→</span></div></a>
+      <a class="tile" href="#"><div class="num">TR-03</div><h4>Vendor-Neutral Tech Stack Guide</h4><p>Updated annually. Honest comparisons across data, MLOps, governance, and orchestration tooling.</p><div class="action"><span>DOWNLOAD</span><span class="arrow">→</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATORS -->
+<section class="rs-section" data-screen-label="ROI Calculators">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">05 — MEASUREMENT TOOLS</div>
+      <div>
+        <h2>Convert the architecture into numbers.</h2>
+        <p class="sub">Industry-specific ROI calculators and the executive value dashboard. Inputs you already have. Outputs the CFO accepts.</p>
+      </div>
+    </div>
+    <div class="tile-grid">
+      <a class="tile" href="#"><div class="num">CALC · 01</div><h4>Healthcare ROI Calculator</h4><p>Documentation time, readmissions, denials, cycle days — translated into annualized EBIT.</p><div class="action"><span>OPEN CALCULATOR</span><span class="arrow">→</span></div></a>
+      <a class="tile" href="#"><div class="num">CALC · 02</div><h4>Banking ROI Calculator</h4><p>Fraud loss, underwriting cycle, claims STP — translated into basis points and P&amp;L.</p><div class="action"><span>OPEN CALCULATOR</span><span class="arrow">→</span></div></a>
+      <a class="tile" href="#"><div class="num">CALC · 03</div><h4>Manufacturing ROI Calculator</h4><p>Downtime, forecast accuracy, inventory turns — translated into disruption cost reduction.</p><div class="action"><span>OPEN CALCULATOR</span><span class="arrow">→</span></div></a>
+      <a class="tile" href="#"><div class="num">CALC · 04</div><h4>Executive Value Dashboard</h4><p>Template the C-suite reads in 60 seconds. Maturity, P&amp;L, governance status — one page.</p><div class="action"><span>DOWNLOAD TEMPLATE</span><span class="arrow">→</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- GLOSSARY -->
+<section class="rs-section light" id="glossary" data-screen-label="Glossary">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">06 — GLOSSARY</div>
+      <div>
+        <h2>The vocabulary, defined.</h2>
+        <p class="sub">The 30 most important terms inline. Search any of the 120+ defined in the book.</p>
+      </div>
+    </div>
+    <div class="gloss-controls">
+      <div class="gloss-search">
+        <input type="search" id="gloss-input" placeholder="Search the glossary…" autocomplete="off" />
+      </div>
+      <div class="gloss-letters" id="gloss-letters"></div>
+    </div>
+    <div class="gloss-list" id="gloss-list"></div>
+    <div class="gloss-empty" id="gloss-empty" style="display:none;">No matches. Try a shorter query or browse alphabetically.</div>
+    <div class="gloss-more">+ 90 MORE TERMS DEFINED IN THE BOOK · CHAPTER 17 — APPENDIX A</div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="grid-foot">
+    <div>
+      <a href="index.html" style="color:var(--fg-on-dark);text-decoration:none;font:600 18px/1 var(--font-sans);letter-spacing:-0.02em;display:inline-flex;gap:10px;align-items:center;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--signal-cyan);box-shadow:0 0 10px var(--signal-cyan);"></span>eAi.OS</a>
+      <p style="margin-top:16px;max-width:36ch;color:var(--fg-on-dark-3);font:400 13px/1.5 var(--font-mono);letter-spacing:0.02em;">The operating system for enterprise AI. Five layers + Control Plane.</p>
+    </div>
+    <div><h4>eAi.OS</h4><ul><li><a href="framework.html">Framework</a></li><li><a href="assess.html">Assess</a></li><li><a href="industries.html">Industries</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="resources.html">Resources</a></li></ul></div>
+    <div><h4>Book</h4><ul><li><a href="about.html#book">Pre-order</a></li><li><a href="resources.html">Free chapter</a></li><li><a href="about.html">About the author</a></li></ul></div>
+    <div><h4>Connect</h4><ul><li><a href="https://www.linkedin.com/in/ganeshkumaranramalingam/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://ganeshramalingam.us" target="_blank" rel="noopener">ganeshramalingam.us</a></li><li><a href="resources.html">Newsletter</a></li><li><a href="about.html#contact">Contact</a></li></ul></div>
+  </div>
+  <div class="build-line"><span>BUILD 0.6.2 · 2026.05.08 · /resources.html</span><span>EU AI ACT HIGH-RISK ENFORCEMENT — 2026.08.02</span></div>
+</footer>
+
+<script>
+  const GLOSSARY = [
+    { term: "Control Plane", def: "The intelligent kernel that orchestrates strategy, security, policy, lifecycle, and observability across the five layers of eAi.OS." },
+    { term: "Data Fabric", def: "The trusted, real-time, interoperable foundation. Layer 01 of eAi.OS." },
+    { term: "AI Platform", def: "The industrial-grade engine for building, deploying, and operating AI at scale. Layer 02." },
+    { term: "AI Products & Agents", def: "The user-facing capabilities — copilots, agents, and decision systems. Layer 03." },
+    { term: "AI Governance", def: "The ethical and regulatory shield enforced as code, not as policy PDFs. Layer 04." },
+    { term: "AI Business Integration", def: "Where AI capabilities embed into workflows and generate measurable P&L. Layer 05." },
+    { term: "EU AI Act", def: "European regulation establishing risk-based obligations for AI. High-risk obligations enforceable 2 August 2026." },
+    { term: "FHIR", def: "Fast Healthcare Interoperability Resources — the standard for exchanging healthcare information; the gold-standard interoperability layer in healthcare Data Fabric." },
+    { term: "GitOps", def: "Operational model that uses Git as the single source of truth for declarative infrastructure and model deployments." },
+    { term: "Governance-as-Code", def: "Encoding governance policies — bias thresholds, explainability requirements, approval gates — so they're auto-enforced in CI/CD." },
+    { term: "High-Risk AI System", def: "Under the EU AI Act, an AI system whose use may pose significant risk to health, safety, or fundamental rights." },
+    { term: "Maturity Radar", def: "The six-axis chart — one per layer plus the Control Plane center — that diagnoses your eAi.OS state." },
+    { term: "Pilot Purgatory", def: "The pattern where AI experiments never reach production. The trap that catches roughly 95% of initiatives." },
+    { term: "Progressive Autonomy", def: "Rollout pattern moving an AI capability through stages: shadow → co-pilot → supervised → autonomous." },
+    { term: "MLOps", def: "The operational discipline applying CI/CD, monitoring, and lifecycle management to machine learning models." },
+    { term: "Feature Store", def: "Centralized service for defining, storing, and serving features used in training and inference. Eliminates training-serving skew." },
+    { term: "Drift Detection", def: "Continuous monitoring for shifts in input data, predictions, or outcomes that degrade model performance over time." },
+    { term: "Lineage", def: "End-to-end traceability from raw data to model output and downstream business decision. Required for audit." },
+    { term: "Lakehouse", def: "Architecture combining the openness of a data lake with the structure of a warehouse. Foundation of modern Data Fabric." },
+    { term: "AI Product Triad", def: "The three-role pod — PM + AI Engineer + Domain UX — that owns an AI product end-to-end." },
+    { term: "Red-Team Exercise", def: "Adversarial testing where a dedicated team tries to break, bypass, or manipulate an AI system before it reaches production." },
+    { term: "Shadow Mode", def: "First stage of progressive autonomy. The model runs against real production traffic but its outputs are observed, not acted on." },
+    { term: "Co-Pilot Mode", def: "Second stage. AI suggestions appear in the user workflow; the human accepts, edits, or rejects each one." },
+    { term: "Multi-Agent System", def: "Coordinated set of specialized agents — each with a narrow role — orchestrated to complete a complex workflow." },
+    { term: "Decision Intelligence", def: "Discipline that combines AI predictions, business rules, and human judgment into auditable decisions tied to measurable outcomes." },
+    { term: "ROI Scorecard", def: "AI-specific metric framework that ties model performance to business outcomes — denial rate, cycle time, basis points." },
+    { term: "Inference Cost", def: "Per-prediction operating cost of an AI model in production. The metric most often missed and most often disastrous." },
+    { term: "Bias Monitoring", def: "Continuous evaluation of model outputs across protected and demographic groups to detect disparate impact." },
+    { term: "Audit Trail", def: "Immutable log of every model version, every decision, every override, and every override of the override." },
+    { term: "S&OP", def: "Sales and Operations Planning — cross-functional process aligning demand, supply, and finance. The integration point for forecasting and inventory AI." },
+  ];
+  const list = document.getElementById('gloss-list');
+  const input = document.getElementById('gloss-input');
+  const empty = document.getElementById('gloss-empty');
+  const lettersEl = document.getElementById('gloss-letters');
+  const letters = [...new Set(GLOSSARY.map(g => g.term[0].toUpperCase()))].sort();
+  letters.forEach(l => { const b = document.createElement('button'); b.textContent = l; b.onclick = () => { input.value = l; render(l); }; lettersEl.appendChild(b); });
+  function render(q) {
+    q = (q || '').toLowerCase().trim();
+    const items = GLOSSARY.filter(g => !q || g.term.toLowerCase().startsWith(q) || g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q))
+      .sort((a,b) => a.term.localeCompare(b.term));
+    list.innerHTML = items.map(g => `<div class="gloss-item"><div class="term"><span class="letter">${g.term[0].toUpperCase()}</span><h4>${g.term}</h4></div><p>${g.def}</p></div>`).join('');
+    empty.style.display = items.length ? 'none' : 'block';
+    list.style.display = items.length ? 'grid' : 'none';
+  }
+  input.addEventListener('input', e => render(e.target.value));
+  render('');
+</script>
+
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>eAi.OS Resources: Whitepaper, Book, Toolkit, Glossary</title>
+<meta name="description" content="The companion library for eAi.OS. Implementation blueprint, architecture posters, ROI calculators, governance policies, and the complete glossary." />
+<meta name="theme-color" content="#07080A" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;540;560;580;620;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+<link rel="stylesheet" href="assets/eaios.css" />
+
+<style>
+  .page-hero { position: relative; overflow: hidden; padding: 88px 0 56px; background: var(--ink); }
+  .page-hero-bg { position: absolute; inset: 0; background-image: linear-gradient(to right, rgba(255,255,255,0.038) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.038) 1px, transparent 1px); background-size: 80px 80px; mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, black 0%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, black 0%, transparent 75%); pointer-events: none; }
+  .page-hero-glow { position: absolute; top: -20%; right: -10%; width: 60vw; max-width: 900px; height: 60vw; max-height: 900px; background: radial-gradient(circle at center, rgba(103,232,249,0.14) 0%, rgba(103,232,249,0.05) 30%, transparent 65%); filter: blur(20px); pointer-events: none; }
+  .page-hero .inner { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .page-hero h1 { font-size: clamp(48px, 6.4vw, 104px); line-height: 0.93; margin-top: 24px; }
+  .page-hero h1 .em { color: var(--sig-kernel); }
+  .page-hero .lead { max-width: 60ch; margin-top: 28px; font-size: 19px; }
+
+  /* Featured row */
+  .featured {
+    max-width: var(--max); margin: 56px auto 0; padding: 0 var(--gutter);
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--ink-line-2);
+    background: var(--ink-line);
+    gap: 1px;
+  }
+  @media (max-width: 900px) { .featured { grid-template-columns: 1fr; } }
+  .feat {
+    background: var(--ink-2); padding: 36px 32px;
+    display: flex; flex-direction: column; gap: 16px;
+    min-height: 380px;
+  }
+  .feat.kernel { background: linear-gradient(180deg, rgba(103,232,249,0.06) 0%, var(--ink-2) 100%); }
+  .feat .tag { font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--sig-kernel); }
+  .feat h3 { font: 540 26px/1.1 var(--font-display); letter-spacing: -0.026em; color: var(--on-ink); }
+  .feat p { font-size: 14.5px; line-height: 1.55; color: var(--on-ink-2); }
+  .feat .meta { font: 500 10.5px/1.4 var(--font-mono); letter-spacing: 0.12em; color: var(--on-ink-4); text-transform: uppercase; }
+  .feat .ctas { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+  .feat .ctas .btn { font-size: 12.5px; padding: 9px 14px; }
+
+  /* Generic section */
+  .res-section { padding: 96px 0; border-top: 1px solid var(--ink-line); }
+  .res-section.light { background: var(--paper); color: var(--on-paper); border-top-color: var(--paper-line); }
+  .res-section .head {
+    max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter);
+    display: grid; grid-template-columns: 220px 1fr; gap: 48px; align-items: end;
+    margin-bottom: 56px;
+  }
+  @media (max-width: 900px) { .res-section .head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 32px; } .res-section { padding: 56px 0; } }
+  .res-section .rail { font: 500 11px/1.5 var(--font-mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--on-ink-3); border-top: 1px solid var(--ink-line); padding-top: 14px; }
+  .res-section.light .rail { color: var(--on-paper-3); border-top-color: var(--paper-line); }
+  .res-section h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.05; }
+
+  /* Asset cards */
+  .acard-grid {
+    max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter);
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    border: 1px solid var(--ink-line);
+    background: var(--ink-line);
+    gap: 1px;
+  }
+  .res-section.light .acard-grid { border-color: var(--paper-line); background: var(--paper-line); }
+  @media (max-width: 800px) { .acard-grid { grid-template-columns: 1fr; } }
+  .acard {
+    background: var(--ink); padding: 24px 28px;
+    display: grid; grid-template-columns: 1fr auto; gap: 24px;
+    align-items: center;
+  }
+  .res-section.light .acard { background: var(--paper); }
+  .acard .meta { font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--on-ink-4); margin-bottom: 6px; }
+  .res-section.light .acard .meta { color: var(--on-paper-4); }
+  .acard .ti { font: 540 19px/1.2 var(--font-display); letter-spacing: -0.02em; color: var(--on-ink); }
+  .res-section.light .acard .ti { color: var(--on-paper); }
+  .acard .dc { font: 400 13.5px/1.5 var(--font-sans); color: var(--on-ink-2); margin-top: 6px; }
+  .res-section.light .acard .dc { color: var(--on-paper-2); }
+  .acard .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid var(--ink-line-2);
+    font: 500 11.5px/1 var(--font-mono); letter-spacing: 0.10em; text-transform: uppercase;
+    color: var(--on-ink); text-decoration: none;
+    transition: border-color .15s, background .15s;
+    white-space: nowrap;
+  }
+  .acard .pill:hover { border-color: var(--on-ink); background: var(--ink-3); }
+  .res-section.light .acard .pill { border-color: var(--paper-line-2); color: var(--on-paper); }
+  .res-section.light .acard .pill:hover { border-color: var(--on-paper); background: var(--paper-2); }
+
+  /* Glossary */
+  .glossary {
+    max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter);
+    border-top: 1px solid var(--paper-line); border-bottom: 1px solid var(--paper-line);
+  }
+  .glo-row {
+    display: grid; grid-template-columns: 240px 1fr;
+    gap: 32px; padding: 22px 0;
+    border-top: 1px solid var(--paper-line);
+  }
+  .glo-row:first-child { border-top: 0; }
+  @media (max-width: 800px) { .glo-row { grid-template-columns: 1fr; gap: 8px; } }
+  .glo-row dt { font: 540 17px/1.15 var(--font-display); letter-spacing: -0.018em; color: var(--on-paper); }
+  .glo-row dt .layer { font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--on-paper-4); margin-top: 6px; display: block; }
+  .glo-row dd { font: 400 15px/1.55 var(--font-sans); color: var(--on-paper-2); margin: 0; }
+
+  /* CTA */
+  .cta-strip { background: var(--ink); padding: 120px 0; border-top: 1px solid var(--ink-line); position: relative; overflow: hidden; }
+  .cta-strip::before { content:""; position: absolute; bottom: -50%; left: 50%; transform: translateX(-50%); width: 120%; aspect-ratio: 1; background: radial-gradient(ellipse at center, rgba(103,232,249,0.15) 0%, rgba(103,232,249,0.04) 30%, transparent 60%); filter: blur(30px); pointer-events: none; }
+  .cta-strip .wrap { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .cta-strip h2 { font-size: clamp(44px, 6vw, 80px); font-weight: 580; max-width: 20ch; }
+  .cta-strip .ctas { display: flex; gap: 14px; margin-top: 40px; flex-wrap: wrap; }
+</style>
+</head>
+<body data-screen-label="Resources">
+
+<a class="skip-to-content" href="#main">Skip to content</a>
+
+<div class="hud" role="complementary" aria-label="System status">
+  <div class="hud-inner">
+    <span class="hud-item kernel"><span class="dot"></span><span class="k">EAI.OS</span> <span class="v">v2026.05.14</span></span>
+    <span class="hud-sep">·</span>
+    <span class="hud-item"><span class="k">PAGE</span> <span class="v">/resources</span></span>
+    <span class="hud-sep optional">·</span>
+    <span class="hud-item live optional"><span class="dot"></span><span class="k">LIBRARY</span> <span class="v">22 ASSETS</span></span>
+    <span class="hud-spacer"></span>
+    <span class="hud-item amber optional"><span class="dot"></span><span class="k">EU_AI_ACT</span> <span class="v" id="hud-cd">T-XXXd</span></span>
+    <span class="hud-sep">·</span>
+    <span class="hud-item"><span class="k">AUTHOR</span> <span class="v">G.K.R.</span></span>
+  </div>
+</div>
+
+<header class="topbar" role="banner">
+  <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span><span>eAi.OS</span><span class="v">v2026</span></a>
+  <input type="checkbox" id="nav-cb" class="nav-cb" aria-hidden="true" tabindex="-1" />
+  <nav class="nav" aria-label="Primary">
+    <a href="framework.html">Framework</a>
+    <a href="assess.html">Assess</a>
+    <a href="industries.html">Industries</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="resources.html" class="active">Resources</a>
+    <a href="about.html#book">Book</a>
+  </nav>
+  <div class="topbar-cta">
+    <a class="btn btn-ghost btn-sm" href="resources.html">Free chapter</a>
+    <a class="btn btn-primary btn-sm" href="assess.html">Assess <span class="arrow">→</span></a>
+  
+    <label for="nav-cb" class="nav-burger" aria-label="Toggle menu"><span></span><span></span><span></span></label>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" style="display:contents;">
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-glow"></div>
+  <div class="inner">
+    <span class="eyebrow"><span class="tick"></span>Companion library</span>
+    <h1>The <span class="em">companion</span><br/>library.</h1>
+    <p class="lead">Everything that makes eAi.OS executable in your organization. Templates, playbooks, technical references, and the complete glossary. Updated alongside the book.</p>
+  </div>
+
+  <div class="featured">
+    <div class="feat kernel">
+      <span class="tag">Featured · Whitepaper</span>
+      <h3>eAi.OS: The Architectural Framework for Enterprise AI in 2026</h3>
+      <p>24 pages. The canonical framework: five layers, Control Plane, maturity model, 2026 regulatory mapping. Boardroom-ready.</p>
+      <span class="meta">PDF · 24p · email-gated</span>
+      <div class="ctas">
+        <span class="btn btn-kernel btn-sm soon">Download PDF · soon</span>
+      </div>
+    </div>
+    <div class="feat">
+      <span class="tag" style="color: var(--sig-amber);">Featured · Book</span>
+      <h3>The Enterprise AI Operating System</h3>
+      <p>18 chapters. Hardcover · ebook · audiobook. The companion deep-dive to the framework: architecture, organization, governance, industry playbooks, 90-day roadmap.</p>
+      <span class="meta">Edition 2026 · In press</span>
+      <div class="ctas">
+        <a class="btn btn-primary btn-sm" href="about.html#book">Pre-order <span class="arrow">→</span></a>
+        <span class="btn btn-ghost btn-sm soon">Free chapter · soon</span>
+      </div>
+    </div>
+    <div class="feat">
+      <span class="tag">Featured · Toolkit</span>
+      <h3>The Maturity Toolkit</h3>
+      <p>The six diagnostic instruments, Maturity Radar, Failure Autopsy, Build-Buy-Borrow Triangle, AI Contribution Scorecard, Progressive Autonomy Curve, and Compounding Moat, plus the 90-day gap-closure planner. Excel + interactive web tool.</p>
+      <span class="meta">Toolkit · email-gated</span>
+      <div class="ctas">
+        <a class="btn btn-primary btn-sm" href="assess.html">Run the radar <span class="arrow">→</span></a>
+        <span class="btn btn-ghost btn-sm soon">Get the toolkit · soon</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Visual assets -->
+<section class="res-section">
+  <div class="head">
+    <div class="rail">01 · Visual assets</div>
+    <div><h2>Architecture posters &amp; radars.</h2></div>
+  </div>
+  <div class="acard-grid">
+    <div class="acard"><div><div class="meta">Poster · A2</div><div class="ti">Architecture poster: one-slide</div><div class="dc">The canonical 5-layer + Control Plane diagram. Print-ready.</div></div><span class="pill soon">Coming soon</span></div>
+    <div class="acard"><div><div class="meta">Poster · annotated</div><div class="ti">Architecture poster: detailed</div><div class="dc">Layer-by-layer annotations, components, signal codes, regulatory mapping.</div></div><span class="pill soon">Coming soon</span></div>
+    <div class="acard"><div><div class="meta">Web tool</div><div class="ti">Maturity radar generator</div><div class="dc">Plot your five-axis radar (Control Plane scored at the center) live. Shareable. Re-runnable.</div></div><a class="pill" href="assess.html">Open tool →</a></div>
+    <div class="acard"><div><div class="meta">Playbook maps</div><div class="ti">Industry playbook maps</div><div class="dc">Healthcare (Care Continuum), financial services (Value Chain), and the six cross-industry operational domains, each as a one-slide map.</div></div><a class="pill" href="industries.html">View →</a></div>
+  </div>
+</section>
+
+<!-- Templates & playbooks -->
+<section class="res-section light">
+  <div class="head">
+    <div class="rail">02 · Templates &amp; playbooks</div>
+    <div><h2>Ready-to-use scaffolds.</h2></div>
+  </div>
+  <div class="acard-grid">
+    <div class="acard"><div><div class="meta">Tracker</div><div class="ti">90-Day Roadmap Tracker</div><div class="dc">Excel + Asana template. Phases, weeks, milestones, owners, gate criteria.</div></div><span class="pill soon">Coming soon</span></div>
+    <div class="acard"><div><div class="meta">Canvas</div><div class="ti">AI Product Canvas &amp; Triad Charter</div><div class="dc">The exact template the L4+ teams use to charter a new AI product.</div></div><span class="pill soon">Coming soon</span></div>
+    <div class="acard"><div><div class="meta">Policy library</div><div class="ti">Governance Policy Library</div><div class="dc">20+ ready-to-use rules: bias thresholds, explainability requirements, approval gates.</div></div><span class="pill soon">Coming soon</span></div>
+    <div class="acard"><div><div class="meta">Playbook</div><div class="ti">Change Management Sprint</div><div class="dc">The 90-day organizational playbook that pairs with the technical roadmap.</div></div><span class="pill soon">Coming soon</span></div>
+  </div>
+</section>
+
+<!-- Technical references -->
+<section class="res-section">
+  <div class="head">
+    <div class="rail">03 · Technical references</div>
+    <div><h2>Reference architectures.</h2></div>
+  </div>
+  <div class="acard-grid">
+    <div class="acard"><div><div class="meta">Blueprint · 50p</div><div class="ti">Implementation Blueprint</div><div class="dc">Component selections, reference stacks, wiring diagrams. Vendor-neutral but specific.</div></div><span class="pill soon">Coming soon</span></div>
+    <div class="acard"><div><div class="meta">Reference arch</div><div class="ti">GitOps + MLOps Pipelines</div><div class="dc">From training to promotion to drift response: the exact pipeline definitions.</div></div><span class="pill soon">Coming soon</span></div>
+    <div class="acard"><div><div class="meta">Annual</div><div class="ti">Vendor-Neutral Tech Stack</div><div class="dc">Best-of-breed components per layer. Updated annually as the market shifts.</div></div><span class="pill soon">Coming soon</span></div>
+    <div class="acard"><div><div class="meta">Regulatory</div><div class="ti">EU AI Act + US AI Acts mapping</div><div class="dc">EU AI Act, Colorado AI Act, California AB 2013, Utah AI Policy Act, NYC LL 144, and NIST AI RMF, each mapped to Layer 4 controls. Audit-ready evidence pack.</div></div><span class="pill soon">Coming soon</span></div>
+  </div>
+</section>
+
+<!-- ROI -->
+<section class="res-section light">
+  <div class="head">
+    <div class="rail">04 · Measurement</div>
+    <div><h2>ROI calculators per industry.</h2></div>
+  </div>
+  <div class="acard-grid">
+    <div class="acard"><div><div class="meta">Calculator</div><div class="ti">Healthcare ROI Calculator</div><div class="dc">Inputs from bed count, denial rate, doc time. Outputs EBIT uplift bands.</div></div><span class="pill soon">Coming soon</span></div>
+    <div class="acard"><div><div class="meta">Calculator</div><div class="ti">Banking ROI Calculator</div><div class="dc">Fraud loss, lending volume, claims volume → P&amp;L impact projections.</div></div><span class="pill soon">Coming soon</span></div>
+    <div class="acard"><div><div class="meta">Calculator</div><div class="ti">Manufacturing ROI Calculator</div><div class="dc">Downtime cost, forecast error, inventory days → annualized impact.</div></div><span class="pill soon">Coming soon</span></div>
+    <div class="acard"><div><div class="meta">Template</div><div class="ti">Executive AI Value Dashboard</div><div class="dc">The one-page scorecard your CFO will actually read.</div></div><span class="pill soon">Coming soon</span></div>
+  </div>
+</section>
+
+<!-- Glossary -->
+<section class="res-section light">
+  <div class="head">
+    <div class="rail">05 · Glossary · 120+ terms</div>
+    <div><h2>Speak the same language.</h2></div>
+  </div>
+  <dl class="glossary">
+        <div class="glo-row"><dt>California AB 2013<span class="layer">Regulatory · US · CA</span></dt><dd>California training-data transparency law. Effective 1&nbsp;January&nbsp;2026. Requires AI developers to publish documentation of training datasets used in any generative AI made available to Californians.</dd></div>
+    <div class="glo-row"><dt>Colorado AI Act<span class="layer">Regulatory · US · CO</span></dt><dd>Colorado SB 24-205. The first comprehensive US state AI law. Requires reasonable care to prevent algorithmic discrimination in high-risk decisions on employment, housing, healthcare, insurance, lending, and government services. In force February&nbsp;2026.</dd></div>
+    <div class="glo-row"><dt>Control Plane<span class="layer">Kernel · cyan</span></dt><dd>The intelligent kernel of eAi.OS. Orchestrates strategy, security, policy enforcement, model lifecycle, observability, and agent orchestration across the five layers.</dd></div>
+    <div class="glo-row"><dt>Data Fabric<span class="layer">L01 · teal</span></dt><dd>The trusted, real-time, interoperable data foundation. Without it, even the best models hallucinate on stale or siloed information.</dd></div>
+    <div class="glo-row"><dt>EU AI Act<span class="layer">Regulatory · EU</span></dt><dd>European Union regulation on artificial intelligence. High-risk obligations become enforceable on 2&nbsp;August&nbsp;2026.</dd></div>
+    <div class="glo-row"><dt>FHIR: Fast Healthcare Interoperability Resources<span class="layer">Healthcare · L01</span></dt><dd>The gold-standard data exchange standard in healthcare. FHIR R5 is the interoperability layer used in the eAi.OS healthcare Data Fabric.</dd></div>
+    <div class="glo-row"><dt>GitOps<span class="layer">L02 · cyan</span></dt><dd>Operational model that uses Git as the single source of truth for declarative infrastructure and model deployments. Every promotion is a reviewable commit.</dd></div>
+    <div class="glo-row"><dt>Governance-as-Code<span class="layer">L04 · amber</span></dt><dd>Encoding governance policies (bias thresholds, explainability requirements, approval gates) so they are auto-enforced at every CI/CD promotion. Never as quarterly review.</dd></div>
+    <div class="glo-row"><dt>High-Risk AI System<span class="layer">Regulatory</span></dt><dd>Under the EU AI Act, an AI system whose use may pose significant risk to health, safety, or fundamental rights. Triggers the heaviest obligations. US state laws (Colorado, Utah, NYC LL 144) define adjacent &ldquo;consequential decision&rdquo; categories.</dd></div>
+    <div class="glo-row"><dt>NIST AI Risk Management Framework<span class="layer">Regulatory · US · Federal</span></dt><dd>The US federal de-facto standard. AI RMF 1.0 plus the Generative AI Profile (AI 600-1). Voluntary but adopted by most federal agencies under OMB&nbsp;M-24-10 and increasingly cited in state laws.</dd></div>
+    <div class="glo-row"><dt>Maturity Radar<span class="layer">Diagnostic</span></dt><dd>The five-axis chart (one per layer), with the Control Plane scored at the center as a multiplier and integrity check, that diagnoses your current eAi.OS state from 1.0 to 5.0.</dd></div>
+    <div class="glo-row"><dt>Pilot Purgatory<span class="layer">L1 · ad hoc</span></dt><dd>The pattern where AI experiments never reach production. The trap that catches 95% of initiatives. Maturity level 1.0–1.8.</dd></div>
+    <div class="glo-row"><dt>Progressive Autonomy<span class="layer">L03 · violet</span></dt><dd>The rollout pattern for AI products and agents: shadow → co-pilot → supervised → autonomous. Risk is paid for in stages, not in a launch event.</dd></div>
+  </dl>
+  <div style="max-width:var(--max);margin:32px auto 0;padding:0 var(--gutter);">
+    <span class="btn btn-ghost soon">Full glossary · soon</span>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-strip">
+  <div class="wrap">
+    <span class="eyebrow"><span class="tick"></span>Begin</span>
+    <h2 style="margin-top:24px;">Read the framework.<br/>Run the radar.</h2>
+    <p class="lead" style="margin-top:32px;font-size:20px;">The resources are deep. Start with the assessment: it tells you which of these you actually need first.</p>
+    <div class="ctas">
+      <a class="btn btn-kernel" href="assess.html">Run the assessment <span class="arrow">→</span></a>
+      <a class="btn btn-ghost" href="framework.html">Read the framework <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="grid-foot">
+    <div>
+      <a class="brand" href="index.html" style="text-decoration:none;color:var(--on-ink);font:600 17px/1 var(--font-display);letter-spacing:-0.03em;display:inline-flex;align-items:center;gap:11px;">
+        <span style="display:inline-flex;width:22px;height:22px;border:1px solid var(--ink-line-3);background:var(--ink-2);position:relative;">
+          <span style="position:absolute;inset:4px;background:var(--sig-kernel);box-shadow:0 0 12px var(--sig-kernel);"></span>
+        </span>
+        eAi.OS
+      </a>
+      <p style="margin-top:18px;max-width:36ch;color:var(--on-ink-3);font:400 13px/1.55 var(--font-mono);letter-spacing:0.02em;">The operating system for enterprise AI. Five layers and one Control Plane. By Ganesh Kumaran Ramalingam.</p>
+    </div>
+    <div><h4>System</h4><ul><li><a href="framework.html">Framework</a></li><li><a href="assess.html">Assess</a></li><li><a href="industries.html">Industries</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="resources.html">Resources</a></li></ul></div>
+    <div><h4>Book</h4><ul><li><a href="about.html#book">Pre-order</a></li><li><a href="resources.html">Free chapter</a></li><li><a href="about.html">About the author</a></li></ul></div>
+    <div><h4>Connect</h4><ul><li><a href="https://www.linkedin.com/in/ganeshkumaranramalingam/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://ganeshramalingam.us" target="_blank" rel="noopener">ganeshramalingam.us</a></li><li><a href="about.html#contact">Contact</a></li></ul></div>
+  </div>
+  <div class="build-line">
+    <span>Build 2.0.0 · 2026.05.14 · /resources.html</span>
+    <span>EU AI Act high-risk enforcement: 2026.08.02</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var target = new Date('2026-08-02T00:00:00Z').getTime();
+  function tick() { var d = Math.max(0, Math.floor((target - Date.now()) / 86400000)); var el = document.getElementById('hud-cd'); if (el) el.textContent = 'T-' + d + 'd'; }
+  tick(); setInterval(tick, 60000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>eAi.OS Industry Playbooks: Healthcare, Financial Services, Operations</title>
+<meta name="description" content="Same operating system. Different stakes. Three industry playbooks — healthcare, financial services, and cross-industry operations — adapting the eAi.OS five-layer architecture to each sector's data spine, regulatory map, and value pools." />
+<meta name="theme-color" content="#07080A" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;540;560;580;620;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+<link rel="stylesheet" href="assets/eaios.css" />
+
+<style>
+  /* Hero */
+  .page-hero {
+    position: relative; overflow: hidden;
+    padding: 88px 0 64px;
+    background: var(--ink);
+  }
+  .page-hero-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.038) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.038) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, black 0%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, black 0%, transparent 75%);
+    pointer-events: none;
+  }
+  .page-hero-glow {
+    position: absolute; top: -20%; right: -10%;
+    width: 60vw; max-width: 900px; height: 60vw; max-height: 900px;
+    background: radial-gradient(circle at center, rgba(103,232,249,0.14) 0%, rgba(103,232,249,0.05) 30%, transparent 65%);
+    filter: blur(20px); pointer-events: none;
+  }
+  .page-hero .inner { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .page-hero h1 { font-size: clamp(48px, 6.4vw, 104px); line-height: 0.93; margin-top: 24px; }
+  .page-hero h1 .em { color: var(--sig-kernel); }
+  .page-hero .lead { max-width: 60ch; margin-top: 28px; font-size: 19px; }
+
+  /* sticky industry tabs */
+  .ind-tabs {
+    position: sticky; top: 58px;
+    background: rgba(7,8,10,0.85);
+    backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid var(--ink-line);
+    z-index: 30;
+  }
+  .ind-tabs-inner { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); display: flex; gap: 0; overflow-x: auto; }
+  .ind-tabs a {
+    flex: 1 1 0; min-width: 200px;
+    padding: 16px 12px;
+    font: 500 11.5px/1.3 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--on-ink-3); text-decoration: none;
+    border-bottom: 2px solid transparent;
+    text-align: center;
+    transition: color .15s, border-color .15s;
+    display: flex; flex-direction: column; gap: 4px; align-items: center;
+  }
+  .ind-tabs a:hover { color: var(--on-ink); }
+  .ind-tabs a.active { color: var(--on-ink); border-bottom-color: var(--on-ink); }
+  .ind-tabs a .sub { font-size: 9.5px; letter-spacing: 0.18em; color: var(--on-ink-4); }
+
+  /* INDUSTRY SECTION (every other tinted) */
+  .ind-section {
+    padding: 96px 0;
+    border-top: 1px solid var(--ink-line);
+  }
+  .ind-section.light { background: var(--paper); color: var(--on-paper); border-top-color: var(--paper-line); }
+  .ind-section .head {
+    max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter);
+    display: grid; grid-template-columns: 220px 1fr; gap: 48px; align-items: end;
+    margin-bottom: 56px;
+  }
+  @media (max-width: 900px) { .ind-section { padding: 64px 0; } .ind-section .head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 32px; } }
+  .ind-section .head .rail {
+    font: 500 11px/1.5 var(--font-mono); letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--on-ink-3);
+    border-top: 1px solid var(--ink-line);
+    padding-top: 14px;
+  }
+  .ind-section.light .head .rail { color: var(--on-paper-3); border-top-color: var(--paper-line); }
+  .ind-section .head h2 { font-size: clamp(36px, 4.4vw, 60px); line-height: 1.05; }
+  .ind-section .head .sub { margin-top: 20px; font-size: 18px; max-width: 60ch; }
+
+  /* BEFORE / AFTER diptych */
+  .ba-grid {
+    max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter);
+    display: grid; grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--ink-line);
+    background: var(--ink-line);
+    gap: 1px;
+  }
+  .ind-section.light .ba-grid { border-color: var(--paper-line); background: var(--paper-line); }
+  @media (max-width: 900px) { .ba-grid { grid-template-columns: 1fr; } }
+  .ba {
+    background: var(--ink); padding: 40px 36px;
+    display: flex; flex-direction: column; gap: 20px;
+    min-height: 480px;
+  }
+  .ind-section.light .ba { background: var(--paper); }
+  .ba .ba-tag {
+    font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--on-ink-3);
+  }
+  .ba.after .ba-tag { color: var(--sig-live); }
+  .ind-section.light .ba .ba-tag { color: var(--on-paper-3); }
+  .ind-section.light .ba.after .ba-tag { color: #009E66; }
+  .ba .ba-head {
+    font: 540 clamp(26px, 2.8vw, 40px)/1.08 var(--font-display);
+    letter-spacing: -0.028em; color: var(--on-ink);
+    text-wrap: balance;
+  }
+  .ind-section.light .ba .ba-head { color: var(--on-paper); }
+  .ba.after .ba-head { color: var(--on-ink); }
+  .ind-section.light .ba.after .ba-head { color: var(--on-paper); }
+  .ba-rows {
+    margin-top: auto;
+    display: flex; flex-direction: column; gap: 0;
+    border-top: 1px solid var(--ink-line);
+  }
+  .ind-section.light .ba-rows { border-top-color: var(--paper-line); }
+  .ba-row {
+    display: grid; grid-template-columns: 1fr auto; gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--ink-line);
+    font: 450 14px/1.45 var(--font-sans); letter-spacing: -0.008em;
+    color: var(--on-ink-2); align-items: baseline;
+  }
+  .ba-row:last-child { border-bottom: 0; }
+  .ind-section.light .ba-row { border-bottom-color: var(--paper-line); color: var(--on-paper-2); }
+  .ba-row .v {
+    font: 540 16px/1 var(--font-display); letter-spacing: -0.018em;
+    color: var(--on-ink); font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .ind-section.light .ba-row .v { color: var(--on-paper); }
+  .ba-row.bad .v { color: #FFA64D; }
+  .ba-row.good .v { color: var(--sig-live); }
+  .ind-section.light .ba-row.good .v { color: #009E66; }
+
+  /* USE CASE CONSOLE */
+  .uc-stage { max-width: var(--max); margin: 56px auto 0; padding: 0 var(--gutter); }
+  .uc-head {
+    font: 500 11px/1 var(--font-mono); letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--on-ink-3); margin-bottom: 16px;
+  }
+  .ind-section.light .uc-head { color: var(--on-paper-3); }
+  .uc-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--ink-line);
+    background: var(--ink-line);
+    gap: 1px;
+  }
+  .ind-section.light .uc-grid { border-color: var(--paper-line); background: var(--paper-line); }
+  @media (max-width: 900px) { .uc-grid { grid-template-columns: 1fr; } }
+  .uc-card {
+    background: var(--ink); padding: 28px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .ind-section.light .uc-card { background: var(--paper); }
+  .uc-card .uc-n {
+    font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.22em; color: var(--on-ink-4);
+  }
+  .ind-section.light .uc-card .uc-n { color: var(--on-paper-4); }
+  .uc-card h3 {
+    font: 540 20px/1.18 var(--font-display); letter-spacing: -0.018em;
+    color: var(--on-ink);
+  }
+  .ind-section.light .uc-card h3 { color: var(--on-paper); }
+  .uc-card p { font-size: 14px; line-height: 1.55; color: var(--on-ink-2); }
+  .ind-section.light .uc-card p { color: var(--on-paper-2); }
+  .uc-card .impact {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--ink-line);
+    font: 500 12px/1.4 var(--font-mono); letter-spacing: 0.06em;
+    color: var(--sig-live);
+  }
+  .ind-section.light .uc-card .impact { color: #009E66; border-top-color: var(--paper-line); }
+
+  /* CTA */
+  .cta-strip {
+    background: var(--ink); padding: 120px 0;
+    border-top: 1px solid var(--ink-line);
+    position: relative; overflow: hidden;
+  }
+  .cta-strip::before {
+    content:""; position: absolute;
+    bottom: -50%; left: 50%; transform: translateX(-50%);
+    width: 120%; aspect-ratio: 1;
+    background: radial-gradient(ellipse at center, rgba(103,232,249,0.15) 0%, rgba(103,232,249,0.04) 30%, transparent 60%);
+    filter: blur(30px); pointer-events: none;
+  }
+  .cta-strip .wrap { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .cta-strip h2 { font-size: clamp(44px, 6vw, 88px); font-weight: 580; max-width: 18ch; }
+  .cta-strip .ctas { display: flex; gap: 14px; margin-top: 40px; flex-wrap: wrap; }
+</style>
+</head>
+<body data-screen-label="Industries">
+
+<a class="skip-to-content" href="#main">Skip to content</a>
+
+<div class="hud" role="complementary" aria-label="System status">
+  <div class="hud-inner">
+    <span class="hud-item kernel"><span class="dot"></span><span class="k">EAI.OS</span> <span class="v">v2026.05.14</span></span>
+    <span class="hud-sep">·</span>
+    <span class="hud-item"><span class="k">PAGE</span> <span class="v">/industries</span></span>
+    <span class="hud-sep optional">·</span>
+    <span class="hud-item live optional"><span class="dot"></span><span class="k">PLAYBOOKS</span> <span class="v">3 / 3 LIVE</span></span>
+    <span class="hud-spacer"></span>
+    <span class="hud-item amber optional"><span class="dot"></span><span class="k">EU_AI_ACT</span> <span class="v" id="hud-cd">T-XXXd</span></span>
+    <span class="hud-sep">·</span>
+    <span class="hud-item"><span class="k">AUTHOR</span> <span class="v">G.K.R.</span></span>
+  </div>
+</div>
+
+<header class="topbar" role="banner">
+  <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span><span>eAi.OS</span><span class="v">v2026</span></a>
+  <input type="checkbox" id="nav-cb" class="nav-cb" aria-hidden="true" tabindex="-1" />
+  <nav class="nav" aria-label="Primary">
+    <a href="framework.html">Framework</a>
+    <a href="assess.html">Assess</a>
+    <a href="industries.html" class="active">Industries</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="resources.html">Resources</a>
+    <a href="about.html#book">Book</a>
+  </nav>
+  <div class="topbar-cta">
+    <a class="btn btn-ghost btn-sm" href="resources.html">Free chapter</a>
+    <a class="btn btn-primary btn-sm" href="assess.html">Assess <span class="arrow">→</span></a>
+  
+    <label for="nav-cb" class="nav-burger" aria-label="Toggle menu"><span></span><span></span><span></span></label>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" style="display:contents;">
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-glow"></div>
+  <div class="inner">
+    <span class="eyebrow"><span class="tick"></span>Industry playbooks · Ch. 10–12</span>
+    <h1>Same operating system.<br/><span class="em">Different stakes.</span></h1>
+    <p class="lead">Whether the stakes are patient outcomes, regulatory exposure, or service levels, eAi.OS is the same five layers and the same Control Plane. What changes is the data spine, the regulatory map, and where the value pools sit. The cases are composites, drawn from real engagements across each sector.</p>
+  </div>
+</section>
+
+<nav class="ind-tabs" aria-label="Industry sections">
+  <div class="ind-tabs-inner">
+    <a href="#healthcare"><span>01 · Healthcare</span><span class="sub">Ch. 10 · Care Continuum</span></a>
+    <a href="#finance"><span>02 · Financial Services</span><span class="sub">Ch. 11 · Value Chain</span></a>
+    <a href="#operations"><span>03 · Cross-Industry Ops</span><span class="sub">Ch. 12 · 6 domains</span></a>
+  </div>
+</nav>
+
+<!-- HEALTHCARE -->
+<section class="ind-section light" id="healthcare" data-screen-label="Healthcare">
+  <div class="head">
+    <div class="rail">01 · Healthcare</div>
+    <div>
+      <h2>The highest-stakes industry. The most developed playbook.</h2>
+      <p class="sub">By most measures the highest-stakes industry for AI: the largest value pool, the deepest regulatory complexity, the strictest data sensitivity, the gravest consequences of error. The patterns that work here transfer to every other regulated industry.</p>
+    </div>
+  </div>
+
+  <div class="ba-grid">
+    <div class="ba before">
+      <span class="ba-tag">The typical 2026 starting point</span>
+      <div class="ba-head">Fragmented pilots. Documentation that can't survive an audit.</div>
+      <div class="ba-rows">
+        <div class="ba-row bad"><span>AI in production</span><span class="v">Scattered</span></div>
+        <div class="ba-row bad"><span>Data across EHR, claims, imaging</span><span class="v">Siloed</span></div>
+        <div class="ba-row bad"><span>Governance</span><span class="v">Bolted on</span></div>
+        <div class="ba-row bad"><span>Audit readiness</span><span class="v">Exposed</span></div>
+      </div>
+    </div>
+    <div class="ba after">
+      <span class="ba-tag">With the eAi.OS playbook</span>
+      <div class="ba-head">Five layers, one Control Plane, adapted to the care continuum.</div>
+      <div class="ba-rows">
+        <div class="ba-row good"><span>Data interoperability</span><span class="v">FHIR R5 · TEFCA</span></div>
+        <div class="ba-row good"><span>Governance</span><span class="v">Built in, Day 1</span></div>
+        <div class="ba-row good"><span>Regulatory frameworks mapped</span><span class="v">6+</span></div>
+        <div class="ba-row good"><span>Care-continuum stages</span><span class="v">7</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="uc-stage">
+    <div class="uc-head">Where the value concentrates · the care continuum</div>
+    <div class="uc-grid">
+      <div class="uc-card">
+        <span class="uc-n">VP-01</span>
+        <h3>Documentation &amp; ambient scribing</h3>
+        <p>The application most likely to win clinician adoption, because it removes work rather than adding it. By 2028, ambient documentation is integrating with order entry, coding, and billing.</p>
+        <div class="impact">→ Most accessible value pool</div>
+      </div>
+      <div class="uc-card">
+        <span class="uc-n">VP-02</span>
+        <h3>Clinical operations &amp; revenue cycle</h3>
+        <p>Length of stay, bed management, staffing, coding accuracy, denial prevention, prior authorization. High value, deployable with disciplined change management.</p>
+        <div class="impact">→ High value · cleaner attribution</div>
+      </div>
+      <div class="uc-card">
+        <span class="uc-n">VP-03</span>
+        <h3>Diagnosis support &amp; population health</h3>
+        <p>Radiology, pathology, sepsis and deterioration detection; risk stratification and care-gap closure. Significant but variable returns, dependent on workflow integration and the financial model.</p>
+        <div class="impact">→ Value scales with integration depth</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCE -->
+<section class="ind-section" id="finance" data-screen-label="Finance">
+  <div class="head">
+    <div class="rail">02 · Financial Services &amp; Insurance</div>
+    <div>
+      <h2>The same OS that protects patients protects capital.</h2>
+      <p class="sub">The industry with the most mature AI governance discipline, the deepest experience with model risk management, and the most pronounced divergence between leaders and laggards. The governance work is an evolution of SR 11-7, not a revolution.</p>
+    </div>
+  </div>
+
+  <div class="ba-grid">
+    <div class="ba before">
+      <span class="ba-tag">The typical 2026 starting point</span>
+      <div class="ba-head">A model fleet the existing risk framework was never built for.</div>
+      <div class="ba-rows">
+        <div class="ba-row bad"><span>Model governance</span><span class="v">SR 11-7 era</span></div>
+        <div class="ba-row bad"><span>Generative / agentic AI</span><span class="v">Unvalidated</span></div>
+        <div class="ba-row bad"><span>State insurance rules</span><span class="v">Patchwork</span></div>
+        <div class="ba-row bad"><span>AI governance &amp; MRM</span><span class="v">Separate</span></div>
+      </div>
+    </div>
+    <div class="ba after">
+      <span class="ba-tag">With the eAi.OS playbook</span>
+      <div class="ba-head">SR 11-7 extended into a unified AI governance discipline.</div>
+      <div class="ba-rows">
+        <div class="ba-row good"><span>Governance inheritance</span><span class="v">SR 11-7 +</span></div>
+        <div class="ba-row good"><span>Value-chain segments</span><span class="v">7</span></div>
+        <div class="ba-row good"><span>Oversight bodies mapped</span><span class="v">CFPB · SEC · FINRA · NAIC</span></div>
+        <div class="ba-row good"><span>Cleanest first use case</span><span class="v">Fraud &amp; crimes</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="uc-stage">
+    <div class="uc-head">Where the value concentrates · the value chain</div>
+    <div class="uc-grid">
+      <div class="uc-card">
+        <span class="uc-n">VP-01</span>
+        <h3>Fraud, AML &amp; financial crimes</h3>
+        <p>Often the most mature AI application in a given institution. The discipline is established and the value attribution is clean, which is why the leaders open here.</p>
+        <div class="impact">→ Cleanest attribution · common entry point</div>
+      </div>
+      <div class="uc-card">
+        <span class="uc-n">VP-02</span>
+        <h3>Underwriting &amp; claims</h3>
+        <p>Accelerated underwriting in personal lines and life; claims triage, fraud detection, and straight-through adjudication. High value under heavy NAIC and state-DOI scrutiny.</p>
+        <div class="impact">→ Substantial value · high regulatory load</div>
+      </div>
+      <div class="uc-card">
+        <span class="uc-n">VP-03</span>
+        <h3>Capital markets &amp; advisory</h3>
+        <p>Algorithmic execution mature for a decade; research, advisor productivity, and now agentic workflows under SEC, FINRA, and fiduciary-duty constraints, with progressive autonomy applied with rigor.</p>
+        <div class="impact">→ Largest upside for the AI-arms-race winners</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPERATIONS -->
+<section class="ind-section light" id="operations" data-screen-label="Operations">
+  <div class="head">
+    <div class="rail">03 · Cross-Industry Operations</div>
+    <div>
+      <h2>The operational work converges.</h2>
+      <p class="sub">Customer service, supply chain, contract review, expense audit, IT support: the substantive content is industry-specific, but the operational form is shared. One playbook, configured per vertical, riding on the same eAi.OS architecture.</p>
+    </div>
+  </div>
+
+  <div class="ba-grid">
+    <div class="ba before">
+      <span class="ba-tag">The typical 2026 starting point</span>
+      <div class="ba-head">Every function rebuilding the same capability from scratch.</div>
+      <div class="ba-rows">
+        <div class="ba-row bad"><span>Operational AI</span><span class="v">Per-team</span></div>
+        <div class="ba-row bad"><span>Vendor platforms</span><span class="v">Duplicated</span></div>
+        <div class="ba-row bad"><span>Patterns reused</span><span class="v">Few</span></div>
+        <div class="ba-row bad"><span>Talent leverage</span><span class="v">Trapped</span></div>
+      </div>
+    </div>
+    <div class="ba after">
+      <span class="ba-tag">With the eAi.OS playbook</span>
+      <div class="ba-head">Universal architecture, particular applications, shared platforms.</div>
+      <div class="ba-rows">
+        <div class="ba-row good"><span>Operational domains</span><span class="v">6</span></div>
+        <div class="ba-row good"><span>Sourcing default</span><span class="v">Cross-industry platforms</span></div>
+        <div class="ba-row good"><span>Cleanest first moves</span><span class="v">Finance ops · supplier risk</span></div>
+        <div class="ba-row good"><span>What transfers</span><span class="v">Architecture · ROI method</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="uc-stage">
+    <div class="uc-head">The six cross-industry operational domains</div>
+    <div class="uc-grid">
+      <div class="uc-card">
+        <span class="uc-n">D-01 / D-02</span>
+        <h3>Supply chain &amp; customer-facing</h3>
+        <p>Demand forecasting, supplier risk, logistics and inventory; conversational service, routing, agent assist, and end-to-end customer journeys. The highest-volume, highest-visibility domains.</p>
+        <div class="impact">→ Physical-ops and B2C value pools</div>
+      </div>
+      <div class="uc-card">
+        <span class="uc-n">D-03 / D-04</span>
+        <h3>Knowledge work &amp; workforce</h3>
+        <p>Contract analysis, document review, expense audit, invoice processing; recruiting, employee Q&amp;A, and learning. Capabilities that were specialized and expensive are becoming accessible and general.</p>
+        <div class="impact">→ Back-office economics shifting fast</div>
+      </div>
+      <div class="uc-card">
+        <span class="uc-n">D-05 / D-06</span>
+        <h3>Finance/risk &amp; IT/engineering</h3>
+        <p>Close acceleration, variance analysis, treasury and audit support; software-development assistance, IT service management, and security operations. Clean attribution and high maturity.</p>
+        <div class="impact">→ Cleanest attribution · early wins</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-strip">
+  <div class="wrap">
+    <span class="eyebrow"><span class="tick"></span>The pattern holds</span>
+    <h2 style="margin-top:24px;">One OS.<br/>Three industries.<br/>Same architecture.</h2>
+    <p class="lead" style="margin-top:32px;font-size:20px;">The technology choices change. The architecture does not. Run the assessment to see where your enterprise plots on the same five-axis radar these three playbooks use.</p>
+    <div class="ctas">
+      <a class="btn btn-kernel" href="assess.html">Run the assessment <span class="arrow">→</span></a>
+      <a class="btn btn-ghost" href="roadmap.html">See the 90-day roadmap <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="grid-foot">
+    <div>
+      <a class="brand" href="index.html" style="text-decoration:none;color:var(--on-ink);font:600 17px/1 var(--font-display);letter-spacing:-0.03em;display:inline-flex;align-items:center;gap:11px;">
+        <span style="display:inline-flex;width:22px;height:22px;border:1px solid var(--ink-line-3);background:var(--ink-2);position:relative;">
+          <span style="position:absolute;inset:4px;background:var(--sig-kernel);box-shadow:0 0 12px var(--sig-kernel);"></span>
+        </span>
+        eAi.OS
+      </a>
+      <p style="margin-top:18px;max-width:36ch;color:var(--on-ink-3);font:400 13px/1.55 var(--font-mono);letter-spacing:0.02em;">The operating system for enterprise AI. Five layers and one Control Plane. By Ganesh Kumaran Ramalingam.</p>
+    </div>
+    <div><h4>System</h4>
+      <ul>
+        <li><a href="framework.html">Framework</a></li>
+        <li><a href="assess.html">Assess</a></li>
+        <li><a href="industries.html">Industries</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ul>
+    </div>
+    <div><h4>Book</h4>
+      <ul>
+        <li><a href="about.html#book">Pre-order</a></li>
+        <li><a href="resources.html">Free chapter</a></li>
+        <li><a href="about.html">About the author</a></li>
+      </ul>
+    </div>
+    <div><h4>Connect</h4>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/ganeshkumaranramalingam/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://ganeshramalingam.us" target="_blank" rel="noopener">ganeshramalingam.us</a></li>
+        <li><a href="about.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="build-line">
+    <span>Build 2.0.0 · 2026.05.14 · /industries.html</span>
+    <span>EU AI Act high-risk enforcement: 2026.08.02</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var target = new Date('2026-08-02T00:00:00Z').getTime();
+  function tick() { var d = Math.max(0, Math.floor((target - Date.now()) / 86400000)); var el = document.getElementById('hud-cd'); if (el) el.textContent = 'T-' + d + 'd'; }
+  tick(); setInterval(tick, 60000);
+
+  var links = document.querySelectorAll('.ind-tabs a[href^="#"]');
+  var sects = [].slice.call(links).map(function(a){ return { a:a, el: document.getElementById(a.getAttribute('href').slice(1)) }; }).filter(function(s){ return s.el; });
+  function spy() {
+    var y = window.scrollY + 180;
+    var active = sects[0];
+    sects.forEach(function(s){ if (s.el.offsetTop <= y) active = s; });
+    links.forEach(function(a){ a.classList.toggle('active', a === active.a); });
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+  spy();
+})();
+</script>
+</body>
+</html>

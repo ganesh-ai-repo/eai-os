@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>eAi.OS — Design System v0.2</title>
+<style>
+  :root {
+    /* Surfaces */
+    --black: #000000;
+    --near-black: #0A0A0A;
+    --ink-900: #111111;
+    --ink-800: #1A1A1A;
+    --ink-700: #2A2A2A;
+    --rule-dark: rgba(255,255,255,0.10);
+    --rule-dark-2: rgba(255,255,255,0.18);
+    --fg-on-dark: #FAFAFA;
+    --fg-on-dark-2: #B5B5B5;
+    --fg-on-dark-3: #7A7A7A;
+
+    --paper: #FAFAFA;
+    --paper-2: #F2F2F2;
+    --rule-light: rgba(0,0,0,0.10);
+    --rule-light-2: rgba(0,0,0,0.18);
+    --fg-on-light: #0A0A0A;
+    --fg-on-light-2: #4A4A4A;
+    --fg-on-light-3: #7A7A7A;
+
+    /* Functional accents — used sparingly */
+    --signal-cyan: #67E8F9;     /* Control Plane only */
+    --signal-orange: #FF6200;   /* Governance only */
+    --signal-emerald: #00C48C;  /* Value only */
+    --signal-teal: #00D4C8;
+
+    /* Type */
+    --font-sans: "Helvetica Neue", Helvetica, "SF Pro Display", Inter, system-ui, sans-serif;
+    --font-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans);
+    color: var(--fg-on-dark);
+    background: var(--black);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    letter-spacing: -0.011em;
+  }
+
+  /* Section primitive — alternates dark / light */
+  .section {
+    padding: 96px 48px;
+    border-top: 1px solid var(--rule-dark);
+  }
+  .section:first-child { border-top: 0; }
+  .section.light {
+    background: var(--paper);
+    color: var(--fg-on-light);
+    border-top-color: transparent;
+  }
+  .section.light .meta,
+  .section.light .eyebrow { color: var(--fg-on-light-3); }
+  .section.light .muted { color: var(--fg-on-light-2); }
+
+  .wrap { max-width: 1280px; margin: 0 auto; }
+
+  /* Mono eyebrow — Palantir-flavored */
+  .eyebrow {
+    font: 500 11px/1 var(--font-mono);
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: var(--fg-on-dark-3);
+  }
+  .meta {
+    font: 400 11px/1.5 var(--font-mono);
+    color: var(--fg-on-dark-3);
+    letter-spacing: 0.04em;
+  }
+
+  /* Display type */
+  h1, h2, h3 { margin: 0; letter-spacing: -0.025em; font-weight: 500; }
+  h1 { font-size: clamp(48px, 7vw, 96px); line-height: 0.98; letter-spacing: -0.035em; font-weight: 600; }
+  h2 { font-size: clamp(32px, 4vw, 56px); line-height: 1.05; letter-spacing: -0.03em; }
+  h3 { font-size: 20px; line-height: 1.25; }
+  p  { margin: 0; line-height: 1.55; color: var(--fg-on-dark-2); font-size: 16px; }
+  .section.light p { color: var(--fg-on-light-2); }
+  .lead { font-size: 22px; line-height: 1.4; letter-spacing: -0.015em; color: var(--fg-on-dark); max-width: 760px; }
+  .section.light .lead { color: var(--fg-on-light); }
+
+  /* Hairline rules */
+  .hr { height: 1px; background: var(--rule-dark); border: 0; margin: 0; }
+  .section.light .hr { background: var(--rule-light); }
+
+  /* Top header bar */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    border-bottom: 1px solid var(--rule-dark);
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(12px);
+  }
+  .topbar .brand { font: 600 16px/1 var(--font-sans); letter-spacing: -0.02em; }
+  .topbar .nav { display: flex; gap: 28px; }
+  .topbar .nav a {
+    font: 400 13px/1 var(--font-sans);
+    color: var(--fg-on-dark-2);
+    text-decoration: none;
+    letter-spacing: -0.005em;
+  }
+  .topbar .nav a:hover { color: var(--fg-on-dark); }
+
+  /* Buttons — sharp, low-radius, no glow */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 22px;
+    border-radius: 2px;
+    font: 500 14px/1 var(--font-sans);
+    letter-spacing: -0.005em;
+    cursor: pointer;
+    border: 1px solid transparent;
+    text-decoration: none;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .btn-primary {
+    background: var(--fg-on-dark);
+    color: var(--black);
+  }
+  .btn-primary:hover { background: #E5E5E5; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--fg-on-dark);
+    border-color: var(--rule-dark-2);
+  }
+  .btn-ghost:hover { border-color: var(--fg-on-dark); }
+  .section.light .btn-primary { background: var(--black); color: var(--fg-on-dark); }
+  .section.light .btn-primary:hover { background: var(--ink-700); }
+  .section.light .btn-ghost { color: var(--fg-on-light); border-color: var(--rule-light-2); }
+  .section.light .btn-ghost:hover { border-color: var(--fg-on-light); }
+
+  .btn .arrow { transition: transform .15s ease; font-family: var(--font-mono); font-weight: 400; }
+  .btn:hover .arrow { transform: translateX(3px); }
+
+  /* Grids */
+  .grid { display: grid; gap: 1px; background: var(--rule-dark); border: 1px solid var(--rule-dark); }
+  .section.light .grid { background: var(--rule-light); border-color: var(--rule-light); }
+  .grid.cols-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .grid.cols-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .grid.cols-4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .grid.cols-5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+  .cell {
+    background: var(--black);
+    padding: 28px;
+  }
+  .section.light .cell { background: var(--paper); }
+
+  /* Color swatches */
+  .swatch {
+    aspect-ratio: 1.4 / 1;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 16px;
+  }
+  .swatch .name { font: 500 13px/1.2 var(--font-sans); }
+  .swatch .hex { font: 400 11px/1 var(--font-mono); opacity: 0.7; letter-spacing: 0.04em; }
+
+  /* Type spec rows */
+  .type-row { display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 28px 0; border-top: 1px solid var(--rule-dark); }
+  .section.light .type-row { border-top-color: var(--rule-light); }
+  .type-row .label { font: 400 11px/1.4 var(--font-mono); color: var(--fg-on-dark-3); letter-spacing: 0.06em; text-transform: uppercase; }
+  .section.light .type-row .label { color: var(--fg-on-light-3); }
+
+  /* Layer rail — flat, no gradient */
+  .layers { border: 1px solid var(--rule-dark); }
+  .section.light .layers { border-color: var(--rule-light); }
+  .layer-row {
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 28px;
+    border-top: 1px solid var(--rule-dark);
+    transition: background .15s ease;
+  }
+  .section.light .layer-row { border-top-color: var(--rule-light); }
+  .layer-row:first-child { border-top: 0; }
+  .layer-row:hover { background: var(--ink-900); }
+  .section.light .layer-row:hover { background: var(--paper-2); }
+  .layer-row .num { font: 500 12px/1 var(--font-mono); color: var(--fg-on-dark-3); letter-spacing: 0.08em; }
+  .section.light .layer-row .num { color: var(--fg-on-light-3); }
+  .layer-row .body { display: flex; flex-direction: column; gap: 4px; }
+  .layer-row .name { font: 500 18px/1.2 var(--font-sans); letter-spacing: -0.015em; }
+  .layer-row .desc { font: 400 13px/1.4 var(--font-mono); color: var(--fg-on-dark-3); letter-spacing: 0.02em; }
+  .section.light .layer-row .desc { color: var(--fg-on-light-3); }
+  .layer-row .signal {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--fg-on-dark);
+  }
+  .layer-row[data-signal="cyan"] .signal { background: var(--signal-cyan); }
+  .layer-row[data-signal="orange"] .signal { background: var(--signal-orange); }
+  .layer-row[data-signal="emerald"] .signal { background: var(--signal-emerald); }
+  .layer-row[data-signal="teal"] .signal { background: var(--signal-teal); }
+
+  /* Control Plane visual — quieter, single soft bloom, no animation rings */
+  .cp-stage {
+    aspect-ratio: 16 / 7;
+    position: relative;
+    background: var(--black);
+    border: 1px solid var(--rule-dark);
+    overflow: hidden;
+  }
+  .cp-stage .grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(circle at 50% 55%, black 25%, transparent 75%);
+  }
+  .cp-stage .bloom {
+    position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%);
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, #FFFFFF 0%, var(--signal-cyan) 28%, rgba(103,232,249,0.0) 70%);
+    filter: blur(0.4px);
+    opacity: 0.95;
+  }
+  .cp-stage .bloom-glow {
+    position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%);
+    width: 480px; height: 480px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, rgba(103,232,249,0.18) 0%, rgba(103,232,249,0) 60%);
+    pointer-events: none;
+  }
+  .cp-stage .label {
+    position: absolute; left: 50%; top: 60%; transform: translateX(-50%);
+    font: 500 11px/1 var(--font-mono);
+    letter-spacing: 0.20em;
+    color: var(--fg-on-dark-2);
+    text-transform: uppercase;
+  }
+  .cp-stage .layer-tick {
+    position: absolute; left: 0; right: 0; height: 1px;
+    background: var(--rule-dark);
+  }
+  .cp-stage .layer-tick .lbl {
+    position: absolute; right: 24px; top: -16px;
+    font: 400 10px/1 var(--font-mono);
+    letter-spacing: 0.12em;
+    color: var(--fg-on-dark-3);
+    text-transform: uppercase;
+  }
+
+  /* Tag / chip */
+  .tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 10px;
+    font: 500 11px/1 var(--font-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid var(--rule-dark-2);
+    color: var(--fg-on-dark-2);
+  }
+  .section.light .tag { border-color: var(--rule-light-2); color: var(--fg-on-light-2); }
+  .tag .dot { width: 6px; height: 6px; background: var(--fg-on-dark); }
+  .tag.cyan .dot { background: var(--signal-cyan); }
+  .tag.orange .dot { background: var(--signal-orange); }
+  .tag.emerald .dot { background: var(--signal-emerald); }
+
+  /* Stat block */
+  .stat .num { font-size: clamp(56px, 7vw, 96px); line-height: 0.95; letter-spacing: -0.04em; font-weight: 500; }
+  .stat .label { margin-top: 12px; font: 400 12px/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-on-dark-3); }
+  .section.light .stat .label { color: var(--fg-on-light-3); }
+
+  /* Input */
+  .input {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--rule-dark-2);
+    color: var(--fg-on-dark);
+    border-radius: 0;
+    padding: 14px 0;
+    font: 400 16px var(--font-sans);
+    width: 100%;
+  }
+  .input:focus { outline: none; border-bottom-color: var(--fg-on-dark); }
+  .section.light .input { color: var(--fg-on-light); border-bottom-color: var(--rule-light-2); }
+  .section.light .input:focus { border-bottom-color: var(--fg-on-light); }
+
+  /* Hero block */
+  .hero {
+    padding: 140px 48px 96px;
+    border-bottom: 1px solid var(--rule-dark);
+  }
+  .hero .lockup-row {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 64px;
+  }
+  .hero .right-meta { font: 400 12px/1.5 var(--font-mono); color: var(--fg-on-dark-3); text-align: right; }
+
+  /* Section header (Palantir-y left mono label, right H2) */
+  .sec-head {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 32px;
+    align-items: end;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--rule-dark);
+    margin-bottom: 48px;
+  }
+  .section.light .sec-head { border-bottom-color: var(--rule-light); }
+  .sec-head .label { font: 500 11px/1 var(--font-mono); letter-spacing: 0.20em; text-transform: uppercase; color: var(--fg-on-dark-3); }
+  .section.light .sec-head .label { color: var(--fg-on-light-3); }
+
+  /* Logo treatment */
+  .logo-card { background: var(--black); padding: 64px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--rule-dark); }
+  .logo-card img { height: 80px; mix-blend-mode: screen; }
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">eAi.OS</div>
+  <nav class="nav">
+    <a href="#">Framework</a>
+    <a href="#">Assess</a>
+    <a href="#">Industries</a>
+    <a href="#">Roadmap</a>
+    <a href="#">Resources</a>
+    <a href="#">Book</a>
+  </nav>
+  <div style="display:flex; gap:12px;">
+    <a class="btn btn-ghost" href="#">Run assessment <span class="arrow">→</span></a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="lockup-row">
+      <div class="eyebrow">Design System · v0.2 · Palantir × Apple blend</div>
+      <div class="right-meta">
+        BUILD 0.2.0<br/>
+        UPDATED 2026.05.07<br/>
+        STATUS — IN REVIEW
+      </div>
+    </div>
+    <h1 style="max-width: 1100px;">The operating system that turns AI chaos into enterprise infrastructure.</h1>
+    <p class="lead" style="margin-top: 32px;">eAi.OS is the architectural framework — five layers and a Control Plane — that lets disciplined enterprises move from fragmented pilots to governed, scalable, value-generating AI.</p>
+    <div style="display:flex; gap:12px; margin-top: 48px;">
+      <a class="btn btn-primary" href="#">Run the assessment <span class="arrow">→</span></a>
+      <a class="btn btn-ghost" href="#">Read the framework <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- COLOR -->
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">01 — Color</div>
+      <div>
+        <h2>Monochrome first. Color signals meaning.</h2>
+        <p style="margin-top:16px; max-width: 640px;">Black and paper carry the system. Functional accents only mark specific concepts: cyan for the Control Plane, orange for governance, emerald for value.</p>
+      </div>
+    </div>
+
+    <div class="grid cols-4">
+      <div class="cell" style="padding:0">
+        <div class="swatch" style="background:#000; color:#FAFAFA;">
+          <span class="name">Black</span>
+          <span class="hex">#000000 · surface</span>
+        </div>
+      </div>
+      <div class="cell" style="padding:0">
+        <div class="swatch" style="background:#0A0A0A; color:#FAFAFA;">
+          <span class="name">Near black</span>
+          <span class="hex">#0A0A0A · elevated</span>
+        </div>
+      </div>
+      <div class="cell" style="padding:0">
+        <div class="swatch" style="background:#FAFAFA; color:#0A0A0A;">
+          <span class="name">Paper</span>
+          <span class="hex">#FAFAFA · light surface</span>
+        </div>
+      </div>
+      <div class="cell" style="padding:0">
+        <div class="swatch" style="background:#F2F2F2; color:#0A0A0A;">
+          <span class="name">Paper-2</span>
+          <span class="hex">#F2F2F2 · sub-surface</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid cols-4" style="margin-top:1px;">
+      <div class="cell" style="padding:0">
+        <div class="swatch" style="background:#000; color:#FAFAFA; border-bottom: 4px solid #67E8F9;">
+          <span class="name">Signal · Cyan</span>
+          <span class="hex">#67E8F9 · Control Plane</span>
+        </div>
+      </div>
+      <div class="cell" style="padding:0">
+        <div class="swatch" style="background:#000; color:#FAFAFA; border-bottom: 4px solid #FF6200;">
+          <span class="name">Signal · Orange</span>
+          <span class="hex">#FF6200 · Governance</span>
+        </div>
+      </div>
+      <div class="cell" style="padding:0">
+        <div class="swatch" style="background:#000; color:#FAFAFA; border-bottom: 4px solid #00C48C;">
+          <span class="name">Signal · Emerald</span>
+          <span class="hex">#00C48C · Value</span>
+        </div>
+      </div>
+      <div class="cell" style="padding:0">
+        <div class="swatch" style="background:#000; color:#FAFAFA; border-bottom: 4px solid #00D4C8;">
+          <span class="name">Signal · Teal</span>
+          <span class="hex">#00D4C8 · Data / Platform</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TYPE -->
+<section class="section light">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">02 — Typography</div>
+      <div>
+        <h2>Helvetica. Big where it matters, quiet where it doesn't.</h2>
+        <p class="muted" style="margin-top:16px; max-width: 640px;">A single family carries the system. Display sizes are large and tightly tracked. Mono is used for labels, metadata, and technical signal.</p>
+      </div>
+    </div>
+
+    <div class="type-row">
+      <div class="label">Display · 96 / 0.98 / -0.035em</div>
+      <div style="font-size:96px; font-weight:600; line-height:0.98; letter-spacing:-0.035em;">From AI chaos to&nbsp;infrastructure.</div>
+    </div>
+    <div class="type-row">
+      <div class="label">H1 · 64 / 1.02</div>
+      <div style="font-size:64px; font-weight:500; line-height:1.02; letter-spacing:-0.03em;">Five layers. One Control Plane.</div>
+    </div>
+    <div class="type-row">
+      <div class="label">H2 · 40 / 1.05</div>
+      <div style="font-size:40px; font-weight:500; line-height:1.05; letter-spacing:-0.025em;">The 2026 AI crisis</div>
+    </div>
+    <div class="type-row">
+      <div class="label">Lead · 22 / 1.4</div>
+      <div style="font-size:22px; font-weight:400; line-height:1.4; letter-spacing:-0.015em; max-width: 720px;">eAi.OS is the architectural framework that lets enterprises move from fragmented pilots to governed, autonomous AI.</div>
+    </div>
+    <div class="type-row">
+      <div class="label">Body · 16 / 1.55</div>
+      <div style="font-size:16px; line-height:1.55; max-width: 640px;">Just as Linux manages hardware, processes, and security, eAi.OS manages data, models, products, governance, integration, and agents.</div>
+    </div>
+    <div class="type-row">
+      <div class="label">Mono label · 11 / tracked</div>
+      <div style="font-family:'SF Mono', ui-monospace, Menlo, monospace; font-size:11px; letter-spacing:0.20em; text-transform:uppercase;">Layer 04 — Governance</div>
+    </div>
+  </div>
+</section>
+
+<!-- LAYERS -->
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">03 — Layer primitive</div>
+      <div>
+        <h2>Five layers. Read top-down or bottom-up.</h2>
+      </div>
+    </div>
+
+    <div class="layers">
+      <div class="layer-row" data-signal="teal">
+        <div class="num">L01</div>
+        <div class="body">
+          <div class="name">Data Fabric</div>
+          <div class="desc">Real-time pipelines · interoperability · lineage</div>
+        </div>
+        <div class="signal"></div>
+      </div>
+      <div class="layer-row" data-signal="teal">
+        <div class="num">L02</div>
+        <div class="body">
+          <div class="name">AI Platform</div>
+          <div class="desc">MLOps · feature stores · vector DBs · drift detection</div>
+        </div>
+        <div class="signal"></div>
+      </div>
+      <div class="layer-row">
+        <div class="num">L03</div>
+        <div class="body">
+          <div class="name">AI Products &amp; Agents</div>
+          <div class="desc">Copilots · agents · decision engines · progressive autonomy</div>
+        </div>
+        <div class="signal"></div>
+      </div>
+      <div class="layer-row" data-signal="orange">
+        <div class="num">L04</div>
+        <div class="body">
+          <div class="name">AI Governance</div>
+          <div class="desc">EU AI Act · Colorado · explainability · audit trails</div>
+        </div>
+        <div class="signal"></div>
+      </div>
+      <div class="layer-row" data-signal="emerald">
+        <div class="num">L05</div>
+        <div class="body">
+          <div class="name">AI Business Integration</div>
+          <div class="desc">Decision intelligence · ROI dashboards · workflow redesign</div>
+        </div>
+        <div class="signal"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTROL PLANE -->
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">04 — Signature visual</div>
+      <div>
+        <h2>The Control Plane sits above.</h2>
+        <p style="margin-top:16px; max-width: 640px;">A single soft bloom over a thin grid. No pulsing rings, no breathing — restraint reads premium. Animation is reserved for the homepage hero where it earns its keep.</p>
+      </div>
+    </div>
+
+    <div class="cp-stage">
+      <div class="grid-bg"></div>
+      <div class="bloom-glow"></div>
+      <div class="bloom"></div>
+      <div class="label">Control Plane</div>
+      <div class="layer-tick" style="bottom: 18%;"><span class="lbl">L05 — Business Integration</span></div>
+      <div class="layer-tick" style="bottom: 28%;"><span class="lbl">L04 — Governance</span></div>
+      <div class="layer-tick" style="bottom: 38%;"><span class="lbl">L03 — Products &amp; Agents</span></div>
+      <div class="layer-tick" style="bottom: 48%;"><span class="lbl">L02 — Platform</span></div>
+      <div class="layer-tick" style="bottom: 58%;"><span class="lbl">L01 — Data Fabric</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPONENTS -->
+<section class="section light">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">05 — Components</div>
+      <div>
+        <h2>Buttons, tags, inputs.</h2>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom: 48px;">
+      <a class="btn btn-primary" href="#">Run the assessment <span class="arrow">→</span></a>
+      <a class="btn btn-ghost" href="#">Read the framework <span class="arrow">→</span></a>
+      <a class="btn btn-ghost" href="#">Pre-order the book <span class="arrow">→</span></a>
+    </div>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom: 48px;">
+      <span class="tag cyan"><span class="dot"></span>Control Plane</span>
+      <span class="tag"><span class="dot"></span>Layer 01 — Data Fabric</span>
+      <span class="tag orange"><span class="dot"></span>Governance</span>
+      <span class="tag emerald"><span class="dot"></span>Value</span>
+    </div>
+
+    <div style="max-width: 480px;">
+      <input class="input" placeholder="Work email — for the maturity report" />
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">06 — Stat block</div>
+      <div>
+        <h2>Numbers carry the argument.</h2>
+      </div>
+    </div>
+
+    <div class="grid cols-3">
+      <div class="cell stat">
+        <div class="num">95%</div>
+        <div class="label">of GenAI pilots deliver zero P&amp;L impact — MIT, 2026</div>
+      </div>
+      <div class="cell stat">
+        <div class="num">6%</div>
+        <div class="label">of organizations see meaningful bottom-line value — McKinsey</div>
+      </div>
+      <div class="cell stat">
+        <div class="num">50%+</div>
+        <div class="label">of GenAI projects abandoned post-POC — Gartner</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO -->
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">07 — Logo</div>
+      <div>
+        <h2>Lockup.</h2>
+      </div>
+    </div>
+    <div class="logo-card">
+      <img src="assets/logo-source.jpg" alt="eAi.OS" />
+    </div>
+    <p style="margin-top: 16px; max-width: 640px;">Raster on dark with <span style="font-family:var(--font-mono); font-size:13px; color:#67E8F9;">mix-blend-mode: screen</span> for now. Clean SVG redraw is a follow-up — not a blocker.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<section class="section" style="padding: 48px;">
+  <div class="wrap" style="display:flex; align-items:center; justify-content:space-between;">
+    <div class="meta">eAi.OS · Design System · v0.2.0 · 2026.05.07</div>
+    <div class="meta">Build path · /design-system.html</div>
+  </div>
+</section>
+
+</body>
+</html>

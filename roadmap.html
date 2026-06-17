@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The 90-Day eAi.OS Implementation Roadmap</title>
+<meta name="description" content="From pilot purgatory to your first governed, end-to-end AI value stream in 90 days. Phase by phase, week by week. The canonical implementation roadmap from Chapter 16." />
+<meta name="theme-color" content="#07080A" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;540;560;580;620;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+<link rel="stylesheet" href="assets/eaios.css" />
+
+<style>
+  .page-hero {
+    position: relative; overflow: hidden;
+    padding: 88px 0 40px;
+    background: var(--ink);
+  }
+  .page-hero-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.038) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.038) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, black 0%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, black 0%, transparent 75%);
+    pointer-events: none;
+  }
+  .page-hero-glow {
+    position: absolute; top: -20%; right: -10%;
+    width: 60vw; max-width: 900px; height: 60vw; max-height: 900px;
+    background: radial-gradient(circle at center, rgba(103,232,249,0.14) 0%, rgba(103,232,249,0.05) 30%, transparent 65%);
+    filter: blur(20px); pointer-events: none;
+  }
+  .page-hero .inner { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .page-hero h1 { font-size: clamp(48px, 6.4vw, 104px); line-height: 0.93; margin-top: 24px; }
+  .page-hero h1 .em { color: var(--sig-kernel); }
+  .page-hero .lead { max-width: 64ch; margin-top: 28px; font-size: 19px; }
+
+  /* Timeline ribbon under hero */
+  .timeline {
+    position: relative; z-index: 1;
+    max-width: var(--max); margin: 64px auto 0; padding: 0 var(--gutter);
+  }
+  .timeline-bar {
+    position: relative;
+    height: 56px;
+    border: 1px solid var(--ink-line-2);
+    background: var(--ink-2);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .timeline-bar .seg {
+    border-right: 1px solid var(--ink-line);
+    padding: 10px 14px;
+    display: flex; flex-direction: column; gap: 4px;
+    position: relative;
+  }
+  .timeline-bar .seg:last-child { border-right: 0; }
+  .timeline-bar .seg .l { font: 500 9.5px/1 var(--font-mono); letter-spacing: 0.22em; color: var(--on-ink-4); }
+  .timeline-bar .seg .r { font: 540 14px/1 var(--font-display); letter-spacing: -0.018em; color: var(--on-ink); }
+  .timeline-bar .seg::before {
+    content:""; position: absolute; left: 0; right: 0; bottom: -1px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--layer-1), var(--layer-2));
+  }
+  .timeline-bar .seg.p2::before { background: linear-gradient(90deg, var(--layer-3), var(--layer-4)); }
+  .timeline-bar .seg.p3::before { background: linear-gradient(90deg, var(--layer-5), var(--sig-kernel)); }
+  .timeline-mile {
+    margin-top: 16px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+  }
+  .timeline-mile .m { padding: 0 14px; }
+  .timeline-mile .m .v { font: 540 32px/1 var(--font-display); letter-spacing: -0.032em; color: var(--on-ink); }
+  .timeline-mile .m .v .u { color: var(--sig-kernel); }
+  .timeline-mile .m .l { margin-top: 8px; font: 400 13px/1.45 var(--font-sans); color: var(--on-ink-2); max-width: 32ch; }
+
+  /* Principles */
+  .principles {
+    max-width: var(--max); margin: 56px auto 0; padding: 0 var(--gutter);
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: var(--ink-line);
+    border: 1px solid var(--ink-line);
+  }
+  @media (max-width: 800px) { .principles { grid-template-columns: 1fr; } }
+  .principle { background: var(--ink-2); padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+  .principle .pn { font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.22em; color: var(--sig-kernel); }
+  .principle .pt { font: 540 18px/1.3 var(--font-display); letter-spacing: -0.015em; color: var(--on-ink); }
+
+  /* Phase section */
+  .phase { padding: 120px 0; border-top: 1px solid var(--ink-line); position: relative; }
+  .phase.light { background: var(--paper); color: var(--on-paper); border-top-color: var(--paper-line); }
+  @media (max-width: 900px) { .phase { padding: 64px 0; } }
+  .phase .head {
+    max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter);
+    display: grid; grid-template-columns: 220px 1fr; gap: 48px; align-items: end;
+    margin-bottom: 56px;
+  }
+  @media (max-width: 900px) { .phase .head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 32px; } }
+  .phase .head .rail {
+    font: 500 11px/1.5 var(--font-mono); letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--on-ink-3);
+    border-top: 1px solid var(--ink-line);
+    padding-top: 14px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .phase.light .head .rail { color: var(--on-paper-3); border-top-color: var(--paper-line); }
+  .phase .head .rail .big {
+    font: 540 32px/1 var(--font-display); letter-spacing: -0.04em;
+    color: var(--on-ink);
+    margin-top: 8px;
+  }
+  .phase.light .head .rail .big { color: var(--on-paper); }
+  .phase .head h2 { font-size: clamp(36px, 4.4vw, 60px); line-height: 1.05; }
+  .phase .head .sub { margin-top: 20px; font-size: 18px; max-width: 60ch; }
+
+  /* Week console */
+  .weeks {
+    max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter);
+    border-top: 1px solid var(--ink-line); border-bottom: 1px solid var(--ink-line);
+  }
+  .phase.light .weeks { border-top-color: var(--paper-line); border-bottom-color: var(--paper-line); }
+  .wkrow {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 40px;
+    padding: 28px 0;
+    border-top: 1px solid var(--ink-line);
+  }
+  .phase.light .wkrow { border-top-color: var(--paper-line); }
+  .wkrow:first-child { border-top: 0; }
+  @media (max-width: 900px) { .wkrow { grid-template-columns: 1fr; gap: 12px; padding: 20px 0; } }
+  .wkrow .wkl {
+    display: flex; flex-direction: column; gap: 12px;
+    align-items: flex-start;
+  }
+  .wkrow .wkl .pip {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--on-ink-4);
+  }
+  .wkrow.l1 .wkl .pip { background: var(--layer-1); box-shadow: 0 0 8px var(--layer-1); }
+  .wkrow.l2 .wkl .pip { background: var(--layer-2); box-shadow: 0 0 8px var(--layer-2); }
+  .wkrow.l3 .wkl .pip { background: var(--layer-3); box-shadow: 0 0 8px var(--layer-3); }
+  .wkrow.l4 .wkl .pip { background: var(--layer-4); box-shadow: 0 0 8px var(--layer-4); }
+  .wkrow.l5 .wkl .pip { background: var(--layer-5); box-shadow: 0 0 8px var(--layer-5); }
+  .wkrow.cp .wkl .pip { background: var(--sig-kernel); box-shadow: 0 0 8px var(--sig-kernel); }
+  .wkrow .wkn {
+    font: 500 11px/1 var(--font-mono); letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--on-ink-3);
+  }
+  .phase.light .wkrow .wkn { color: var(--on-paper-3); }
+  .wkrow h3 {
+    font: 540 26px/1.1 var(--font-display); letter-spacing: -0.024em;
+    color: var(--on-ink);
+  }
+  .phase.light .wkrow h3 { color: var(--on-paper); }
+  .wkrow ul {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 0;
+  }
+  .wkrow li {
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--ink-line);
+    font: 450 15px/1.5 var(--font-sans); letter-spacing: -0.008em;
+    color: var(--on-ink-2);
+  }
+  .wkrow li:last-child { border-bottom: 0; }
+  .phase.light .wkrow li { border-bottom-color: var(--paper-line); color: var(--on-paper-2); }
+  .wkrow li strong { color: var(--on-ink); font-weight: 540; }
+  .phase.light .wkrow li strong { color: var(--on-paper); }
+
+  /* Milestone */
+  .milestone {
+    max-width: var(--max); margin: 32px auto 0; padding: 0 var(--gutter);
+  }
+  .milestone-inner {
+    border: 1px solid var(--sig-kernel);
+    background: linear-gradient(180deg, rgba(103,232,249,0.06) 0%, rgba(103,232,249,0.01) 100%);
+    padding: 28px 32px;
+    display: grid; grid-template-columns: 240px 1fr; gap: 32px;
+    align-items: center;
+  }
+  @media (max-width: 800px) { .milestone-inner { grid-template-columns: 1fr; gap: 16px; } }
+  .milestone .ml {
+    font: 500 11px/1 var(--font-mono); letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--sig-kernel);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .milestone .ml .big { font: 540 36px/1 var(--font-display); letter-spacing: -0.038em; color: var(--sig-kernel); margin-top: 6px; }
+  .milestone .mr { font: 500 17px/1.5 var(--font-sans); letter-spacing: -0.012em; color: var(--on-ink); }
+  .phase.light .milestone .mr { color: var(--on-paper); }
+  .phase.light .milestone-inner { border-color: #00B8C8; background: linear-gradient(180deg, rgba(0,200,212,0.05) 0%, rgba(0,200,212,0.01) 100%); }
+  .phase.light .milestone .ml, .phase.light .milestone .ml .big { color: #00B8C8; }
+
+  /* Beyond */
+  .beyond { padding: 96px 0; background: var(--ink-2); border-top: 1px solid var(--ink-line); }
+  .beyond .head {
+    max-width: var(--max); margin: 0 auto 48px; padding: 0 var(--gutter);
+    display: grid; grid-template-columns: 220px 1fr; gap: 48px; align-items: end;
+  }
+  @media (max-width: 900px) { .beyond .head { grid-template-columns: 1fr; gap: 16px; } }
+  .beyond .rail {
+    font: 500 11px/1.5 var(--font-mono); letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--on-ink-3);
+    border-top: 1px solid var(--ink-line); padding-top: 14px;
+  }
+  .beyond h2 { font-size: clamp(34px, 4vw, 56px); line-height: 1.05; }
+  .beyond-grid {
+    max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter);
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: var(--ink-line); border: 1px solid var(--ink-line);
+  }
+  @media (max-width: 900px) { .beyond-grid { grid-template-columns: 1fr; } }
+  .beyond-card { background: var(--ink); padding: 28px; display: flex; flex-direction: column; gap: 12px; min-height: 200px; }
+  .beyond-card .b-when { font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.22em; color: var(--sig-kernel); }
+  .beyond-card .b-title { font: 540 22px/1.15 var(--font-display); letter-spacing: -0.02em; color: var(--on-ink); }
+  .beyond-card .b-body { font: 400 14px/1.55 var(--font-sans); color: var(--on-ink-2); margin-top: auto; }
+
+  /* CTA */
+  .cta-strip {
+    background: var(--ink); padding: 120px 0; border-top: 1px solid var(--ink-line);
+    position: relative; overflow: hidden;
+  }
+  .cta-strip::before {
+    content:""; position: absolute; bottom: -50%; left: 50%; transform: translateX(-50%);
+    width: 120%; aspect-ratio: 1;
+    background: radial-gradient(ellipse at center, rgba(103,232,249,0.15) 0%, rgba(103,232,249,0.04) 30%, transparent 60%);
+    filter: blur(30px); pointer-events: none;
+  }
+  .cta-strip .wrap { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .cta-strip h2 { font-size: clamp(44px, 6vw, 88px); font-weight: 580; max-width: 20ch; }
+  .cta-strip .ctas { display: flex; gap: 14px; margin-top: 40px; flex-wrap: wrap; }
+</style>
+</head>
+<body data-screen-label="Roadmap">
+
+<a class="skip-to-content" href="#main">Skip to content</a>
+
+<div class="hud" role="complementary" aria-label="System status">
+  <div class="hud-inner">
+    <span class="hud-item kernel"><span class="dot"></span><span class="k">EAI.OS</span> <span class="v">v2026.05.14</span></span>
+    <span class="hud-sep">·</span>
+    <span class="hud-item"><span class="k">PAGE</span> <span class="v">/roadmap</span></span>
+    <span class="hud-sep optional">·</span>
+    <span class="hud-item live optional"><span class="dot"></span><span class="k">DURATION</span> <span class="v">90 DAYS</span></span>
+    <span class="hud-spacer"></span>
+    <span class="hud-item amber optional"><span class="dot"></span><span class="k">EU_AI_ACT</span> <span class="v" id="hud-cd">T-XXXd</span></span>
+    <span class="hud-sep">·</span>
+    <span class="hud-item"><span class="k">AUTHOR</span> <span class="v">G.K.R.</span></span>
+  </div>
+</div>
+
+<header class="topbar" role="banner">
+  <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span><span>eAi.OS</span><span class="v">v2026</span></a>
+  <input type="checkbox" id="nav-cb" class="nav-cb" aria-hidden="true" tabindex="-1" />
+  <nav class="nav" aria-label="Primary">
+    <a href="framework.html">Framework</a>
+    <a href="assess.html">Assess</a>
+    <a href="industries.html">Industries</a>
+    <a href="roadmap.html" class="active">Roadmap</a>
+    <a href="resources.html">Resources</a>
+    <a href="about.html#book">Book</a>
+  </nav>
+  <div class="topbar-cta">
+    <a class="btn btn-ghost btn-sm" href="resources.html">Free chapter</a>
+    <a class="btn btn-primary btn-sm" href="assess.html">Assess <span class="arrow">→</span></a>
+  
+    <label for="nav-cb" class="nav-burger" aria-label="Toggle menu"><span></span><span></span><span></span></label>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" style="display:contents;">
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-glow"></div>
+  <div class="inner">
+    <span class="eyebrow"><span class="tick"></span>Implementation · Ch. 16</span>
+    <h1>Your first value stream<br/>in <span class="em">90 days.</span></h1>
+    <p class="lead">Ninety days will not make you Level 4. It will put one governed, end-to-end AI capability into production: the proof point that the architecture works. From there, Level 3 by the end of year one and Level 4 by the end of year two. This is the canonical phase-by-phase, week-by-week roadmap, and the discipline of the first thirty days is what decides the rest.</p>
+  </div>
+
+  <div class="timeline" aria-label="90 day timeline overview">
+    <div class="timeline-bar">
+      <div class="seg p1">
+        <span class="l">Phase 01 · D01–D30</span>
+        <span class="r">Foundation: team &amp; decisions</span>
+      </div>
+      <div class="seg p2">
+        <span class="l">Phase 02 · D31–D60</span>
+        <span class="r">Build: Data Fabric + Governance</span>
+      </div>
+      <div class="seg p3">
+        <span class="l">Phase 03 · D61–D90</span>
+        <span class="r">Demonstrate: first value stream</span>
+      </div>
+    </div>
+    <div class="timeline-mile">
+      <div class="m"><div class="v">D30<span class="u"> ·</span></div><div class="l">Charter, executive coalition, architecture decisions, honest baseline. Build begins Week 5.</div></div>
+      <div class="m"><div class="v">D60<span class="u"> ·</span></div><div class="l">Data Fabric and Governance live in parallel; platform stood up.</div></div>
+      <div class="m"><div class="v">D90<span class="u"> ·</span></div><div class="l">One production-ready capability, end to end. The architecture is proven.</div></div>
+    </div>
+  </div>
+
+  <div class="principles">
+    <div class="principle">
+      <span class="pn">01 · Precondition</span>
+      <span class="pt">Genuine CEO sponsorship and a coalition of CFO, CRO, and CHRO, before Day 1.</span>
+    </div>
+    <div class="principle">
+      <span class="pn">02 · Principle</span>
+      <span class="pt">Governance is built in parallel with the Data Fabric, never bolted on afterward.</span>
+    </div>
+    <div class="principle">
+      <span class="pn">03 · Principle</span>
+      <span class="pt">The first thirty days are organizational. Get the decisions right or pay for them in month four.</span>
+    </div>
+  </div>
+</section>
+
+<!-- PHASE 1 -->
+<section class="phase" id="p1" data-screen-label="Phase 01">
+  <div class="head">
+    <div class="rail">Phase 01 · Days 1–30<span class="big">Foundation</span></div>
+    <div>
+      <h2>The first thirty days<br/>are organizational.</h2>
+      <p class="sub">No architectural build yet. The deliverables are the team, the governance structure, the vendor relationships, the architectural decisions, and an honest baseline. The architectural build begins in Week 5. Rush past Day 30 and the next sixty days produce work that has to be redone.</p>
+    </div>
+  </div>
+
+  <div class="weeks">
+    <div class="wkrow cp">
+      <div class="wkl"><span class="pip"></span><span class="wkn">Week 01 · Launch</span></div>
+      <div>
+        <h3>Executive launch, vendors, roles</h3>
+        <ul>
+          <li>CEO convenes the five-person coalition; <strong>signed program charter</strong> distributed to the expanded leadership group.</li>
+          <li>Vendor scouting: shortlists for cloud AI services, data platform, streaming backbone, MLOps/LLMOps.</li>
+          <li>Role identification: Head of Data Fabric, Head of AI Platform, Head of Governance Engineering, and the first Lead AI Product Managers.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wkrow cp">
+      <div class="wkl"><span class="pip"></span><span class="wkn">Week 02 · Coalition</span></div>
+      <div>
+        <h3>Coalition &amp; governance cadence</h3>
+        <ul>
+          <li>Individual commitments from the COO, CMO, General Counsel, and the business-unit leaders who will host the first capabilities.</li>
+          <li>First <strong>Steering Committee</strong>: cadence, decision rights, escalation paths agreed.</li>
+          <li>Honest maturity baseline confirmed (external assessment if the internal one isn't candid).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wkrow cp">
+      <div class="wkl"><span class="pip"></span><span class="wkn">Week 03–04 · Decisions</span></div>
+      <div>
+        <h3>Architectural decisions, locked</h3>
+        <ul>
+          <li>Streaming backbone, data catalog, MLOps/LLMOps platform, foundation-model strategy, agent orchestration — recorded in an <strong>architectural decision record</strong> the Steering Committee approves.</li>
+          <li>Decisions are not revisited in the first 90 days except on vendor failure. Stability is what lets the build move at speed.</li>
+          <li>Offer letters signed for the critical roles.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="milestone">
+    <div class="milestone-inner">
+      <div class="ml"><span>Day 30 milestone</span><span class="big">D30 ✓</span></div>
+      <div class="mr">Charter, executive coalition, Steering Committee operating model, architectural decisions, role roster, vendor shortlists, and an honest baseline — all in place. The architectural build begins in Week 5.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PHASE 2 -->
+<section class="phase light" id="p2" data-screen-label="Phase 02">
+  <div class="head">
+    <div class="rail">Phase 02 · Days 31–60<span class="big">Build</span></div>
+    <div>
+      <h2>Data Fabric and Governance,<br/>built together.</h2>
+      <p class="sub">Layer 1 and Layer 4 run in parallel from Week 5 — governance cannot be retrofitted onto the data fabric, and the fabric cannot operate at scale without it. Layer 2 begins in Week 7. By Day 60 the architectural foundation is operational.</p>
+    </div>
+  </div>
+
+  <div class="weeks">
+    <div class="wkrow l1">
+      <div class="wkl"><span class="pip"></span><span class="wkn">Week 05–06 · Layer 1</span></div>
+      <div>
+        <h3>Data Fabric: first three domains</h3>
+        <ul>
+          <li>Streaming pipelines for the first three data domains the priority use cases require.</li>
+          <li>The semantic layer (canonical entity definitions) and the first version of the catalog.</li>
+          <li>Data-quality monitoring (Monte Carlo / Great Expectations) running against all three.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wkrow l4">
+      <div class="wkl"><span class="pip"></span><span class="wkn">Week 05–06 · Layer 4 (parallel)</span></div>
+      <div>
+        <h3>Governance: policy library &amp; AI inventory</h3>
+        <ul>
+          <li>First version of the <strong>policy library</strong>, drawing on NIST AI RMF, EU AI Act, and sector frameworks (FDA, SR 11-7).</li>
+          <li>Complete <strong>AI inventory</strong> with risk classification for every current capability; high-risk ones flagged.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wkrow l2">
+      <div class="wkl"><span class="pip"></span><span class="wkn">Week 07–08 · Expand + Platform</span></div>
+      <div>
+        <h3>Data products, controls, and Layer 2</h3>
+        <ul>
+          <li>Layer 1 expands to five domains and ships the first three <strong>data products</strong> with documented SLAs.</li>
+          <li>Layer 4 implements controls for the high-risk capabilities; audit evidence begins generating.</li>
+          <li>Layer 2 begins: foundation-model strategy, the model gateway, the MLOps/LLMOps platform stood up end to end.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="milestone">
+    <div class="milestone-inner">
+      <div class="ml"><span>Day 60 milestone</span><span class="big">D60 ✓</span></div>
+      <div class="mr">Layer 1 with five data domains and three data products; Layer 4 with policy library, AI inventory, and controls operating; Layer 2 with foundation-model access and the MLOps platform stood up. The foundation is operational.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PHASE 3 -->
+<section class="phase" id="p3" data-screen-label="Phase 03">
+  <div class="head">
+    <div class="rail">Phase 03 · Days 61–90<span class="big">Demonstrate</span></div>
+    <div>
+      <h2>The first value stream,<br/>end to end.</h2>
+      <p class="sub">A Layer 3 capability that draws on Layer 1 data, runs on Layer 2, operates under Layer 4 governance, and produces value Layer 5 can attribute. Day 90 is the proof point, not the finish line: the full architecture takes two to three years to mature.</p>
+    </div>
+  </div>
+
+  <div class="weeks">
+    <div class="wkrow l3">
+      <div class="wkl"><span class="pip"></span><span class="wkn">Week 09–10 · L03 + L04 + L05</span></div>
+      <div>
+        <h3>First capability, governance review, value method</h3>
+        <ul>
+          <li>The first <strong>AI Product Triad</strong> (PM + AI Engineer + Domain UX) ships a clean-attribution capability: fraud detection, supplier risk, customer-service routing, contract analysis, or expense audit — in a bounded pilot scope, with trust UI and human-in-the-loop controls.</li>
+          <li>Layer 4 runs the first quarterly governance review across the portfolio.</li>
+          <li>Layer 5: the AI Value Office drafts the <strong>AI Contribution Scorecard</strong> methodology the CFO can defend.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wkrow l5">
+      <div class="wkl"><span class="pip"></span><span class="wkn">Week 11–12 · Production-ready</span></div>
+      <div>
+        <h3>Harden and measure</h3>
+        <ul>
+          <li>The capability moves to production-ready: operational metrics validated, user feedback incorporated, workflow integration tested at scale.</li>
+          <li>Initial value attribution captured (cycle time, cost per unit, quality); disclosure workflow and audit trail operating.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wkrow cp">
+      <div class="wkl"><span class="pip"></span><span class="wkn">Day 90 · Readout</span></div>
+      <div>
+        <h3>The proof point, on the record</h3>
+        <ul>
+          <li>One-page and fifteen-page status reports to the executive sponsors; a twenty-minute readout to the Board.</li>
+          <li>Decision records preserved as the program's institutional memory. The next ninety days are scoped.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="milestone">
+    <div class="milestone-inner">
+      <div class="ml"><span>Day 90 milestone</span><span class="big">D90 ✓</span></div>
+      <div class="mr">Five data domains and three data products; foundation-model access and MLOps platform; <strong>one production-ready AI capability</strong>; policy library, AI inventory, and a completed governance review; and an approved value-attribution methodology. The architecture is operating end to end.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BEYOND -->
+<section class="beyond" data-screen-label="Beyond 90">
+  <div class="head">
+    <div class="rail">Beyond the quarter</div>
+    <div><h2>Months 4–24:<br/>scale, standardize, autonomize.</h2></div>
+  </div>
+  <div class="beyond-grid">
+    <div class="beyond-card">
+      <span class="b-when">Day 180</span>
+      <span class="b-title">Roll the proven playbook</span>
+      <span class="b-body">Layer 1 extends to fifteen domains and ten data products; the second through fifth capabilities deploy, with the second in full production. Second Quarterly Value Review documented.</span>
+    </div>
+    <div class="beyond-card">
+      <span class="b-when">Year one · Day 365</span>
+      <span class="b-title">Reach Level 3</span>
+      <span class="b-body">The architecture operates across all five layers. The AI Center of Excellence is in place. The CFO can defend quarterly value figures. The gap to the laggards begins to widen.</span>
+    </div>
+    <div class="beyond-card">
+      <span class="b-when">Year two · Day 730</span>
+      <span class="b-title">Reach Level 4, then push to 5</span>
+      <span class="b-body">Value at the scale that justifies the investment; the industry's leaders recognize you as a peer. From there, self-optimizing agents and the compounding Level-5 advantage.</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-strip">
+  <div class="wrap">
+    <span class="eyebrow"><span class="tick"></span>Begin</span>
+    <h2 style="margin-top:24px;">Run the assessment first.<br/>Then start the clock.</h2>
+    <p class="lead" style="margin-top:32px;font-size:20px;">You cannot plan a 90-day roadmap without knowing where you stand. The assessment is 10 minutes. The plan is yours.</p>
+    <div class="ctas">
+      <a class="btn btn-kernel" href="assess.html">Run the assessment <span class="arrow">→</span></a>
+      <a class="btn btn-ghost" href="framework.html">See the framework <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="grid-foot">
+    <div>
+      <a class="brand" href="index.html" style="text-decoration:none;color:var(--on-ink);font:600 17px/1 var(--font-display);letter-spacing:-0.03em;display:inline-flex;align-items:center;gap:11px;">
+        <span style="display:inline-flex;width:22px;height:22px;border:1px solid var(--ink-line-3);background:var(--ink-2);position:relative;">
+          <span style="position:absolute;inset:4px;background:var(--sig-kernel);box-shadow:0 0 12px var(--sig-kernel);"></span>
+        </span>
+        eAi.OS
+      </a>
+      <p style="margin-top:18px;max-width:36ch;color:var(--on-ink-3);font:400 13px/1.55 var(--font-mono);letter-spacing:0.02em;">The operating system for enterprise AI. Five layers and one Control Plane. By Ganesh Kumaran Ramalingam.</p>
+    </div>
+    <div><h4>System</h4><ul><li><a href="framework.html">Framework</a></li><li><a href="assess.html">Assess</a></li><li><a href="industries.html">Industries</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="resources.html">Resources</a></li></ul></div>
+    <div><h4>Book</h4><ul><li><a href="about.html#book">Pre-order</a></li><li><a href="resources.html">Free chapter</a></li><li><a href="about.html">About the author</a></li></ul></div>
+    <div><h4>Connect</h4><ul><li><a href="https://www.linkedin.com/in/ganeshkumaranramalingam/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://ganeshramalingam.us" target="_blank" rel="noopener">ganeshramalingam.us</a></li><li><a href="about.html#contact">Contact</a></li></ul></div>
+  </div>
+  <div class="build-line">
+    <span>Build 2.0.0 · 2026.05.14 · /roadmap.html</span>
+    <span>EU AI Act high-risk enforcement: 2026.08.02</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var target = new Date('2026-08-02T00:00:00Z').getTime();
+  function tick() { var d = Math.max(0, Math.floor((target - Date.now()) / 86400000)); var el = document.getElementById('hud-cd'); if (el) el.textContent = 'T-' + d + 'd'; }
+  tick(); setInterval(tick, 60000);
+})();
+</script>
+</body>
+</html>
